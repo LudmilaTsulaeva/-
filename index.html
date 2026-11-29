@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2e7d43">
+<title>Табель и ФОТ — Теплица Хадэмар</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%8F%B1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#eef2ee; --card:#fff; --line:#dbe4db; --txt:#1c2a1e; --muted:#6b7c6f;
+  --green:#2e7d43; --green2:#3fa35a; --green-l:#e6f2e9;
+  --gray:#f0f3f0; --warn:#b06a00; --red:#b23b3b; --blue:#2a5fa8;
+  --radius:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg); color:var(--txt); font-size:15px; line-height:1.35;
+  padding-bottom:40px;
+}
+button,input,select,textarea{font-family:inherit;font-size:15px}
+
+/* ---------- HEADER ---------- */
+header{
+  background:linear-gradient(140deg,#2e7d43 0%,#3fa35a 60%,#4cb36a 100%);
+  color:#fff; padding:12px 12px 10px;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{font-size:26px;line-height:1}
+.h1{font-size:18px;font-weight:800;letter-spacing:.2px}
+.h2{font-size:12px;opacity:.85}
+.sync{
+  margin-left:auto;width:14px;height:14px;border-radius:50%;
+  background:#c9d6c9;border:2px solid rgba(255,255,255,.7);
+  transition:.2s;
+}
+.sync.ok{background:#6cf08a}
+.sync.err{background:#ff6b6b}
+.sync.busy{background:#ffc94d;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.tools{
+  display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;
+  scrollbar-width:none;
+}
+.tools::-webkit-scrollbar{display:none}
+.tbtn{
+  flex:0 0 auto;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:600;
+  cursor:pointer;white-space:nowrap;
+}
+.tbtn:active{background:rgba(255,255,255,.3)}
+
+/* ---------- TABS ---------- */
+.tabs{
+  display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#fff;
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40;
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1px solid var(--line);
+  background:#f6f9f6;font-size:13px;font-weight:700;color:var(--muted);
+  white-space:nowrap;cursor:pointer;transition:.15s;
+}
+.tab.active{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 2px 8px rgba(46,125,67,.3)}
+
+/* ---------- PERIOD ---------- */
+.period{
+  display:flex;gap:8px;align-items:center;padding:10px 12px;background:#fff;
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:35;
+}
+.period select{
+  flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);
+  background:#f7faf7;font-weight:700;color:var(--txt);
+}
+.period .now{
+  padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+  background:#f7faf7;font-weight:700;font-size:13px;cursor:pointer;
+}
+
+/* ---------- PANES / CARDS ---------- */
+main{padding:12px}
+.tabpane{display:none}
+.tabpane.active{display:block}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.03);
+}
+.card-t{font-size:14px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:6px}
+.card-t .cnt{
+  font-size:12px;font-weight:600;color:var(--muted);background:var(--gray);
+  border-radius:999px;padding:2px 8px;
+}
+
+/* ---------- FORM ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:420px){.grid2{grid-template-columns:1fr}}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+.fld input,.fld select{
+  padding:11px 10px;border-radius:10px;border:1px solid var(--line);
+  background:#f9fbf9;color:var(--txt);font-size:15px;font-weight:600;width:100%;
+}
+.fld input:focus,.fld select:focus{outline:2px solid var(--green2);outline-offset:-1px;background:#fff}
+.fld.full{grid-column:1/-1}
+.fld.pick{margin-bottom:10px}
+.fld.pick select{background:#eef7ef;border-color:#bcd9c1;color:#1c4d2a}
+
+.btn{
+  padding:12px 16px;border-radius:11px;border:1px solid var(--line);background:#f4f8f4;
+  font-weight:700;font-size:15px;cursor:pointer;color:var(--txt);
+}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.ghost{background:#fff}
+.btn.danger-ghost{background:#fff;border-color:#e7bcbc;color:var(--red)}
+.btn.block{width:100%;display:block}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btnrow .btn{flex:1;min-width:120px}
+
+/* ---------- TIMESHEET TABLE ---------- */
+.tscroll{
+  overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff;
+  max-height:72vh;-webkit-overflow-scrolling:touch;
+}
+table.ts{border-collapse:separate;border-spacing:0;font-size:12px;width:max-content;min-width:100%}
+table.ts th,table.ts td{
+  border-right:1px solid #edf1ed;border-bottom:1px solid #edf1ed;
+  padding:0;text-align:center;height:44px;
+}
+table.ts thead th{
+  position:sticky;top:0;z-index:3;background:#f2f7f2;color:var(--muted);
+  font-weight:700;font-size:11px;height:36px;padding:2px;
+}
+table.ts thead th.emp{
+  left:0;z-index:6;background:#e8f1e9;text-align:left;padding:4px 8px;
+  min-width:150px;max-width:150px;font-size:11px;box-shadow:1px 0 0 var(--line);
+}
+table.ts td.emp{
+  position:sticky;left:0;z-index:2;background:#fff;text-align:left;
+  padding:4px 8px;min-width:150px;max-width:150px;font-size:12.5px;
+  box-shadow:1px 0 0 var(--line);line-height:1.15;
+}
+table.ts td.emp .nm{font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.ts td.emp .ps{font-size:10px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.ts th.we{background:#eceeec;color:#8e9a8f}
+table.ts td.we{background:#f3f5f3}
+table.ts td.cell{
+  width:40px;min-width:40px;cursor:pointer;vertical-align:middle;line-height:1.05;
+  transition:background .1s;
+}
+table.ts td.cell:active{background:var(--green-l)}
+table.ts td.cell b{display:block;font-size:13px;font-weight:800;color:#1c2a1e}
+table.ts td.cell b.st{color:var(--warn)}
+table.ts td.cell i{display:block;font-style:normal;font-size:9px;color:#7f9184;font-weight:700}
+table.ts td.tot{
+  background:#f6faf6;font-weight:800;min-width:58px;padding:0 6px;font-size:12px;
+  color:#1c2a1e;white-space:nowrap;
+}
+table.ts td.tot.money{color:var(--green);min-width:78px}
+table.ts tfoot td{background:#eaf4ec;font-weight:800;height:40px;position:sticky;bottom:0;z-index:3}
+table.ts tfoot td.emp{background:#dfeee2;z-index:4}
+
+/* ---------- LIST ITEMS ---------- */
+.item{
+  display:flex;gap:10px;align-items:flex-start;padding:11px 0;
+  border-bottom:1px dashed var(--line);
+}
+.item:last-child{border-bottom:none}
+.item .grow{flex:1;min-width:0}
+.item .t1{font-weight:800;font-size:14.5px}
+.item .t2{font-size:12px;color:var(--muted);margin-top:2px}
+.item .t3{font-size:12.5px;margin-top:4px;color:#334a37}
+.item .sum{font-weight:800;color:var(--green);white-space:nowrap;font-size:15px}
+.iconbtn{
+  border:1px solid var(--line);background:#f7faf7;border-radius:9px;
+  width:36px;height:36px;font-size:15px;cursor:pointer;flex:0 0 auto;
+}
+.pill{
+  display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;
+  padding:2px 8px;margin-top:5px;
+}
+.pill.paid{background:#dff3e4;color:#1f6b34}
+.pill.unpaid{background:#fdeaea;color:#a83232}
+
+/* ---------- SUMMARY ---------- */
+.sumtable{width:100%;border-collapse:collapse;font-size:12.5px}
+.sumtable th{
+  background:#f2f7f2;color:var(--muted);font-size:11px;font-weight:700;
+  padding:7px 4px;text-align:center;border-bottom:1px solid var(--line);
+}
+.sumtable td{padding:6px 4px;border-bottom:1px solid #f0f3f0;text-align:center}
+.sumtable td.name{text-align:left;font-weight:700;min-width:120px}
+.sumtable td.num{white-space:nowrap}
+.sumtable input{
+  width:74px;padding:7px 4px;border-radius:8px;border:1px solid var(--line);
+  background:#f9fbf9;text-align:center;font-weight:700;font-size:13px;
+}
+.sumtable .out{font-weight:800;color:var(--green);white-space:nowrap}
+.sumtable tfoot td{background:#eaf4ec;font-weight:800;padding:9px 4px}
+.sumtable .pos{color:var(--green)}
+.sumtable .neg{color:var(--red)}
+
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.kpi .k{background:#f7faf7;border:1px solid var(--line);border-radius:12px;padding:10px}
+.kpi .k .lb{font-size:11px;color:var(--muted);font-weight:700}
+.kpi .k .vl{font-size:17px;font-weight:800;margin-top:2px}
+.grand{
+  margin-top:12px;background:linear-gradient(135deg,#2e7d43,#43a95d);color:#fff;
+  border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;
+}
+.grand .lb{font-size:12.5px;opacity:.9;font-weight:700}
+.grand .vl{font-size:24px;font-weight:900;letter-spacing:-.5px}
+
+/* ---------- MODAL ---------- */
+.overlay{
+  position:fixed;inset:0;background:rgba(20,32,22,.5);z-index:200;
+  display:flex;align-items:flex-end;justify-content:center;
+  backdrop-filter:blur(2px);
+}
+.overlay.hidden{display:none}
+.sheet{
+  background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;
+  padding:16px 16px calc(16px + env(safe-area-inset-bottom));
+  max-height:90vh;overflow:auto;animation:up .18s ease-out;
+}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.sh-title{font-size:17px;font-weight:800;flex:1}
+.sh-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.x{
+  border:none;background:var(--gray);width:34px;height:34px;border-radius:50%;
+  font-size:16px;cursor:pointer;color:var(--muted);flex:0 0 auto;
+}
+.sheet-actions{display:flex;gap:8px;margin-top:16px}
+.sheet-actions .btn{flex:1}
+.lbl{font-size:12px;font-weight:800;color:var(--muted);margin:12px 0 6px}
+.quick{display:flex;gap:7px;flex-wrap:wrap}
+.chip{
+  padding:11px 15px;border-radius:11px;border:1.5px solid var(--line);
+  background:#f7faf7;font-weight:800;font-size:15px;cursor:pointer;color:var(--txt);
+  min-width:56px;
+}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.hint{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.4}
+.calcbox{
+  background:#f3f8f3;border:1px dashed #b9d6bd;border-radius:12px;
+  padding:10px 12px;margin-top:10px;font-size:13px;line-height:1.7;
+}
+.calcbox b{color:var(--green)}
+.calcbox .tt{font-size:16px;font-weight:900;color:var(--green)}
+.empty{text-align:center;color:#8b9a8e;padding:26px 10px;font-size:14px}
+
+/* ---------- TOAST ---------- */
+#toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+  background:#22322a;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;
+  font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:500;
+  max-width:90vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="logo">⏱️</span>
+    <div>
+      <div class="h1">Табель и ФОТ</div>
+      <div class="h2">Теплица Хадэмар</div>
+    </div>
+    <span class="sync" id="sync" title="Статус связи"></span>
+  </div>
+  <div class="tools">
+    <button class="tbtn" onclick="cloudLoad()">☁️ Из облака</button>
+    <button class="tbtn" onclick="cloudSave()">⬆️ В облако</button>
+    <button class="tbtn" onclick="openSettings()">⚙️</button>
+    <button class="tbtn" onclick="saveDB()">💾 Сохранить базу</button>
+    <button class="tbtn" onclick="document.getElementById('fileIn').click()">📂 Загрузить базу</button>
+    <input type="file" id="fileIn" accept=".json,application/json" hidden onchange="loadDBFile(this)">
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="ts">📅 Табель (Сотрудники)</button>
+  <button class="tab" data-tab="brig">🚐 Наёмные бригады (Выезды)</button>
+  <button class="tab" data-tab="emp">👥 Сотрудники и Ставки</button>
+  <button class="tab" data-tab="sum">💰 Сводная ведомость (ФОТ)</button>
+</nav>
+
+<div class="period">
+  <select id="selMonth"></select>
+  <select id="selYear"></select>
+  <button class="now" onclick="resetPeriod()">Сейчас</button>
+</div>
+
+<main>
+  <!-- ============ ТАБЕЛЬ ============ -->
+  <section id="tab-ts" class="tabpane active">
+    <div class="card" style="padding:8px">
+      <div class="tscroll">
+        <table class="ts" id="tsTable"></table>
+      </div>
+      <div class="hint">Нажмите на любую ячейку дня, чтобы ввести часы, статус (В / Б / О) или собранные кг. Все часы считаются по ставке 1.0 (без коэффициентов переработки).</div>
+    </div>
+  </section>
+
+  <!-- ============ БРИГАДЫ ============ -->
+  <section id="tab-brig" class="tabpane">
+    <div class="card">
+      <div class="card-t">🚐 Новый выезд бригады</div>
+
+      <label class="fld full pick">
+        <span>Выбрать из прошлых бригадиров</span>
+        <select id="bPick" onchange="brigPickPrev(this.value)">
+          <option value="">— выбрать из прошлых —</option>
+        </select>
+      </label>
+
+      <div class="grid2">
+        <label class="fld"><span>Дата выезда</span><input type="date" id="bDate"></label>
+        <label class="fld"><span>Бригадир / название</span><input type="text" id="bName" placeholder="ФИО бригадира" oninput="updateBrigPreview()"></label>
+        <label class="fld"><span>Человек в бригаде</span><input type="number" id="bPeople" min="1" step="1" value="2" oninput="updateBrigPreview()"></label>
+        <label class="fld"><span>Объём работы</span>
+          <select id="bUnit" onchange="onBrigUnitChange()">
+            <option value="hourly">Почасово (люди × часы)</option>
+            <option value="piece">Сдельно (за единицу)</option>
+          </select>
+        </label>
+
+        <!-- почасовая -->
+        <label class="fld" id="wrapHours"><span>Часов на человека</span>
+          <input type="number" id="bHours" min="0" step="0.5" value="8" oninput="updateBrigPreview()"></label>
+        <label class="fld" id="wrapRateH"><span>Ставка, ₽/час</span>
+          <input type="number" id="bRateH" min="0" step="1" value="0" oninput="updateBrigPreview()"></label>
+
+        <!-- сдельная -->
+        <label class="fld" id="wrapUnitName"><span>Единица (саженцы, кг, шт…)</span>
+          <input type="text" id="bUnitName" placeholder="саженцы" oninput="updateBrigPreview()"></label>
+        <label class="fld" id="wrapQty"><span>Количество</span>
+          <input type="number" id="bQty" min="0" step="1" value="0" oninput="updateBrigPreview()"></label>
+        <label class="fld full" id="wrapRateP"><span>Цена за единицу, ₽</span>
+          <input type="number" id="bRateP" min="0" step="1" value="0" oninput="updateBrigPreview()"></label>
+
+        <!-- бригадирские -->
+        <label class="fld"><span>Бригадирские — тип</span>
+          <select id="bFmode" onchange="onBrigForeChange()">
+            <option value="fix">Фикс, ₽ за день</option>
+            <option value="perPerson">С человека, ₽</option>
+            <option value="pct">% от заработка бригады</option>
+          </select>
+        </label>
+        <label class="fld"><span id="bForeLbl">Фикс, ₽</span>
+          <input type="number" id="bFore" min="0" step="1" value="0" oninput="updateBrigPreview()"></label>
+
+        <!-- доставка -->
+        <label class="fld"><span>Доставка — тип</span>
+          <select id="bDmode" onchange="onBrigDeliveryChange()">
+            <option value="fix">Фикс за машину, ₽</option>
+            <option value="perPerson">С человека, ₽</option>
+          </select>
+        </label>
+        <label class="fld"><span id="bDeliveryLbl">Доставка (за машину), ₽</span>
+          <input type="number" id="bDelivery" min="0" step="1" value="0" oninput="updateBrigPreview()"></label>
+      </div>
+      <div class="calcbox" id="bPreview"></div>
+      <div class="btnrow">
+        <button class="btn primary" onclick="brigSave()" id="bSaveBtn">Добавить выезд</button>
+        <button class="btn ghost" onclick="brigReset()">Сброс</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-t">📋 История выездов за месяц <span class="cnt" id="brigCount">0</span></div>
+      <div id="brigList"></div>
+    </div>
+  </section>
+
+  <!-- ============ СОТРУДНИКИ ============ -->
+  <section id="tab-emp" class="tabpane">
+    <div class="card">
+      <div class="card-t">👥 Штатные сотрудники <span class="cnt" id="empCount">0</span></div>
+      <div id="empList"></div>
+      <div class="btnrow">
+        <button class="btn primary block" onclick="openEmpForm(null)">➕ Добавить сотрудника</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-t">🗄️ Архив (уволенные) <span class="cnt" id="archCount">0</span></div>
+      <div id="archList"></div>
+    </div>
+  </section>
+
+  <!-- ============ СВОДНАЯ ============ -->
+  <section id="tab-sum" class="tabpane">
+    <div class="card">
+      <div class="card-t">💰 ФОТ по штатным сотрудникам</div>
+      <div style="overflow:auto">
+        <table class="sumtable" id="sumTable"></table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-t">🚐 Расходы на наёмные бригады за месяц</div>
+      <div class="kpi">
+        <div class="k"><div class="lb">Рабочим</div><div class="vl" id="brigWorkers">0 ₽</div></div>
+        <div class="k"><div class="lb">Бригадирские</div><div class="vl" id="brigFore">0 ₽</div></div>
+        <div class="k"><div class="lb">Доставка / машина</div><div class="vl" id="brigDelivery">0 ₽</div></div>
+        <div class="k"><div class="lb">Итого бригады</div><div class="vl" id="brigTotal">0 ₽</div></div>
+      </div>
+    </div>
+
+    <div class="grand">
+      <div>
+        <div class="lb">ОБЩИЙ ИТОГ РАСХОДОВ НА ОПЛАТУ ТРУДА</div>
+        <div class="vl" id="grandTotal">0 ₽</div>
+      </div>
+      <div style="font-size:26px">🌱</div>
+    </div>
+
+    <div class="btnrow">
+      <button class="btn primary block" onclick="exportCSV()">📥 Выгрузить весь табель и ведомость в CSV (Excel)</button>
+    </div>
+  </section>
+</main>
+
+<div class="overlay hidden" id="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="sheet" id="sheet"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* =========================================================
+   СОСТОЯНИЕ
+   ========================================================= */
+const LS_KEY = 'hademar_tabel_v1';
+const MONTHS = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const MONTHS_GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const POSITIONS = ['Управляющий','Бухгалтер','Бригадир','Оператор полива','Тепличница','Сборщик'];
+
+let state = {
+  employees: [],
+  ts: {},
+  brigades: [],
+  pay: {},
+  settings: { gasUrl: '', view: null }
+};
+let view = { year: new Date().getFullYear(), month: new Date().getMonth() };
+let cellCtx = null;
+let brigEdit = null;
+let editEmp = null;
+
+/* =========================================================
+   УТИЛИТЫ
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? 0 : n; };
+const fmt = n => {
+  const v = Math.round((+n || 0) * 100) / 100;
+  return v.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+};
+const money = n => fmt(n) + ' ₽';
+const key = (y, m) => y + '-' + String(m + 1).padStart(2, '0');
+const daysInMonth = (y, m) => new Date(y, m + 1, 0).getDate();
+const isWeekend = (y, m, d) => { const w = new Date(y, m, d).getDay(); return w === 0 || w === 6; };
+const todayStr = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+function dateParts(s) { const p = String(s || '').split('-').map(Number); return { y: p[0] || 0, m: (p[1] || 1) - 1, d: p[2] || 1 }; }
+
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => t.classList.remove('show'), 2200);
+}
+function setSync(s) { $('sync').className = 'sync ' + (s || ''); }
+
+/* =========================================================
+   ХРАНЕНИЕ + МИГРАЦИЯ СТАРЫХ БРИГАД
+   ========================================================= */
+function migrateBrigade(b) {
+  if (!b || typeof b !== 'object') return;
+  const p = Math.max(1, Math.round(+b.people || 1));
+  b.people = p;
+
+  if (b.unit === 'hours' || (!b.unit && b.qty && b.rate)) {
+    // старый формат: qty = человеко-часы всего
+    b.hours = (+b.qty || 0) / p;
+    b.qty = 0;
+    b.unitName = '';
+    b.unit = 'hourly';
+  } else if (b.unit === 'kg') {
+    b.unitName = 'кг';
+    b.unit = 'piece';
+    b.hours = 0;
+  } else if (b.unit !== 'hourly' && b.unit !== 'piece') {
+    b.unit = 'piece';
+    b.unitName = b.unitName || '';
+    b.hours = +b.hours || 0;
+  } else {
+    b.hours = +b.hours || 0;
+    b.qty = +b.qty || 0;
+    b.unitName = b.unitName || '';
+  }
+  b.rate = +b.rate || 0;
+  b.fmode = b.fmode || 'fix';
+  b.dmode = b.dmode || 'fix';
+  b.fore = +b.fore || 0;
+  b.delivery = +b.delivery || 0;
+}
+function migrateState() {
+  if (Array.isArray(state.brigades)) state.brigades.forEach(migrateBrigade);
+}
+
+function save() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function loadLocal() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) state = Object.assign(state, JSON.parse(raw));
+  } catch (e) {}
+  state.employees = Array.isArray(state.employees) ? state.employees : [];
+  state.brigades  = Array.isArray(state.brigades) ? state.brigades : [];
+  state.ts        = state.ts && typeof state.ts === 'object' ? state.ts : {};
+  state.pay       = state.pay && typeof state.pay === 'object' ? state.pay : {};
+  state.settings  = Object.assign({ gasUrl: '', view: null }, state.settings || {});
+  migrateState();
+  if (state.settings.view && state.settings.view.year) {
+    view.year = state.settings.view.year;
+    view.month = state.settings.view.month;
+  }
+}
+
+/* =========================================================
+   РАСЧЁТЫ
+   ========================================================= */
+function getMonthRec(empId, y, m) {
+  const k = key(y, m);
+  return (state.ts[k] && state.ts[k][empId]) || {};
+}
+function empMonthStats(empId, y, m) {
+  const rec = getMonthRec(empId, y, m);
+  let days = 0, hours = 0, kg = 0;
+  for (const d in rec) {
+    const c = rec[d]; if (!c) continue;
+    const h = +c.h || 0, g = +c.kg || 0;
+    if (h > 0 || g > 0) days++;
+    hours += h; kg += g;
+  }
+  return { days, hours, kg };
+}
+function calcEmp(emp, y, m) {
+  const st = empMonthStats(emp.id, y, m);
+  let base = 0;
+  const t = emp.payType;
+  if (t === 'salary') {
+    const sal = +emp.salary || 0;
+    base = emp.prorate ? sal * st.days / daysInMonth(y, m) : sal;
+  } else if (t === 'hourly') {
+    base = st.hours * (+emp.rate || 0);
+  } else if (t === 'piece') {
+    base = st.kg * (+emp.rate || 0);
+  } else if (t === 'combo') {
+    base = st.hours * (+emp.rate || 0) + st.kg * (+emp.rateKg || 0);
+  }
+  return { days: st.days, hours: st.hours, kg: st.kg, base: base };
+}
+
+/* ---- Бригады: почасово (люди × часы × ₽/час) или сдельно (кол-во × ₽/ед.) ---- */
+function brigCalc(b) {
+  const people = Math.max(1, +b.people || 1);
+  let workers = 0, manHours = 0;
+  if (b.unit === 'piece') {
+    workers = (+b.qty || 0) * (+b.rate || 0);
+  } else {
+    manHours = people * (+b.hours || 0);
+    workers = manHours * (+b.rate || 0);
+  }
+
+  let fore;
+  if (b.fmode === 'pct') fore = workers * (+b.fore || 0) / 100;
+  else if (b.fmode === 'perPerson') fore = people * (+b.fore || 0);
+  else fore = (+b.fore || 0);
+
+  let delivery;
+  if (b.dmode === 'perPerson') delivery = people * (+b.delivery || 0);
+  else delivery = (+b.delivery || 0);
+
+  return { workers, fore, delivery, total: workers + fore + delivery, manHours, people };
+}
+function foreModeText(b) {
+  if (b.fmode === 'pct') return `${fmt(b.fore)}% от заработка`;
+  if (b.fmode === 'perPerson') return `${fmt(b.fore)} ₽ × ${Math.max(1, +b.people || 1)} чел.`;
+  return `фикс ${fmt(b.fore)} ₽`;
+}
+function deliveryModeText(b) {
+  if (b.dmode === 'perPerson') return `${fmt(b.delivery)} ₽ × ${Math.max(1, +b.people || 1)} чел.`;
+  return `фикс ${fmt(b.delivery)} ₽`;
+}
+function brigDetailText(b) {
+  const people = Math.max(1, +b.people || 1);
+  if (b.unit === 'piece') {
+    return `Бригада: ${people} чел. · ${fmt(b.qty)} ${esc(b.unitName || 'ед.')} × ${fmt(b.rate)} ₽`;
+  }
+  const mh = people * (+b.hours || 0);
+  return `Бригада: ${people} чел. × ${fmt(b.hours)} ч = ${fmt(mh)} чел-ч × ${fmt(b.rate)} ₽/ч`;
+}
+
+function payRec(empId) {
+  const k = key(view.year, view.month);
+  state.pay[k] = state.pay[k] || {};
+  state.pay[k][empId] = Object.assign({ bonus: 0, adv: 0 }, state.pay[k][empId] || {});
+  return state.pay[k][empId];
+}
+
+/* =========================================================
+   ПЕРИОД
+   ========================================================= */
+function buildPeriod() {
+  $('selMonth').innerHTML = MONTHS.map((n, i) =>
+    `<option value="${i}" ${i === view.month ? 'selected' : ''}>${n}</option>`).join('');
+  const cur = new Date().getFullYear();
+  const ys = [];
+  for (let y = cur - 4; y <= cur + 3; y++) ys.push(y);
+  if (!ys.includes(view.year)) { ys.push(view.year); ys.sort((a, b) => a - b); }
+  $('selYear').innerHTML = ys.map(y =>
+    `<option value="${y}" ${y === view.year ? 'selected' : ''}>${y}</option>`).join('');
+}
+function resetPeriod() {
+  view.year = new Date().getFullYear();
+  view.month = new Date().getMonth();
+  state.settings.view = { year: view.year, month: view.month };
+  save(); buildPeriod(); renderAll();
+}
+
+/* =========================================================
+   ТАБЕЛЬ
+   ========================================================= */
+function cellHTML(c) {
+  if (!c) return '';
+  const h = +c.h || 0, kg = +c.kg || 0, st = c.st || '';
+  let top = '';
+  if (st) top = `<b class="st">${esc(st)}</b>`;
+  else if (h) top = `<b>${fmt(h)}</b>`;
+  const bot = kg ? `<i>${fmt(kg)}кг</i>` : '';
+  return top + bot;
+}
+function renderTimesheet() {
+  const y = view.year, m = view.month, k = key(y, m), dn = daysInMonth(y, m);
+  const emps = state.employees.filter(e => !e.archived);
+  const tbl = $('tsTable');
+
+  if (!emps.length) {
+    tbl.innerHTML = `<tbody><tr><td class="emp" style="position:static;max-width:none;min-width:auto;padding:24px;text-align:center;color:#8b9a8e">
+      Сотрудников нет.<br>Добавьте их на вкладке «👥 Сотрудники и Ставки».</td></tr></tbody>`;
+    return;
+  }
+
+  let thead = '<tr><th class="emp">Сотрудник (Должность)</th>';
+  for (let d = 1; d <= dn; d++) {
+    thead += `<th class="${isWeekend(y, m, d) ? 'we' : ''}">${d}</th>`;
+  }
+  thead += '<th>Дней</th><th>Часов / Кг</th><th>Начислено, ₽</th></tr>';
+
+  let tbody = '';
+  let tD = 0, tH = 0, tK = 0, tMoney = 0;
+
+  emps.forEach(e => {
+    const rec = getMonthRec(e.id, y, m);
+    const calc = calcEmp(e, y, m);
+    tD += calc.days; tH += calc.hours; tK += calc.kg; tMoney += calc.base;
+
+    let tds = `<td class="emp"><span class="nm">${esc(e.name || '—')}</span><span class="ps">${esc(e.position || '')}</span></td>`;
+    for (let d = 1; d <= dn; d++) {
+      const c = rec[d];
+      tds += `<td class="cell ${isWeekend(y, m, d) ? 'we' : ''}" onclick="openCell('${e.id}',${d})">${cellHTML(c)}</td>`;
+    }
+    tds += `<td class="tot">${calc.days}</td>`;
+    tds += `<td class="tot">${fmt(calc.hours)} ч${calc.kg ? ' / ' + fmt(calc.kg) + ' кг' : ''}</td>`;
+    tds += `<td class="tot money">${fmt(calc.base)}</td>`;
+    tbody += `<tr>${tds}</tr>`;
+  });
+
+  const tfoot = `<tfoot><tr>
+    <td class="emp">ИТОГО за ${MONTHS[m]} ${y}</td>
+    <td colspan="${dn}" style="background:#eaf4ec"></td>
+    <td class="tot">${tD}</td>
+    <td class="tot">${fmt(tH)} ч${tK ? ' / ' + fmt(tK) + ' кг' : ''}</td>
+    <td class="tot money">${fmt(tMoney)}</td>
+  </tr></tfoot>`;
+
+  tbl.innerHTML = `<thead>${thead}</thead><tbody>${tbody}</tbody>${tfoot}`;
+}
+
+/* ---------- Быстрый ввод по ячейке ---------- */
+function openCell(empId, day) {
+  const k = key(view.year, view.month);
+  const rec = (state.ts[k] = state.ts[k] || {});
+  rec[empId] = rec[empId] || {};
+  const c = rec[empId][day] || {};
+  cellCtx = {
+    empId, day,
+    y: view.year, m: view.month,
+    h: +c.h || 0,
+    kg: +c.kg || 0,
+    st: c.st || ''
+  };
+  renderCellSheet();
+  $('overlay').classList.remove('hidden');
+}
+function renderCellSheet() {
+  const { empId, day, y, m, h, kg, st } = cellCtx;
+  const emp = state.employees.find(e => e.id === empId);
+  const we = isWeekend(y, m, day);
+  const empName = emp ? (emp.name || 'Сотрудник') : 'Сотрудник';
+
+  $('sheet').innerHTML = `
+    <div class="sheet-head">
+      <div>
+        <div class="sh-title">${esc(empName)}</div>
+        <div class="sh-sub">${day} ${MONTHS_GEN[m]} ${y}${we ? ' · выходной' : ''}</div>
+      </div>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="lbl">Статус / быстрый ввод часов</div>
+    <div class="quick">
+      ${[8, 10, 12].map(v => `<button class="chip ${(h === v && !st) ? 'on' : ''}" onclick="cellSetH(${v})">${v} ч</button>`).join('')}
+      ${['В', 'Б', 'О'].map(s => `<button class="chip ${st === s ? 'on' : ''}" onclick="cellSetSt('${s}')">${s}</button>`).join('')}
+    </div>
+
+    <div class="row2">
+      <label class="fld"><span>Часов вручную</span>
+        <input type="number" inputmode="decimal" step="0.5" min="0" value="${h || ''}"
+               placeholder="0" oninput="cellCtx.h=num(this.value);cellCtx.st='';">
+      </label>
+      <label class="fld"><span>Собрано ягоды, кг</span>
+        <input type="number" inputmode="decimal" step="0.1" min="0" value="${kg || ''}"
+               placeholder="0" oninput="cellCtx.kg=num(this.value);">
+      </label>
+    </div>
+
+    <div class="hint">Часы и килограммы можно заполнять одновременно — оплата посчитается по тарифу сотрудника. Все часы учитываются по ставке 1.0.</div>
+
+    <div class="sheet-actions">
+      <button class="btn danger-ghost" onclick="cellClear()">Очистить</button>
+      <button class="btn primary" onclick="cellSave()">Сохранить</button>
+    </div>
+  `;
+}
+function cellSetH(v) { cellCtx.h = v; cellCtx.st = ''; renderCellSheet(); }
+function cellSetSt(s) { cellCtx.st = (cellCtx.st === s) ? '' : s; if (cellCtx.st) cellCtx.h = 0; renderCellSheet(); }
+function cellSave() {
+  const { empId, day, y, m } = cellCtx;
+  const k = key(y, m);
+  let h = +cellCtx.h || 0, kg = +cellCtx.kg || 0, st = cellCtx.st || '';
+  if (h > 0) st = '';
+
+  state.ts[k] = state.ts[k] || {};
+  state.ts[k][empId] = state.ts[k][empId] || {};
+
+  if (h === 0 && kg === 0 && !st) delete state.ts[k][empId][day];
+  else state.ts[k][empId][day] = { h, kg, st };
+
+  save(); closeModal(); renderAll();
+}
+function cellClear() {
+  const { empId, day, y, m } = cellCtx;
+  const k = key(y, m);
+  if (state.ts[k] && state.ts[k][empId]) delete state.ts[k][empId][day];
+  save(); closeModal(); renderAll();
+}
+
+/* =========================================================
+   БРИГАДЫ
+   ========================================================= */
+function brigPrevList() {
+  const map = new Map();
+  const sorted = state.brigades
+    .filter(b => b && b.name && String(b.name).trim())
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  sorted.forEach(b => {
+    const k = String(b.name).trim().toLowerCase();
+    if (!map.has(k)) map.set(k, b);
+  });
+  return [...map.values()];
+}
+function refreshBrigPick() {
+  const sel = $('bPick');
+  if (!sel) return;
+  const cur = sel.value;
+  const list = brigPrevList();
+  sel.innerHTML = '<option value="">— выбрать из прошлых —</option>' + list.map(b => {
+    const people = Math.max(1, +b.people || 1);
+    const rateTxt = b.unit === 'piece'
+      ? `${fmt(b.rate)} ₽/${esc(b.unitName || 'ед.')}`
+      : `${fmt(b.rate)} ₽/ч`;
+    return `<option value="${esc(b.name)}">${esc(b.name)} · ${people} чел. · ${rateTxt}</option>`;
+  }).join('');
+  if (cur && [...sel.options].some(o => o.value === cur)) sel.value = cur;
+}
+function brigPickPrev(name) {
+  if (!name) return;
+  const b = brigPrevList().find(x => x.name === name);
+  if (!b) return;
+
+  $('bName').value = b.name || '';
+  $('bPeople').value = b.people || 1;
+  $('bUnit').value = b.unit === 'piece' ? 'piece' : 'hourly';
+  onBrigUnitChange();
+
+  if (b.unit === 'piece') {
+    $('bUnitName').value = b.unitName || '';
+    $('bQty').value = b.qty || 0;
+    $('bRateP').value = b.rate || 0;
+    $('bHours').value = 8;
+    $('bRateH').value = 0;
+  } else {
+    $('bHours').value = b.hours || 8;
+    $('bRateH').value = b.rate || 0;
+    $('bUnitName').value = '';
+    $('bQty').value = 0;
+    $('bRateP').value = 0;
+  }
+
+  $('bFmode').value = b.fmode || 'fix';
+  onBrigForeChange();
+  $('bFore').value = b.fore || 0;
+
+  $('bDmode').value = b.dmode || 'fix';
+  onBrigDeliveryChange();
+  $('bDelivery').value = b.delivery || 0;
+
+  updateBrigPreview();
+  toast('Подставлены данные: ' + b.name);
+}
+
+function onBrigUnitChange() {
+  const isH = $('bUnit').value === 'hourly';
+  $('wrapHours').style.display = isH ? '' : 'none';
+  $('wrapRateH').style.display = isH ? '' : 'none';
+  $('wrapUnitName').style.display = isH ? 'none' : '';
+  $('wrapQty').style.display = isH ? 'none' : '';
+  $('wrapRateP').style.display = isH ? 'none' : '';
+  updateBrigPreview();
+}
+function onBrigForeChange() {
+  const m = $('bFmode').value;
+  $('bForeLbl').textContent = m === 'pct' ? 'Процент, %'
+    : m === 'perPerson' ? 'С человека, ₽' : 'Фикс, ₽ за день';
+  updateBrigPreview();
+}
+function onBrigDeliveryChange() {
+  const m = $('bDmode').value;
+  $('bDeliveryLbl').textContent = m === 'perPerson' ? 'Доставка, ₽ с человека' : 'Доставка (за машину), ₽';
+  updateBrigPreview();
+}
+function brigRead() {
+  const unit = $('bUnit').value;
+  return {
+    date: $('bDate').value,
+    name: $('bName').value.trim(),
+    people: Math.max(1, Math.round(num($('bPeople').value) || 1)),
+    unit,
+    hours: unit === 'hourly' ? num($('bHours').value) : 0,
+    qty: unit === 'piece' ? num($('bQty').value) : 0,
+    unitName: unit === 'piece' ? $('bUnitName').value.trim() : '',
+    rate: unit === 'hourly' ? num($('bRateH').value) : num($('bRateP').value),
+    fmode: $('bFmode').value,
+    fore: num($('bFore').value),
+    dmode: $('bDmode').value,
+    delivery: num($('bDelivery').value)
+  };
+}
+function updateBrigPreview() {
+  const b = brigRead();
+  const c = brigCalc(b);
+  const people = Math.max(1, b.people);
+
+  let mainLine;
+  if (b.unit === 'piece') {
+    mainLine = `Рабочим: <b>${money(c.workers)}</b> · ${fmt(b.qty)} ${esc(b.unitName || 'ед.')} × ${fmt(b.rate)} ₽`;
+  } else {
+    mainLine = `Рабочим: <b>${money(c.workers)}</b> · ${people} чел. × ${fmt(b.hours)} ч = <b>${fmt(c.manHours)}</b> чел-ч × ${fmt(b.rate)} ₽/ч`;
+  }
+
+  const foreDetail = b.fmode === 'pct'
+    ? ` (${fmt(b.fore)}% от заработка)`
+    : b.fmode === 'perPerson'
+      ? ` (${fmt(b.fore)} ₽ × ${people} чел.)`
+      : '';
+  const delDetail = b.dmode === 'perPerson'
+    ? ` (${fmt(b.delivery)} ₽ × ${people} чел.)`
+    : '';
+
+  $('bPreview').innerHTML = `
+    ${mainLine}<br>
+    Бригадирские${foreDetail}: <b>${money(c.fore)}</b><br>
+    Доставка${delDetail}: <b>${money(c.delivery)}</b>
+    <div class="tt" style="margin-top:6px">Итого: ${money(c.total)}</div>
+  `;
+}
+function brigSave() {
+  const b = brigRead();
+  if (!b.date) { toast('Укажите дату выезда'); return; }
+  if (!b.name) { toast('Укажите бригадира / название'); return; }
+  if (b.unit === 'piece' && !b.unitName) b.unitName = 'ед.';
+
+  if (brigEdit) {
+    const target = state.brigades.find(x => x.id === brigEdit);
+    if (target) Object.assign(target, b);
+    brigEdit = null;
+    $('bSaveBtn').textContent = 'Добавить выезд';
+  } else {
+    state.brigades.push(Object.assign({ id: uid(), paid: false }, b));
+  }
+  save(); renderBrigades(); renderSummary();
+  brigReset();
+  toast('Выезд сохранён');
+}
+function brigReset() {
+  brigEdit = null;
+  $('bDate').value = todayStr();
+  $('bName').value = '';
+  $('bPeople').value = 2;
+  $('bUnit').value = 'hourly';
+  $('bHours').value = 8;
+  $('bRateH').value = 0;
+  $('bUnitName').value = '';
+  $('bQty').value = 0;
+  $('bRateP').value = 0;
+  $('bFmode').value = 'fix';
+  $('bFore').value = 0;
+  $('bDmode').value = 'fix';
+  $('bDelivery').value = 0;
+  $('bSaveBtn').textContent = 'Добавить выезд';
+  if ($('bPick')) $('bPick').value = '';
+  onBrigUnitChange();
+  onBrigForeChange();
+  onBrigDeliveryChange();
+}
+function brigEditStart(id) {
+  const b = state.brigades.find(x => x.id === id);
+  if (!b) return;
+  brigEdit = id;
+  if ($('bPick')) $('bPick').value = '';
+  $('bDate').value = b.date || todayStr();
+  $('bName').value = b.name || '';
+  $('bPeople').value = b.people || 1;
+  $('bUnit').value = b.unit === 'piece' ? 'piece' : 'hourly';
+  onBrigUnitChange();
+  if (b.unit === 'piece') {
+    $('bUnitName').value = b.unitName || '';
+    $('bQty').value = b.qty || 0;
+    $('bRateP').value = b.rate || 0;
+    $('bHours').value = 8;
+    $('bRateH').value = 0;
+  } else {
+    $('bHours').value = b.hours || 0;
+    $('bRateH').value = b.rate || 0;
+    $('bUnitName').value = '';
+    $('bQty').value = 0;
+    $('bRateP').value = 0;
+  }
+  $('bFmode').value = b.fmode || 'fix';
+  onBrigForeChange();
+  $('bFore').value = b.fore || 0;
+  $('bDmode').value = b.dmode || 'fix';
+  onBrigDeliveryChange();
+  $('bDelivery').value = b.delivery || 0;
+  $('bSaveBtn').textContent = '💾 Сохранить изменения';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function brigDelete(id) {
+  if (!confirm('Удалить этот выезд?')) return;
+  state.brigades = state.brigades.filter(x => x.id !== id);
+  if (brigEdit === id) brigReset();
+  save(); renderBrigades(); renderSummary();
+}
+function brigTogglePaid(id) {
+  const b = state.brigades.find(x => x.id === id);
+  if (!b) return;
+  b.paid = !b.paid;
+  save(); renderBrigades(); renderSummary();
+}
+function brigMonthList() {
+  return state.brigades.filter(b => {
+    const p = dateParts(b.date);
+    return p.y === view.year && p.m === view.month;
+  }).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+}
+function renderBrigades() {
+  const list = brigMonthList();
+  $('brigCount').textContent = list.length;
+
+  if (!list.length) {
+    $('brigList').innerHTML = '<div class="empty">Выездов за этот месяц пока нет</div>';
+  } else {
+    $('brigList').innerHTML = list.map(b => {
+      const c = brigCalc(b);
+      const p = dateParts(b.date);
+      return `<div class="item">
+        <div class="grow">
+          <div class="t1">${esc(b.name)} <span style="font-weight:600;color:#6b7c6f;font-size:12px">· ${p.d} ${MONTHS_GEN[p.m]}</span></div>
+          <div class="t2">${brigDetailText(b)}</div>
+          <div class="t3">
+            Рабочим ${money(c.workers)} + бригадирские (${foreModeText(b)}) ${money(c.fore)} + доставка (${deliveryModeText(b)}) ${money(c.delivery)}
+          </div>
+          <div class="pill ${b.paid ? 'paid' : 'unpaid'}">${b.paid ? '✓ Выплачено' : '○ Не выплачено'}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="sum">${money(c.total)}</div>
+          <div style="display:flex;gap:6px;margin-top:8px;justify-content:flex-end">
+            <button class="iconbtn" onclick="brigTogglePaid('${b.id}')" title="Отметить выплату">${b.paid ? '↩️' : '✅'}</button>
+            <button class="iconbtn" onclick="brigEditStart('${b.id}')" title="Редактировать">✏️</button>
+            <button class="iconbtn" onclick="brigDelete('${b.id}')" title="Удалить">🗑️</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  refreshBrigPick();
+}
+
+/* =========================================================
+   СОТРУДНИКИ
+   ========================================================= */
+function payDesc(e) {
+  switch (e.payType) {
+    case 'salary': return `Оклад ${money(e.salary)}/мес${e.prorate ? ' (пропорц. дням)' : ''}`;
+    case 'hourly': return `Почасовая ${money(e.rate)}/час`;
+    case 'piece': return `Сдельная ${money(e.rate)}/кг`;
+    case 'combo': return `Комбо: ${money(e.rate)}/час + ${money(e.rateKg)}/кг`;
+    default: return '—';
+  }
+}
+function renderEmployees() {
+  const active = state.employees.filter(e => !e.archived);
+  const arch = state.employees.filter(e => e.archived);
+  $('empCount').textContent = active.length;
+  $('archCount').textContent = arch.length;
+
+  $('empList').innerHTML = active.length ? active.map(e => `
+    <div class="item">
+      <div class="grow">
+        <div class="t1">${esc(e.name || 'Без имени')}</div>
+        <div class="t2">${esc(e.position || '—')}</div>
+        <div class="t3">${payDesc(e)}</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="iconbtn" onclick="openEmpForm('${e.id}')" title="Редактировать">✏️</button>
+        <button class="iconbtn" onclick="archiveEmp('${e.id}')" title="В архив">🗄️</button>
+      </div>
+    </div>`).join('') : '<div class="empty">Сотрудников пока нет</div>';
+
+  $('archList').innerHTML = arch.length ? arch.map(e => `
+    <div class="item">
+      <div class="grow">
+        <div class="t1" style="color:#8b9a8e">${esc(e.name || 'Без имени')}</div>
+        <div class="t2">${esc(e.position || '—')} · ${payDesc(e)}</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="iconbtn" onclick="restoreEmp('${e.id}')" title="Вернуть из архива">↩️</button>
+        <button class="iconbtn" onclick="deleteEmp('${e.id}')" title="Удалить навсегда">🗑️</button>
+      </div>
+    </div>`).join('') : '<div class="empty">Архив пуст</div>';
+}
+function archiveEmp(id) {
+  const e = state.employees.find(x => x.id === id);
+  if (!e) return;
+  if (!confirm('Перевести «' + e.name + '» в архив? История прошлых месяцев сохранится.')) return;
+  e.archived = true;
+  save(); renderAll();
+  toast('Сотрудник в архиве');
+}
+function restoreEmp(id) {
+  const e = state.employees.find(x => x.id === id);
+  if (!e) return;
+  e.archived = false;
+  save(); renderAll();
+}
+function deleteEmp(id) {
+  if (!confirm('Удалить сотрудника и все его записи табеля? Действие необратимо.')) return;
+  state.employees = state.employees.filter(x => x.id !== id);
+  Object.keys(state.ts).forEach(k => { if (state.ts[k]) delete state.ts[k][id]; });
+  Object.keys(state.pay).forEach(k => { if (state.pay[k]) delete state.pay[k][id]; });
+  save(); renderAll();
+}
+function openEmpForm(id) {
+  const base = id ? state.employees.find(x => x.id === id) : null;
+  editEmp = base ? Object.assign({}, base) : {
+    id: uid(), name: '', position: 'Тепличница', payType: 'hourly',
+    rate: 0, rateKg: 0, salary: 0, prorate: false, archived: false
+  };
+  renderEmpForm();
+  $('overlay').classList.remove('hidden');
+}
+function renderEmpForm() {
+  const e = editEmp;
+  const opt = POSITIONS.map(p => `<option value="${p}" ${e.position === p ? 'selected' : ''}>${p}</option>`).join('');
+
+  let payFields = '';
+  if (e.payType === 'salary') {
+    payFields = `
+      <label class="fld full"><span>Оклад, ₽/мес</span>
+        <input type="number" id="fSalary" min="0" step="100" value="${e.salary || 0}"
+               oninput="editEmp.salary=num(this.value)">
+      </label>
+      <label class="fld full" style="flex-direction:row;align-items:center;gap:10px;background:#f7faf7;padding:10px;border-radius:10px;border:1px solid #dbe4db">
+        <input type="checkbox" id="fProrate" style="width:22px;height:22px" ${e.prorate ? 'checked' : ''}
+               onchange="editEmp.prorate=this.checked">
+        <span style="font-size:13.5px;color:#1c2a1e">Пропорционально отработанным дням</span>
+      </label>`;
+  } else if (e.payType === 'hourly') {
+    payFields = `<label class="fld full"><span>Ставка, ₽/час</span>
+      <input type="number" id="fRate" min="0" step="1" value="${e.rate || 0}" oninput="editEmp.rate=num(this.value)"></label>`;
+  } else if (e.payType === 'piece') {
+    payFields = `<label class="fld full"><span>Ставка, ₽/кг</span>
+      <input type="number" id="fRate" min="0" step="0.1" value="${e.rate || 0}" oninput="editEmp.rate=num(this.value)"></label>`;
+  } else if (e.payType === 'combo') {
+    payFields = `
+      <label class="fld"><span>Ставка, ₽/час</span>
+        <input type="number" id="fRate" min="0" step="1" value="${e.rate || 0}" oninput="editEmp.rate=num(this.value)"></label>
+      <label class="fld"><span>Ставка, ₽/кг</span>
+        <input type="number" id="fRateKg" min="0" step="0.1" value="${e.rateKg || 0}" oninput="editEmp.rateKg=num(this.value)"></label>`;
+  }
+
+  $('sheet').innerHTML = `
+    <div class="sheet-head">
+      <div>
+        <div class="sh-title">${e.name ? 'Редактирование' : 'Новый сотрудник'}</div>
+        <div class="sh-sub">Штатный сотрудник теплицы</div>
+      </div>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="grid2">
+      <label class="fld full"><span>ФИО</span>
+        <input type="text" id="fName" value="${esc(e.name)}" placeholder="Иванова Мария Петровна"
+               oninput="editEmp.name=this.value">
+      </label>
+      <label class="fld full"><span>Должность</span>
+        <input type="text" id="fPos" list="posList" value="${esc(e.position)}"
+               placeholder="Например: Тепличница" oninput="editEmp.position=this.value">
+        <datalist id="posList">${opt}</datalist>
+      </label>
+      <label class="fld full"><span>Тип оплаты</span>
+        <select id="fType" onchange="editEmp.payType=this.value;renderEmpForm()">
+          <option value="salary" ${e.payType === 'salary' ? 'selected' : ''}>1. Оклад (₽/мес)</option>
+          <option value="hourly" ${e.payType === 'hourly' ? 'selected' : ''}>2. Почасовая (₽/час)</option>
+          <option value="piece"  ${e.payType === 'piece'  ? 'selected' : ''}>3. Сдельная (₽/кг)</option>
+          <option value="combo"  ${e.payType === 'combo'  ? 'selected' : ''}>4. Комбинированная (часы + кг)</option>
+        </select>
+      </label>
+      ${payFields}
+    </div>
+
+    <div class="sheet-actions">
+      <button class="btn ghost" onclick="closeModal()">Отмена</button>
+      <button class="btn primary" onclick="saveEmp()">Сохранить</button>
+    </div>
+  `;
+}
+function saveEmp() {
+  if (!editEmp.name.trim()) { toast('Укажите ФИО'); return; }
+  const i = state.employees.findIndex(x => x.id === editEmp.id);
+  if (i >= 0) state.employees[i] = editEmp;
+  else state.employees.push(editEmp);
+  save(); closeModal(); renderAll();
+  toast('Сотрудник сохранён');
+}
+
+/* =========================================================
+   СВОДНАЯ ВЕДОМОСТЬ
+   ========================================================= */
+function renderSummary() {
+  const y = view.year, m = view.month, k = key(y, m);
+  const emps = state.employees.filter(e => !e.archived);
+
+  let head = `<thead><tr>
+    <th style="text-align:left">Сотрудник</th>
+    <th>Дней</th><th>Часов</th><th>Кг</th>
+    <th>По тарифу</th><th>Премия (+)</th><th>Аванс (−)</th><th>К выдаче</th>
+  </tr></thead>`;
+
+  let body = '<tbody>';
+  if (!emps.length) {
+    body += `<tr><td colspan="8" style="padding:20px;color:#8b9a8e">Нет сотрудников</td></tr>`;
+  }
+  emps.forEach(e => {
+    const c = calcEmp(e, y, m);
+    const p = state.pay[k] && state.pay[k][e.id] ? state.pay[k][e.id] : { bonus: 0, adv: 0 };
+    const out = c.base + (+p.bonus || 0) - (+p.adv || 0);
+    body += `<tr>
+      <td class="name">${esc(e.name)}<div style="font-size:10.5px;color:#8b9a8e;font-weight:600">${esc(e.position || '')}</div></td>
+      <td class="num">${c.days}</td>
+      <td class="num">${fmt(c.hours)}</td>
+      <td class="num">${fmt(c.kg)}</td>
+      <td class="num">${fmt(c.base)}</td>
+      <td><input type="number" step="100" value="${(+p.bonus || 0) || ''}" placeholder="0"
+                 oninput="setPay('${e.id}','bonus',this.value)"></td>
+      <td><input type="number" step="100" value="${(+p.adv || 0) || ''}" placeholder="0"
+                 oninput="setPay('${e.id}','adv',this.value)"></td>
+      <td class="out" id="pay-${e.id}">${fmt(out)}</td>
+    </tr>`;
+  });
+  body += '</tbody>';
+
+  const foot = `<tfoot><tr>
+    <td class="name">ИТОГО</td>
+    <td id="totD">0</td>
+    <td id="totH">0</td>
+    <td id="totK">0</td>
+    <td id="totB">0</td>
+    <td id="totBonus">0</td>
+    <td id="totAdv">0</td>
+    <td id="totOut">0</td>
+  </tr></tfoot>`;
+
+  $('sumTable').innerHTML = head + body + foot;
+  renderSumTotals();
+}
+function setPay(empId, field, v) {
+  const p = payRec(empId);
+  p[field] = num(v);
+  save();
+  const e = state.employees.find(x => x.id === empId);
+  if (e) {
+    const c = calcEmp(e, view.year, view.month);
+    const out = c.base + (+p.bonus || 0) - (+p.adv || 0);
+    const el = $('pay-' + empId);
+    if (el) el.textContent = fmt(out);
+  }
+  renderSumTotals();
+}
+function renderSumTotals() {
+  const y = view.year, m = view.month, k = key(y, m);
+  const emps = state.employees.filter(e => !e.archived);
+
+  let tD = 0, tH = 0, tK = 0, tB = 0, tBonus = 0, tAdv = 0, tOut = 0;
+  emps.forEach(e => {
+    const c = calcEmp(e, y, m);
+    const p = (state.pay[k] && state.pay[k][e.id]) || { bonus: 0, adv: 0 };
+    tD += c.days; tH += c.hours; tK += c.kg; tB += c.base;
+    tBonus += (+p.bonus || 0); tAdv += (+p.adv || 0);
+    tOut += c.base + (+p.bonus || 0) - (+p.adv || 0);
+  });
+  const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+  set('totD', tD); set('totH', fmt(tH)); set('totK', fmt(tK));
+  set('totB', fmt(tB)); set('totBonus', fmt(tBonus)); set('totAdv', fmt(tAdv));
+  set('totOut', fmt(tOut));
+
+  const list = brigMonthList();
+  let bW = 0, bF = 0, bD = 0, bT = 0;
+  list.forEach(b => {
+    const c = brigCalc(b);
+    bW += c.workers; bF += c.fore; bD += c.delivery; bT += c.total;
+  });
+  set('brigWorkers', money(bW));
+  set('brigFore', money(bF));
+  set('brigDelivery', money(bD));
+  set('brigTotal', money(bT));
+  set('grandTotal', money(tOut + bT));
+}
+
+/* =========================================================
+   ЭКСПОРТ CSV
+   ========================================================= */
+function csvCell(v) {
+  const s = String(v == null ? '' : v);
+  return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function exportCSV() {
+  const y = view.year, m = view.month, k = key(y, m);
+  const dn = daysInMonth(y, m);
+  const emps = state.employees.filter(e => !e.archived);
+  const rows = [];
+
+  rows.push(['ТАБЕЛЬ И ФОТ — Теплица Хадэмар']);
+  rows.push(['Период', MONTHS[m] + ' ' + y]);
+  rows.push(['Сформировано', new Date().toLocaleString('ru-RU')]);
+  rows.push([]);
+
+  rows.push(['ТАБЕЛЬ (часы / кг)']);
+  const head = ['Сотрудник', 'Должность'];
+  for (let d = 1; d <= dn; d++) head.push(String(d));
+  head.push('Дней', 'Часов', 'Кг');
+  rows.push(head);
+
+  emps.forEach(e => {
+    const rec = getMonthRec(e.id, y, m);
+    const st = empMonthStats(e.id, y, m);
+    const line = [e.name || '', e.position || ''];
+    for (let d = 1; d <= dn; d++) {
+      const c = rec[d];
+      if (!c) { line.push(''); continue; }
+      const parts = [];
+      if (c.st) parts.push(c.st);
+      if (+c.h) parts.push(fmt(c.h) + 'ч');
+      if (+c.kg) parts.push(fmt(c.kg) + 'кг');
+      line.push(parts.join(' '));
+    }
+    line.push(st.days, fmt(st.hours), fmt(st.kg));
+    rows.push(line);
+  });
+  rows.push([]);
+
+  rows.push(['СВОДНАЯ ВЕДОМОСТЬ (ФОТ) — штатные сотрудники']);
+  rows.push(['Сотрудник', 'Должность', 'Дней', 'Часов', 'Кг', 'По тарифу', 'Премия', 'Аванс/Удержание', 'К выдаче']);
+
+  let tD = 0, tH = 0, tK = 0, tB = 0, tBonus = 0, tAdv = 0, tOut = 0;
+  emps.forEach(e => {
+    const c = calcEmp(e, y, m);
+    const p = (state.pay[k] && state.pay[k][e.id]) || { bonus: 0, adv: 0 };
+    const out = c.base + (+p.bonus || 0) - (+p.adv || 0);
+    tD += c.days; tH += c.hours; tK += c.kg; tB += c.base;
+    tBonus += (+p.bonus || 0); tAdv += (+p.adv || 0); tOut += out;
+    rows.push([e.name || '', e.position || '', c.days, fmt(c.hours), fmt(c.kg),
+               fmt(c.base), fmt(p.bonus), fmt(p.adv), fmt(out)]);
+  });
+  rows.push(['ИТОГО', '', tD, fmt(tH), fmt(tK), fmt(tB), fmt(tBonus), fmt(tAdv), fmt(tOut)]);
+  rows.push([]);
+
+  rows.push(['НАЁМНЫЕ БРИГАДЫ — выезды за месяц']);
+  rows.push(['Дата','Бригадир','Человек','Режим','Часов на чел.','Человеко-часов','Количество','Единица','Ставка',
+             'Рабочим','Бригадирские','Режим бригадирских','Доставка','Режим доставки','Итого','Статус']);
+
+  let bW = 0, bF = 0, bD = 0, bT = 0;
+  brigMonthList().forEach(b => {
+    const c = brigCalc(b);
+    bW += c.workers; bF += c.fore; bD += c.delivery; bT += c.total;
+    const isH = b.unit !== 'piece';
+    rows.push([
+      b.date, b.name, Math.max(1, +b.people || 1),
+      isH ? 'Почасово' : 'Сдельно',
+      isH ? fmt(b.hours) : '',
+      isH ? fmt(c.manHours) : '',
+      !isH ? fmt(b.qty) : '',
+      !isH ? (b.unitName || 'ед.') : '',
+      fmt(b.rate),
+      fmt(c.workers), fmt(c.fore), foreModeText(b),
+      fmt(c.delivery), deliveryModeText(b), fmt(c.total),
+      b.paid ? 'Выплачено' : 'Не выплачено'
+    ]);
+  });
+  rows.push(['ИТОГО БРИГАДЫ','','','','','','','','', fmt(bW), fmt(bF), '', fmt(bD), '', fmt(bT)]);
+  rows.push([]);
+  rows.push(['ОБЩИЙ ИТОГ РАСХОДОВ НА ОПЛАТУ ТРУДА ЗА МЕСЯЦ', fmt(tOut + bT), '₽']);
+
+  const csv = '\uFEFF' + rows.map(r => r.map(csvCell).join(';')).join('\r\n');
+  const name = `Табель_ФОТ_${y}-${String(m + 1).padStart(2, '0')}.csv`;
+  downloadFile(name, csv, 'text/csv;charset=utf-8');
+  toast('CSV выгружен');
+}
+function downloadFile(name, content, type) {
+  const blob = new Blob([content], { type: type || 'application/octet-stream' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+}
+
+/* =========================================================
+   БАЗА (JSON)
+   ========================================================= */
+function saveDB() {
+  const name = `hademar_baza_${todayStr()}.json`;
+  downloadFile(name, JSON.stringify(state, null, 2), 'application/json');
+  toast('База сохранена в файл');
+}
+function loadDBFile(input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const o = JSON.parse(r.result);
+      if (!o || typeof o !== 'object') throw new Error('Неверный формат');
+      if (!confirm('Заменить текущую базу данными из файла?')) return;
+      state = Object.assign({
+        employees: [], ts: {}, brigades: [], pay: {}, settings: { gasUrl: '', view: null }
+      }, o);
+      migrateState();
+      save();
+      if (state.settings.view) { view.year = state.settings.view.year; view.month = state.settings.view.month; }
+      buildPeriod(); renderAll();
+      toast('База загружена');
+    } catch (e) {
+      toast('Ошибка чтения файла: ' + e.message);
+    }
+    input.value = '';
+  };
+  r.readAsText(f, 'utf-8');
+}
+
+/* =========================================================
+   ОБЛАКО (Google Apps Script)
+   ========================================================= */
+function openSettings() {
+  $('sheet').innerHTML = `
+    <div class="sheet-head">
+      <div>
+        <div class="sh-title">⚙️ Настройка облака</div>
+        <div class="sh-sub">Google Apps Script</div>
+      </div>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <label class="fld full"><span>URL веб-приложения (заканчивается на /exec)</span>
+      <input type="url" id="gasUrl" value="${esc(state.settings.gasUrl || '')}"
+             placeholder="https://script.google.com/macros/s/…/exec">
+    </label>
+    <div class="hint">
+      Скрипт должен принимать:<br>
+      • <b>GET ?action=load</b> → вернуть JSON вида <code>{ok:true,data:{…}}</code><br>
+      • <b>POST</b> c телом <code>{action:'save',payload:{…}}</code> → сохранить в PropertiesService / Drive.
+    </div>
+    <div class="sheet-actions">
+      <button class="btn ghost" onclick="closeModal()">Отмена</button>
+      <button class="btn primary" onclick="saveSettings()">Сохранить</button>
+    </div>
+  `;
+  $('overlay').classList.remove('hidden');
+}
+function saveSettings() {
+  const u = $('gasUrl').value.trim();
+  state.settings.gasUrl = u;
+  save(); closeModal();
+  setSync(u ? 'ok' : '');
+  toast(u ? 'URL сохранён' : 'URL очищен');
+}
+async function cloudSave() {
+  const url = state.settings.gasUrl;
+  if (!url) { openSettings(); return; }
+  setSync('busy');
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'save', payload: state, ts: Date.now() }),
+      redirect: 'follow'
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    setSync('ok');
+    toast('Сохранено в облако ☁️');
+  } catch (e) {
+    setSync('err');
+    toast('Ошибка облака: ' + e.message);
+  }
+}
+async function cloudLoad() {
+  const url = state.settings.gasUrl;
+  if (!url) { openSettings(); return; }
+  if (!confirm('Загрузить базу из облака? Текущие данные будут заменены.')) return;
+  setSync('busy');
+  try {
+    const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'action=load&t=' + Date.now(),
+      { method: 'GET', redirect: 'follow' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const txt = await res.text();
+    let o;
+    try { o = JSON.parse(txt); } catch (_) { throw new Error('Ответ не JSON'); }
+    const data = o && o.data ? o.data : o;
+    if (!data || typeof data !== 'object' || (!data.employees && !data.ts)) {
+      throw new Error('Пустые или неверные данные');
+    }
+    state = Object.assign({
+      employees: [], ts: {}, brigades: [], pay: {}, settings: { gasUrl: url, view: null }
+    }, data);
+    state.settings = Object.assign({ gasUrl: url, view: null }, state.settings || {});
+    state.settings.gasUrl = url;
+    migrateState();
+    save();
+    if (state.settings.view) { view.year = state.settings.view.year; view.month = state.settings.view.month; }
+    buildPeriod(); renderAll();
+    setSync('ok');
+    toast('Загружено из облака ☁️');
+  } catch (e) {
+    setSync('err');
+    toast('Ошибка загрузки: ' + e.message);
+  }
+}
+
+/* =========================================================
+   МОДАЛКА / UI
+   ========================================================= */
+function closeModal() {
+  $('overlay').classList.add('hidden');
+  $('sheet').innerHTML = '';
+  cellCtx = null;
+  editEmp = null;
+}
+function renderAll() {
+  renderTimesheet();
+  renderBrigades();
+  renderEmployees();
+  renderSummary();
+}
+function bindTabs() {
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.tabpane').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      $('tab-' + t.dataset.tab).classList.add('active');
+      window.scrollTo({ top: 0 });
+    });
+  });
+}
+function seedIfEmpty() {
+  if (state.employees.length) return;
+  if (state.settings._seeded) return;
+  state.employees = [
+    { id: uid(), name: 'Хадэмар (Управляющий)', position: 'Управляющий', payType: 'salary', salary: 60000, rate: 0, rateKg: 0, prorate: false, archived: false },
+    { id: uid(), name: 'Иванова Мария', position: 'Тепличница', payType: 'hourly', rate: 320, rateKg: 0, salary: 0, prorate: false, archived: false },
+    { id: uid(), name: 'Сборщик №1', position: 'Сборщик', payType: 'piece', rate: 45, rateKg: 0, salary: 0, prorate: false, archived: false }
+  ];
+  state.settings._seeded = true;
+  save();
+}
+
+function init() {
+  loadLocal();
+  seedIfEmpty();
+  buildPeriod();
+  bindTabs();
+
+  $('selMonth').addEventListener('change', e => {
+    view.month = +e.target.value;
+    state.settings.view = { year: view.year, month: view.month };
+    save(); renderAll();
+  });
+  $('selYear').addEventListener('change', e => {
+    view.year = +e.target.value;
+    state.settings.view = { year: view.year, month: view.month };
+    save(); renderAll();
+  });
+
+  brigReset();
+  setSync(state.settings.gasUrl ? 'ok' : '');
+  renderAll();
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+}
+
+init();
+</script>
+</body>
+</html>
