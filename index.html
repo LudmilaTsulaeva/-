@@ -116,9 +116,59 @@ td.emp-col,th.emp-col{text-align:left;position:sticky;left:0;background:#fff;z-i
     <div class="box"><h2>История выплат за выбранный период (исправить ✏️ или удалить ✕)</h2><div class="scroll"><table><thead><tr><th>Дата</th><th style="text-align:left">Сотрудник</th><th>Сумма</th><th style="text-align:left">Примечание</th><th></th></tr></thead><tbody id="payHistoryRows"></tbody></table></div></div>
   </div>
 <!-- --- КОНЕЦ ЧАСТИ 2 --- -->
-  <div id="p3" class="panel">
-    <div class="box"><h2>🚐 Новый выезд наёмной бригады</h2><div class="grid"><div><label class="fld">Дата:</label><input type="date" id="brDate"></div><div><label class="fld">Объект выезда:</label><select id="brObj"><option value="Теплица (Бизнес-инкубатор)">Теплица (Бизнес-инкубатор)</option><option value="Хутор Колос">Хутор Колос</option></select></div><div><label class="fld">Бригадир:</label><input type="text" id="brName"></div><div><label class="fld">Человек:</label><input type="number" id="brPeople" value="5"></div><div><label class="fld">Тип:</label><select id="brType"><option value="hourly">Почасово</option><option value="piece">Сдельно</option></select></div><div><label class="fld">Часов / кг:</label><input type="number" id="brQty" value="8" step="0.5"></div><div><label class="fld">Ставка ₽:</label><input type="number" id="brRate" value="350"></div><div><label class="fld">Бригадирские:</label><select id="brLeadType"><option value="fix">Фикс ₽</option><option value="per_person">С человека ₽</option><option value="pct">% от бригады</option></select></div><div><label class="fld">Значение:</label><input type="number" id="brLeadVal" value="1500"></div><div><label class="fld">Машина ₽:</label><input type="number" id="brCar" value="2000"></div><div><label class="fld">Статус:</label><select id="brPaid"><option value="false">Долг</option><option value="true">Оплачено</option></select></div></div><button type="button" class="btn-main" id="btnAddBrigade">➕ Добавить выезд</button></div>
-    <div class="box"><h2>История выездов наёмных бригад</h2><div class="scroll"><table><thead><tr><th>Дата</th><th>Объект</th><th>Бригадир</th><th>Рабочим</th><th>Бригадирские</th><th>Машина</th><th>Итого</th><th>Статус</th><th></th></tr></thead><tbody id="brRows"></tbody></table></div></div>
+    <div id="p3" class="panel">
+    <div class="box no-print">
+      <h2>🚐 Новый выезд наёмной бригады (сделка + почасовые + вид работ)</h2>
+      <div class="grid">
+        <div><label class="fld">Дата выезда:</label><input type="date" id="brDate"></div>
+        <div><label class="fld">Объект:</label><select id="brObj"><option value="Теплица (Бизнес-инкубатор)">Теплица (Бизнес-инкубатор)</option><option value="Хутор Колос" selected>Хутор Колос</option></select></div>
+        <div><label class="fld">Бригадир:</label><input type="text" id="brName" placeholder="Например: Лала"></div>
+        <div><label class="fld">Вид работ:</label><input type="text" id="brWorkType" placeholder="Выкопка голубики, прополка..."></div>
+      </div>
+      <div style="background:#f8fafc;padding:8px;border-radius:6px;border:1px solid #dce1e7;margin-bottom:8px">
+        <strong style="font-size:12px;color:#1b5e20">1. Основная часть бригады:</strong>
+        <div class="grid" style="margin-top:6px">
+          <div><label class="fld">Человек:</label><input type="number" id="brPeople" value="14"></div>
+          <div><label class="fld">Тип оплаты:</label><select id="brType"><option value="piece">Сдельно (кол-во × цена)</option><option value="hourly">Почасово (люди × часы × ставка)</option></select></div>
+          <div><label class="fld">Объём (шт/кг) или Часов:</label><input type="number" id="brQty" value="0" step="0.5"></div>
+          <div><label class="fld">Расценка, ₽:</label><input type="number" id="brRate" value="350"></div>
+        </div>
+        <strong style="font-size:12px;color:#1b5e20">2. Доп. люди на почасовой в этот же день (если были):</strong>
+        <div class="grid" style="margin-top:6px">
+          <div><label class="fld">Почасовых человек:</label><input type="number" id="brExtraPpl" value="0"></div>
+          <div><label class="fld">Часов на чел.:</label><input type="number" id="brExtraHrs" value="0" step="0.5"></div>
+          <div><label class="fld">Ставка почасовым, ₽/ч:</label><input type="number" id="brExtraRate" value="350"></div>
+        </div>
+      </div>
+      <div class="grid">
+        <div><label class="fld">Бригадирские:</label><select id="brLeadType"><option value="per_person" selected>С каждого человека, ₽</option><option value="fix">Фикс за день, ₽</option><option value="pct">% от бригады</option></select></div>
+        <div><label class="fld">Значение (₽ или %):</label><input type="number" id="brLeadVal" value="200"></div>
+        <div><label class="fld">Доставка (машина), ₽:</label><input type="number" id="brCar" value="8000"></div>
+        <div><label class="fld">Статус оплаты:</label><select id="brPaid"><option value="true">Оплачено</option><option value="false">Не оплачено (долг)</option></select></div>
+      </div>
+      <button type="button" class="btn-main" id="btnAddBrigade">➕ Добавить выезд бригады</button>
+    </div>
+
+    <div class="box" id="brPrintArea">
+      <h2>🚐 Сводка по наёмным бригадам (<span id="brPeriodLbl"></span>)</h2>
+      <div class="grid no-print" style="background:#f8fafc;padding:8px;border-radius:6px;border:1px solid #dce1e7;margin-bottom:8px">
+        <div><label class="fld">С даты:</label><input type="date" id="brFrom" value="2026-11-01"></div>
+        <div><label class="fld">По дату:</label><input type="date" id="brTo" value="2026-11-30"></div>
+        <div><label class="fld">Объект:</label><select id="brFilterObj"><option value="ALL">Все объекты</option><option value="Теплица (Бизнес-инкубатор)">Теплица (Бизнес-инкубатор)</option><option value="Хутор Колос">Хутор Колос</option></select></div>
+        <div><label class="fld">Бригадир:</label><select id="brFilterLead"><option value="ALL">Все бригадиры</option></select></div>
+        <div><label class="fld">Вид работ:</label><select id="brFilterWork"><option value="ALL">Все виды работ</option></select></div>
+      </div>
+      <div class="kpi-row" id="brKPI"></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Дата</th><th>Объект</th><th>Бригадир (чел.)</th><th>Вид работ</th><th>Сделка / Основн.</th><th>Почасовые</th><th>Бригадирские</th><th>Машина</th><th>Итого</th><th>Статус</th><th class="no-print"></th></tr></thead>
+          <tbody id="brRows"></tbody>
+        </table>
+      </div>
+      <div class="no-print" style="margin-top:10px">
+        <button type="button" class="btn-main" id="btnPrintBrigades">🖨️ Печать сводки по бригадам</button>
+      </div>
+    </div>
   </div>
   <div id="p4" class="panel">
     <div class="box"><h2>➕ Добавить сотрудника</h2><div class="grid"><div><label class="fld">ФИО:</label><input type="text" id="empName"></div><div><label class="fld">Объект:</label><select id="empObj"><option value="Теплица (Бизнес-инкубатор)">Теплица (Бизнес-инкубатор)</option><option value="Хутор Колос">Хутор Колос</option><option value="Офис (Бухгалтерия)">Офис (Бухгалтерия)</option></select></div><div><label class="fld">Должность:</label><input type="text" id="empPos"></div><div><label class="fld">Оплата:</label><select id="empPayType"><option value="hourly">Почасовая ₽/ч</option><option value="piece">Сдельная ₽/кг</option><option value="salary">Оклад ₽/мес</option></select></div><div><label class="fld">Ставка / Оклад:</label><input type="number" id="empRateVal" value="350"></div></div><button type="button" class="btn-main" id="btnAddEmp">➕ Добавить</button></div>
@@ -365,8 +415,28 @@ function openEditPay(id){
   document.getElementById('editPayModal').style.display='flex';
 }
 function renderBrigades(){
-  var h='';DB.brigades.forEach(function(b,i){h+='<tr><td><b>'+b.date+'</b></td><td><span class="obj-badge">'+(b.obj||'Теплица (Бизнес-инкубатор)')+'</span></td><td><b>'+b.name+'</b> ('+b.people+')</td><td>'+Math.round(b.workPay)+' ₽</td><td>'+Math.round(b.leadPay)+' ₽</td><td>'+Math.round(b.carPay)+' ₽</td><td><b>'+Math.round(b.total)+' ₽</b></td><td><span class="tag '+(b.paid?'t-ok':'t-debt')+' toggle-br" data-i="'+i+'" style="cursor:pointer">'+(b.paid?'Оплачено':'Долг')+' ↻</span></td><td><button type="button" class="btn-del del-br" data-i="'+i+'">✕</button></td></tr>';});
-  document.getElementById('brRows').innerHTML=h||'<tr><td colspan="9">Нет выездов</td></tr>';
+  var dFrom=document.getElementById('brFrom').value||'2026-11-01',dTo=document.getElementById('brTo').value||'2026-11-30';
+  var fObj=document.getElementById('brFilterObj').value||'ALL';
+  var selL=document.getElementById('brFilterLead'),curL=selL.value||'ALL';
+  var selW=document.getElementById('brFilterWork'),curW=selW.value||'ALL';
+  var leads={},works={};
+  DB.brigades.forEach(function(b){if(b.name)leads[b.name]=true;if(b.workType)works[b.workType]=true;});
+  selL.innerHTML='<option value="ALL">Все бригадиры</option>';Object.keys(leads).forEach(function(k){selL.innerHTML+='<option value="'+k+'">'+k+'</option>';});selL.value=curL;
+  selW.innerHTML='<option value="ALL">Все виды работ</option>';Object.keys(works).forEach(function(k){selW.innerHTML+='<option value="'+k+'">'+k+'</option>';});selW.value=curW;
+
+  document.getElementById('brPeriodLbl').textContent=dFrom+' — '+dTo+(fObj!=='ALL'?' • '+fObj:'');
+  var h='',totAll=0,totDebt=0,totPpl=0;
+  DB.brigades.forEach(function(b,i){
+    if(b.date<dFrom||b.date>dTo)return;
+    if(fObj!=='ALL'&&(b.obj||'Хутор Колос')!==fObj)return;
+    if(curL!=='ALL'&&b.name!==curL)return;
+    if(curW!=='ALL'&&(b.workType||'')!==curW)return;
+    var exPay=b.extraPay||0,exPpl=b.extraPpl||0;
+    totAll+=b.total;if(!b.paid)totDebt+=b.total;totPpl+=(b.people+exPpl);
+    h+='<tr><td><b>'+b.date+'</b></td><td><span class="obj-badge">'+(b.obj||'Хутор Колос')+'</span></td><td><b>'+b.name+'</b> ('+b.people+(exPpl?'+'+exPpl:'')+' чел.)</td><td>'+(b.workType||'—')+'</td><td>'+Math.round(b.workPay).toLocaleString()+' ₽</td><td>'+Math.round(exPay).toLocaleString()+' ₽</td><td>'+Math.round(b.leadPay).toLocaleString()+' ₽</td><td>'+Math.round(b.carPay).toLocaleString()+' ₽</td><td><b>'+Math.round(b.total).toLocaleString()+' ₽</b></td><td><span class="tag '+(b.paid?'t-ok':'t-debt')+' toggle-br" data-i="'+i+'" style="cursor:pointer">'+(b.paid?'Оплачено':'Долг')+' ↻</span></td><td class="no-print"><button type="button" class="btn-del del-br" data-i="'+i+'">✕</button></td></tr>';
+  });
+  document.getElementById('brRows').innerHTML=h||'<tr><td colspan="11">Нет выездов по выбранным фильтрам</td></tr>';
+  document.getElementById('brKPI').innerHTML='<div class="kpi"><b>'+Math.round(totAll).toLocaleString()+' ₽</b><span>Итого по бригадам</span></div><div class="kpi"><b style="color:#c62828">'+Math.round(totDebt).toLocaleString()+' ₽</b><span>Остаток долга</span></div><div class="kpi"><b>'+totPpl+' чел.</b><span>Человеко-выходов</span></div>';
   document.querySelectorAll('.toggle-br').forEach(function(b){b.onclick=function(){DB.brigades[this.dataset.i].paid=!DB.brigades[this.dataset.i].paid;renderAll();};});
   document.querySelectorAll('.del-br').forEach(function(b){b.onclick=function(){DB.brigades.splice(this.dataset.i,1);renderAll();};});
 }
@@ -396,7 +466,8 @@ function renderFOT(){
   buildFotCheckboxes();
   var selectedIds=[];document.querySelectorAll('.fot-chk:checked').forEach(function(c){selectedIds.push(c.value);});
   var dFrom=document.getElementById('fotFrom').value||'2026-11-01',dTo=document.getElementById('fotTo').value||'2026-11-30';
-  document.getElementById('fotPrintPeriod').textContent=dFrom+' — '+dTo;
+  var selObj=document.getElementById('fotObjQuick').value||'ALL';
+  document.getElementById('fotPrintPeriod').textContent=dFrom+' — '+dTo+(selObj!=='ALL'?' ('+selObj+')':'');
   var tAcc=0,tPaid=0,h='';
   DB.employees.forEach(function(emp){
     if(emp.archived||selectedIds.indexOf(emp.id)===-1)return;
@@ -407,7 +478,11 @@ function renderFOT(){
   });
   document.getElementById('fotRows').innerHTML=h||'<tr><td colspan="10">Выберите хотя бы одного сотрудника галочкой</td></tr>';
   var brTot=0,brDebt=0;
-  DB.brigades.forEach(function(b){if(b.date>=dFrom&&b.date<=dTo){brTot+=b.total;if(!b.paid)brDebt+=b.total;}});
+  DB.brigades.forEach(function(b){
+    if(b.date>=dFrom&&b.date<=dTo&&(selObj==='ALL'||(b.obj||'Хутор Колос')===selObj)){
+      brTot+=b.total;if(!b.paid)brDebt+=b.total;
+    }
+  });
   document.getElementById('fotBrigadeSummary').innerHTML=brTot>0?'<b>🚐 Наёмные бригады за период:</b> начислено '+Math.round(brTot).toLocaleString()+' ₽ (в т.ч. не оплачено: <span style="color:#c62828">'+Math.round(brDebt).toLocaleString()+' ₽</span>)':'';
   document.getElementById('fotKPI').innerHTML='<div class="kpi"><b>'+Math.round(tAcc).toLocaleString()+' ₽</b><span>Начислено штату</span></div><div class="kpi"><b>'+Math.round(tPaid).toLocaleString()+' ₽</b><span>Выплачено штату</span></div><div class="kpi"><b>'+Math.round(brTot).toLocaleString()+' ₽</b><span>Наёмные бригады</span></div><div class="kpi"><b>'+Math.round(tAcc+brTot).toLocaleString()+' ₽</b><span>Итого ФОТ за период</span></div>';
 }
@@ -463,7 +538,22 @@ document.getElementById('btnCloseModal').onclick=function(){document.getElementB
 document.getElementById('btnSaveCell').onclick=function(){var ym=document.getElementById('monthPicker').value||'2026-11';if(!DB.ts[ym])DB.ts[ym]={};if(!DB.ts[ym][activeEdit.empId])DB.ts[ym][activeEdit.empId]={};DB.ts[ym][activeEdit.empId][activeEdit.day]={h:parseFloat(document.getElementById('mHours').value)||0,kg:parseFloat(document.getElementById('mKg').value)||0,st:document.getElementById('mStatus').value.trim()};document.getElementById('cellModal').style.display='none';renderAll();};
 document.getElementById('monthPicker').onchange=renderAll;
 document.getElementById('btnAddPayment').onclick=function(){var dt=document.getElementById('payDate').value,empId=document.getElementById('payEmpSelect').value,amt=parseFloat(document.getElementById('payAmount').value)||0,note=document.getElementById('payNote').value.trim();if(!dt||!empId||amt<=0)return;DB.payouts.push({id:Date.now(),date:dt,empId:empId,amount:amt,note:note});document.getElementById('payAmount').value='';renderAll();};
-document.getElementById('btnAddBrigade').onclick=function(){var dt=document.getElementById('brDate').value,ob=document.getElementById('brObj').value,nm=document.getElementById('brName').value.trim()||'Бригада',ppl=parseInt(document.getElementById('brPeople').value,10)||1,tp=document.getElementById('brType').value,qty=parseFloat(document.getElementById('brQty').value)||0,rt=parseFloat(document.getElementById('brRate').value)||0,lt=document.getElementById('brLeadType').value,lv=parseFloat(document.getElementById('brLeadVal').value)||0,car=parseFloat(document.getElementById('brCar').value)||0,pd=document.getElementById('brPaid').value==='true',wp=tp==='hourly'?(ppl*qty*rt):(qty*rt),lp=lt==='fix'?lv:(lt==='per_person'?ppl*lv:wp*(lv/100));DB.brigades.unshift({date:dt,obj:ob,name:nm,people:ppl,workPay:wp,leadPay:lp,carPay:car,total:wp+lp+car,paid:pd});renderAll();};
+['brFrom','brTo','brFilterObj','brFilterLead','brFilterWork'].forEach(function(id){document.getElementById(id).onchange=renderBrigades;});
+document.getElementById('btnPrintBrigades').onclick=function(){
+  var st=document.createElement('style');st.id='tmpBrPrint';
+  st.innerHTML='@media print{#p5{display:none!important}#p3{display:block!important}}';
+  document.head.appendChild(st);window.print();st.remove();
+};
+document.getElementById('btnAddBrigade').onclick=function(){
+  var dt=document.getElementById('brDate').value,ob=document.getElementById('brObj').value,nm=document.getElementById('brName').value.trim()||'Бригада',wt=document.getElementById('brWorkType').value.trim();
+  var ppl=parseInt(document.getElementById('brPeople').value,10)||0,tp=document.getElementById('brType').value,qty=parseFloat(document.getElementById('brQty').value)||0,rt=parseFloat(document.getElementById('brRate').value)||0;
+  var exP=parseInt(document.getElementById('brExtraPpl').value,10)||0,exH=parseFloat(document.getElementById('brExtraHrs').value)||0,exR=parseFloat(document.getElementById('brExtraRate').value)||0;
+  var lt=document.getElementById('brLeadType').value,lv=parseFloat(document.getElementById('brLeadVal').value)||0,car=parseFloat(document.getElementById('brCar').value)||0,pd=document.getElementById('brPaid').value==='true';
+  var wp=tp==='hourly'?(ppl*qty*rt):(qty*rt),exPay=exP*exH*exR,totPpl=ppl+exP;
+  var lp=lt==='fix'?lv:(lt==='per_person'?totPpl*lv:(wp+exPay)*(lv/100));
+  DB.brigades.unshift({date:dt,obj:ob,name:nm,workType:wt,people:ppl,extraPpl:exP,workPay:wp,extraPay:exPay,leadPay:lp,carPay:car,total:wp+exPay+lp+car,paid:pd});
+  renderAll();
+};
 document.getElementById('btnAddEmp').onclick=function(){var nm=document.getElementById('empName').value.trim(),ob=document.getElementById('empObj').value,ps=document.getElementById('empPos').value.trim()||'Рабочий',pt=document.getElementById('empPayType').value,v=parseFloat(document.getElementById('empRateVal').value)||0;if(!nm)return;DB.employees.push({id:'emp_'+Date.now(),name:nm,obj:ob,position:ps,payType:pt,salary:pt==='salary'?v:0,rate:pt!=='salary'?v:0,archived:false});document.getElementById('empName').value='';document.getElementById('fotEmpChecks').innerHTML='';renderAll();};
 document.getElementById('btnExportCSV').onclick=function(){var df=document.getElementById('fotFrom').value,dt=document.getElementById('fotTo').value,csv='\uFEFFВедомость '+df+' — '+dt+'\nСотрудник;Объект;Дней;Часы/Кг;Тариф;Премии;Удерж;Начислено;Выплачено\n';document.querySelectorAll('#fotRows tr').forEach(function(r){var l=[];r.querySelectorAll('td').forEach(function(c){l.push(c.innerText.replace(/\s+/g,' ').trim());});csv+=l.join(';')+'\n';});var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='vedomost_'+df+'_'+dt+'.csv';a.click();};
 document.getElementById('btnCloudSet').onclick=function(){var u=prompt('URL Google Apps Script (/exec):',DB.settings.gasUrl||'');if(u!==null){DB.settings.gasUrl=u.trim();saveLocal();}};
