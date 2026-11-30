@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Табель и ФОТ — Хадэмар v4.2</title>
+<title>Табель и ФОТ — Хадэмар v5.0 (2 объекта)</title>
 <style>
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{margin:0;background:#f2f5f8;color:#1b242c;padding-bottom:40px}
@@ -16,41 +16,38 @@ body{margin:0;background:#f2f5f8;color:#1b242c;padding-bottom:40px}
 .nav{display:flex;background:#fff;border-bottom:2px solid #dce1e7;overflow-x:auto;position:sticky;top:0;z-index:25}
 .nav label{flex:1;min-width:110px;padding:11px 8px;text-align:center;font-size:12px;font-weight:700;color:#576574;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
 #tab1:checked~.nav label[for="tab1"],#tab2:checked~.nav label[for="tab2"],#tab3:checked~.nav label[for="tab3"],#tab4:checked~.nav label[for="tab4"],#tab5:checked~.nav label[for="tab5"]{color:#1b5e20;border-bottom-color:#1b5e20;background:#e8f5e9}
-.wrap{max-width:1180px;margin:0 auto;padding:12px}.panel{display:none}
+.wrap{max-width:1200px;margin:0 auto;padding:12px}.panel{display:none}
 #tab1:checked~.wrap #p1,#tab2:checked~.wrap #p2,#tab3:checked~.wrap #p3,#tab4:checked~.wrap #p4,#tab5:checked~.wrap #p5{display:block}
 .box{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;border:1px solid #dce1e7}
 .box h2{margin:0 0 10px;font-size:16px;color:#1b5e20}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
 label.fld{display:block;font-size:12px;font-weight:700;color:#576574;margin-bottom:4px}
 input,select{width:100%;padding:7px 9px;border:1px solid #cbd2d9;border-radius:6px;font-size:13px;margin-bottom:8px;background:#fff}
 .btn-main{background:#1b5e20;color:#fff;border:none;padding:8px 14px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer}
-.btn-sec{background:#fff;color:#1b5e20;border:1px solid #1b5e20;padding:5px 9px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer}
+.btn-sec{background:#fff;color:#1b5e20;border:1px solid #1b5e20;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer}
 .btn-del{background:#ffebee;color:#c62828;border:1px solid #ef9a9a;padding:4px 8px;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer}
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}
 th,td{padding:6px 5px;border:1px solid #e2e8f0;text-align:center}th{background:#f8fafc;color:#475569;font-weight:700}
-td.emp-col,th.emp-col{text-align:left;position:sticky;left:0;background:#fff;z-index:5;min-width:165px}th.emp-col{background:#f8fafc;z-index:6}
+td.emp-col,th.emp-col{text-align:left;position:sticky;left:0;background:#fff;z-index:5;min-width:170px}th.emp-col{background:#f8fafc;z-index:6}
 .wknd{background:#f1f5f9!important}.day-cell{cursor:pointer;min-width:32px;font-weight:700}.has-h{background:#e8f5e9;color:#1b5e20}
 .tag{display:inline-block;padding:3px 7px;border-radius:5px;font-size:11px;font-weight:700}
 .t-debt{background:#ffebee;color:#c62828}.t-ok{background:#e8f5e9;color:#1b5e20}.t-over{background:#e3f2fd;color:#0d47a1}
-.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
-.kpi{background:#f8fafc;border:1px solid #dce1e7;border-radius:8px;padding:10px;text-align:center}.kpi b{display:block;font-size:18px;color:#1b5e20}.kpi span{font-size:11px;color:#576574;font-weight:600}
+.obj-badge{display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;background:#eef2f6;color:#334e68}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-bottom:12px}
+.kpi{background:#f8fafc;border:1px solid #dce1e7;border-radius:8px;padding:10px;text-align:center}.kpi b{display:block;font-size:17px;color:#1b5e20}.kpi span{font-size:11px;color:#576574;font-weight:600}
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:50;align-items:center;justify-content:center;padding:12px}
-.modal-card{background:#fff;border-radius:10px;padding:16px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto}
+.modal-card{background:#fff;border-radius:10px;padding:16px;width:100%;max-width:580px;max-height:90vh;overflow-y:auto}
 .bulk-box{display:none;background:#f1f8e9;border:2px solid #2e7d32;border-radius:8px;padding:12px;margin-bottom:12px}
-.chk-list{display:flex;flex-wrap:wrap;gap:6px;max-height:115px;overflow-y:auto;padding:8px;border:1px solid #cbd2d9;border-radius:6px;background:#fff;margin-bottom:8px}
+.chk-list{display:flex;flex-wrap:wrap;gap:6px;max-height:110px;overflow-y:auto;padding:8px;border:1px solid #cbd2d9;border-radius:6px;background:#fff;margin-bottom:8px}
 .chk-item{display:inline-flex;align-items:center;gap:4px;background:#f1f5f9;padding:4px 8px;border-radius:5px;font-size:12px;cursor:pointer}
 .chk-item input{width:auto;margin:0}
-@media print{
-  .header,.nav,.no-print,#p1,#p2,#p3,#p4{display:none!important}
-  #p5{display:block!important}
-  body{background:#fff;padding:0}.box{border:none;padding:0}
-}
+@media print{.header,.nav,.no-print,#p1,#p2,#p3,#p4{display:none!important}#p5{display:block!important}body{background:#fff;padding:0}.box{border:none;padding:0}}
 </style>
 </head>
 <!-- --- КОНЕЦ ЧАСТИ 1 --- -->
 <body>
 <div class="header">
-  <div><h1>⏱️ Табель и ФОТ — Теплица Хадэмар v4.2</h1><small>Смены, сборщики, сверка по периодам и печать ведомости</small></div>
+  <div><h1>⏱️ Табель и ФОТ — Теплица Хадэмар v5.0</h1><small>Бизнес-инкубатор • хутор Колос • Офис • Бригады и Пятницы</small></div>
   <div class="cloud-bar">
     <span id="syncStatus" class="status-pill">🟢 База готова</span>
     <button type="button" class="c-btn" id="btnCopyReport">📋 Отчёт за день</button>
@@ -64,25 +61,35 @@ td.emp-col,th.emp-col{text-align:left;position:sticky;left:0;background:#fff;z-i
 </div>
 <input type="radio" name="tabs" id="tab1" class="tab-radio" checked><input type="radio" name="tabs" id="tab2" class="tab-radio"><input type="radio" name="tabs" id="tab3" class="tab-radio"><input type="radio" name="tabs" id="tab4" class="tab-radio"><input type="radio" name="tabs" id="tab5" class="tab-radio">
 <div class="nav">
-  <label for="tab1">📅 Табель и Сборы</label><label for="tab2">💸 Выплаты (Пятницы) и Сверка</label><label for="tab3">🚐 Наёмные бригады</label><label for="tab4">👥 Сотрудники и Ставки</label><label for="tab5">💰 Сводная ведомость (ФОТ)</label>
+  <label for="tab1">📅 Табель и Сборы</label><label for="tab2">💸 Выплаты, Премии и Сверка</label><label for="tab3">🚐 Наёмные бригады</label><label for="tab4">👥 Сотрудники и Объекты</label><label for="tab5">💰 Сводная ведомость (ФОТ)</label>
 </div>
 <div class="wrap">
   <div id="p1" class="panel">
     <div class="box">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
         <h2 style="margin:0">Табель рабочего времени</h2>
-        <div style="display:flex;gap:8px;align-items:center"><button type="button" class="btn-main" id="btnOpenBulk">🍓 Быстрый сбор (Сборщики)</button><input type="month" id="monthPicker" value="2026-11" style="margin:0;width:145px"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+          <select id="tsObjFilter" style="margin:0;width:185px">
+            <option value="ALL">🏢 Все объекты</option>
+            <option value="Теплица (Бизнес-инкубатор)">🌱 Теплица (Бизнес-инкубатор)</option>
+            <option value="Хутор Колос">🚜 Хутор Колос</option>
+            <option value="Офис (Бухгалтерия)">💼 Офис (Бухгалтерия)</option>
+          </select>
+          <button type="button" class="btn-main" id="btnOpenBulk">🍓 Быстрый сбор</button>
+          <input type="month" id="monthPicker" value="2026-11" style="margin:0;width:140px">
+        </div>
       </div>
       <div id="bulkPanel" class="bulk-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><strong style="color:#1b5e20">🍓 Ведомость сбора (только сборщики)</strong><button type="button" class="btn-del" id="btnCloseBulk">✕</button></div>
         <div class="grid">
           <div><label class="fld">Дата сбора:</label><input type="date" id="bulkDate"></div>
+          <div><label class="fld">Объект сбора:</label><select id="bulkObj"><option value="Теплица (Бизнес-инкубатор)">Теплица (Бизнес-инкубатор)</option><option value="Хутор Колос">Хутор Колос</option></select></div>
           <div><label class="fld">Фасовка коррекса:</label><select id="bulkCorrexPreset"><option value="100">Коррекс 100 г</option><option value="200">Коррекс 200 г</option><option value="250" selected>Коррекс 250 г</option><option value="500">Коррекс 500 г</option><option value="custom">Свой вес ↓</option></select></div>
           <div><label class="fld">Вес 1 коррекса, г:</label><input type="number" id="bulkGrams" value="250"></div>
           <div style="display:flex;align-items:center;padding-top:12px"><strong id="bulkTotalInfo" style="color:#1b5e20">Итого: 0 кг | 0 ₽</strong></div>
         </div>
         <div style="display:flex;gap:6px;margin-bottom:8px"><input type="text" id="newPickerName" placeholder="Вписать имя нового сборщика..." style="flex:2;margin:0"><input type="number" id="newPickerRate" value="45" style="width:80px;margin:0"><button type="button" class="btn-sec" id="btnQuickAddPicker">➕ Добавить сборщика</button></div>
-        <div class="scroll"><table><thead><tr><th style="text-align:left">Имя сборщика (можно править)</th><th>Ставка ₽/кг</th><th>Коррексов, шт</th><th>Или весом, кг</th><th>Начислено</th></tr></thead><tbody id="bulkRows"></tbody></table></div>
+        <div class="scroll"><table><thead><tr><th style="text-align:left">Имя сборщика (можно править)</th><th>Объект</th><th>Ставка ₽/кг</th><th>Коррексов, шт</th><th>Или весом, кг</th><th>Начислено</th></tr></thead><tbody id="bulkRows"></tbody></table></div>
         <button type="button" class="btn-main" id="btnSaveBulk" style="margin-top:8px">💾 Записать сбор в табель</button>
       </div>
       <div class="scroll"><table id="tsTable"></table></div>
@@ -90,54 +97,49 @@ td.emp-col,th.emp-col{text-align:left;position:sticky;left:0;background:#fff;z-i
   </div>
   <div id="p2" class="panel">
     <div class="box">
-      <h2>Баланс расчётов и Сверка за период</h2>
+      <h2>Баланс расчётов, Накопительный долг и Сверка за период</h2>
       <div class="grid" style="background:#f8fafc;padding:8px;border-radius:8px;border:1px solid #dce1e7;margin-bottom:10px">
-        <div>
-          <label class="fld">Период сверки:</label>
-          <select id="audMode">
-            <option value="month" selected>За выбранный месяц</option>
-            <option value="year">За выбранный год</option>
-            <option value="range">Произвольный период (С — По)</option>
-            <option value="all">За всё время</option>
-          </select>
-        </div>
+        <div><label class="fld">Фильтр по объекту:</label><select id="audObjFilter"><option value="ALL">Все объекты</option><option value="Теплица (Бизнес-инкубатор)">Теплица (Бизнес-инкубатор)</option><option value="Хутор Колос">Хутор Колос</option><option value="Офис (Бухгалтерия)">Офис (Бухгалтерия)</option></select></div>
+        <div><label class="fld">Период сверки:</label><select id="audMode"><option value="month" selected>За выбранный месяц</option><option value="year">За выбранный год</option><option value="range">Произвольный период (С — По)</option><option value="all">За всё время</option></select></div>
         <div id="audBoxMonth"><label class="fld">Месяц:</label><input type="month" id="audMonth" value="2026-11"></div>
         <div id="audBoxYear" style="display:none"><label class="fld">Год:</label><input type="number" id="audYear" value="2026"></div>
         <div id="audBoxFrom" style="display:none"><label class="fld">С даты:</label><input type="date" id="audFrom" value="2026-10-01"></div>
         <div id="audBoxTo" style="display:none"><label class="fld">По дату:</label><input type="date" id="audTo" value="2026-11-30"></div>
       </div>
       <div class="kpi-row" id="payKPI"></div>
-      <div class="scroll"><table><thead><tr><th style="text-align:left">Сотрудник</th><th>Начислено за период</th><th>Выплачено за период</th><th>Последний расчёт</th><th>Сальдо за период</th><th>Сверка и Расчёт</th></tr></thead><tbody id="balanceRows"></tbody></table></div>
+      <div class="scroll"><table><thead><tr><th style="text-align:left">Сотрудник (Объект)</th><th>Начислено за период</th><th>Выплачено за период</th><th>Сальдо периода</th><th>Общий долг на сегодня</th><th>Действия</th></tr></thead><tbody id="balanceRows"></tbody></table></div>
     </div>
-    <div class="box"><h2>💸 Записать пятничную / частичную выплату</h2><div class="grid"><div><label class="fld">Дата выплаты:</label><input type="date" id="payDate"></div><div><label class="fld">Сотрудник:</label><select id="payEmpSelect"></select></div><div><label class="fld">Сумма, ₽:</label><input type="number" id="payAmount"></div><div><label class="fld">Примечание:</label><input type="text" id="payNote" value="Пятничный расчёт"></div></div><button type="button" class="btn-main" id="btnAddPayment">💾 Провести выплату</button></div>
+    <div class="grid">
+      <div class="box"><h2>💸 Провести пятничную выплату</h2><label class="fld">Дата выплаты:</label><input type="date" id="payDate"><label class="fld">Сотрудник:</label><select id="payEmpSelect"></select><label class="fld">Сумма, ₽:</label><input type="number" id="payAmount"><label class="fld">Примечание:</label><input type="text" id="payNote" value="Пятничный расчёт"><button type="button" class="btn-main" id="btnAddPayment">💾 Провести выплату</button></div>
+      <div class="box"><h2>🎁 Начислить премию (+) или удержание (−)</h2><label class="fld">Месяц начисления:</label><input type="month" id="adjYm" value="2026-11"><label class="fld">Сотрудник:</label><select id="adjEmpSelect"></select><label class="fld">Тип операции:</label><select id="adjType"><option value="bonus">➕ Премия / Доплата (+)</option><option value="adv">➖ Удержание / Штраф / Аванс (−)</option></select><label class="fld">Сумма, ₽:</label><input type="number" id="adjAmount" placeholder="1000"><button type="button" class="btn-main" id="btnAddAdj">✅ Применить к расчёту</button></div>
+    </div>
     <div class="box"><h2>История выплат за выбранный период (исправить ✏️ или удалить ✕)</h2><div class="scroll"><table><thead><tr><th>Дата</th><th style="text-align:left">Сотрудник</th><th>Сумма</th><th style="text-align:left">Примечание</th><th></th></tr></thead><tbody id="payHistoryRows"></tbody></table></div></div>
   </div>
 <!-- --- КОНЕЦ ЧАСТИ 2 --- -->
   <div id="p3" class="panel">
-    <div class="box"><h2>🚐 Новый выезд наёмной бригады</h2><div class="grid"><div><label class="fld">Дата:</label><input type="date" id="brDate"></div><div><label class="fld">Бригадир:</label><input type="text" id="brName"></div><div><label class="fld">Человек:</label><input type="number" id="brPeople" value="5"></div><div><label class="fld">Тип:</label><select id="brType"><option value="hourly">Почасово</option><option value="piece">Сдельно</option></select></div><div><label class="fld">Часов / кг:</label><input type="number" id="brQty" value="8" step="0.5"></div><div><label class="fld">Ставка ₽:</label><input type="number" id="brRate" value="350"></div><div><label class="fld">Бригадирские:</label><select id="brLeadType"><option value="fix">Фикс ₽</option><option value="per_person">С человека ₽</option><option value="pct">% от бригады</option></select></div><div><label class="fld">Значение:</label><input type="number" id="brLeadVal" value="1500"></div><div><label class="fld">Машина ₽:</label><input type="number" id="brCar" value="2000"></div><div><label class="fld">Статус:</label><select id="brPaid"><option value="false">Долг</option><option value="true">Оплачено</option></select></div></div><button type="button" class="btn-main" id="btnAddBrigade">➕ Добавить выезд</button></div>
-    <div class="box"><h2>История выездов</h2><div class="scroll"><table><thead><tr><th>Дата</th><th>Бригадир</th><th>Рабочим</th><th>Бригадирские</th><th>Машина</th><th>Итого</th><th>Статус</th><th></th></tr></thead><tbody id="brRows"></tbody></table></div></div>
+    <div class="box"><h2>🚐 Новый выезд наёмной бригады</h2><div class="grid"><div><label class="fld">Дата:</label><input type="date" id="brDate"></div><div><label class="fld">Объект выезда:</label><select id="brObj"><option value="Теплица (Бизнес-инкубатор)">Теплица (Бизнес-инкубатор)</option><option value="Хутор Колос">Хутор Колос</option></select></div><div><label class="fld">Бригадир:</label><input type="text" id="brName"></div><div><label class="fld">Человек:</label><input type="number" id="brPeople" value="5"></div><div><label class="fld">Тип:</label><select id="brType"><option value="hourly">Почасово</option><option value="piece">Сдельно</option></select></div><div><label class="fld">Часов / кг:</label><input type="number" id="brQty" value="8" step="0.5"></div><div><label class="fld">Ставка ₽:</label><input type="number" id="brRate" value="350"></div><div><label class="fld">Бригадирские:</label><select id="brLeadType"><option value="fix">Фикс ₽</option><option value="per_person">С человека ₽</option><option value="pct">% от бригады</option></select></div><div><label class="fld">Значение:</label><input type="number" id="brLeadVal" value="1500"></div><div><label class="fld">Машина ₽:</label><input type="number" id="brCar" value="2000"></div><div><label class="fld">Статус:</label><select id="brPaid"><option value="false">Долг</option><option value="true">Оплачено</option></select></div></div><button type="button" class="btn-main" id="btnAddBrigade">➕ Добавить выезд</button></div>
+    <div class="box"><h2>История выездов наёмных бригад</h2><div class="scroll"><table><thead><tr><th>Дата</th><th>Объект</th><th>Бригадир</th><th>Рабочим</th><th>Бригадирские</th><th>Машина</th><th>Итого</th><th>Статус</th><th></th></tr></thead><tbody id="brRows"></tbody></table></div></div>
   </div>
   <div id="p4" class="panel">
-    <div class="box"><h2>➕ Добавить сотрудника</h2><div class="grid"><div><label class="fld">ФИО:</label><input type="text" id="empName"></div><div><label class="fld">Должность:</label><input type="text" id="empPos"></div><div><label class="fld">Оплата:</label><select id="empPayType"><option value="hourly">Почасовая ₽/ч</option><option value="piece">Сдельная ₽/кг</option><option value="salary">Оклад ₽/мес</option></select></div><div><label class="fld">Ставка / Оклад:</label><input type="number" id="empRateVal" value="350"></div></div><button type="button" class="btn-main" id="btnAddEmp">➕ Добавить</button></div>
-    <div class="box"><h2>👥 Штатные сотрудники</h2><div class="scroll"><table><thead><tr><th style="text-align:left">ФИО</th><th>Должность</th><th>Оплата</th><th>Ставка</th><th></th></tr></thead><tbody id="empRows"></tbody></table></div></div>
+    <div class="box"><h2>➕ Добавить сотрудника</h2><div class="grid"><div><label class="fld">ФИО:</label><input type="text" id="empName"></div><div><label class="fld">Объект:</label><select id="empObj"><option value="Теплица (Бизнес-инкубатор)">Теплица (Бизнес-инкубатор)</option><option value="Хутор Колос">Хутор Колос</option><option value="Офис (Бухгалтерия)">Офис (Бухгалтерия)</option></select></div><div><label class="fld">Должность:</label><input type="text" id="empPos"></div><div><label class="fld">Оплата:</label><select id="empPayType"><option value="hourly">Почасовая ₽/ч</option><option value="piece">Сдельная ₽/кг</option><option value="salary">Оклад ₽/мес</option></select></div><div><label class="fld">Ставка / Оклад:</label><input type="number" id="empRateVal" value="350"></div></div><button type="button" class="btn-main" id="btnAddEmp">➕ Добавить</button></div>
+    <div class="box"><h2>👥 Штатные сотрудники (можно сменить объект прямо в таблице)</h2><div class="scroll"><table><thead><tr><th style="text-align:left">ФИО</th><th>Объект</th><th>Должность</th><th>Оплата</th><th>Ставка</th><th></th></tr></thead><tbody id="empRows"></tbody></table></div></div>
   </div>
   <div id="p5" class="panel">
     <div class="box">
-      <h2>💰 Сводная ведомость (ФОТ) — Теплица Хадэмар (<span id="fotPrintPeriod"></span>)</h2>
+      <h2>💰 Сводная ведомость (ФОТ) — Хадэмар (<span id="fotPrintPeriod"></span>)</h2>
       <div class="no-print" style="background:#f8fafc;padding:10px;border-radius:8px;border:1px solid #dce1e7;margin-bottom:10px">
         <div class="grid">
           <div><label class="fld">С даты:</label><input type="date" id="fotFrom" value="2026-11-01"></div>
           <div><label class="fld">По дату:</label><input type="date" id="fotTo" value="2026-11-30"></div>
-          <div style="display:flex;align-items:flex-end;gap:6px;padding-bottom:8px">
-            <button type="button" class="btn-sec" id="btnFotSelAll">☑️ Выбрать всех</button>
-            <button type="button" class="btn-sec" id="btnFotSelNone">⬜ Снять всех</button>
-          </div>
+          <div><label class="fld">Быстрый выбор объекта:</label><select id="fotObjQuick"><option value="ALL">Все объекты</option><option value="Теплица (Бизнес-инкубатор)">Теплица (Бизнес-инкубатор)</option><option value="Хутор Колос">Хутор Колос</option><option value="Офис (Бухгалтерия)">Офис (Бухгалтерия)</option></select></div>
+          <div style="display:flex;align-items:flex-end;gap:6px;padding-bottom:8px"><button type="button" class="btn-sec" id="btnFotSelAll">☑️ Все</button><button type="button" class="btn-sec" id="btnFotSelNone">⬜ Снять</button></div>
         </div>
-        <label class="fld">Отметьте галочками сотрудников для ведомости (можно выбрать несколько):</label>
+        <label class="fld">Отметьте галочками сотрудников для ведомости:</label>
         <div id="fotEmpChecks" class="chk-list"></div>
       </div>
       <div class="kpi-row" id="fotKPI"></div>
-      <div class="scroll"><table><thead><tr><th style="text-align:left">Сотрудник</th><th>Должность</th><th>Дней</th><th>Часы/Кг</th><th>Тариф/Оклад</th><th>Премии</th><th>Авансы</th><th>Начислено</th><th>Выплачено</th><th>Подпись / Прим.</th></tr></thead><tbody id="fotRows"></tbody></table></div>
+      <div class="scroll"><table><thead><tr><th style="text-align:left">Сотрудник</th><th>Объект</th><th>Дней</th><th>Часы/Кг</th><th>Тариф/Оклад</th><th>Премии</th><th>Удерж.</th><th>Начислено</th><th>Выплачено</th><th>Подпись</th></tr></thead><tbody id="fotRows"></tbody></table></div>
+      <div id="fotBrigadeSummary" style="margin-top:10px;font-size:12px"></div>
       <div class="no-print" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
         <button type="button" class="btn-main" id="btnPrintFot">🖨️ Печать ведомости</button>
         <button type="button" class="btn-sec" id="btnExportCSV">📥 Скачать CSV (Excel)</button>
@@ -153,24 +155,37 @@ td.emp-col,th.emp-col{text-align:left;position:sticky;left:0;background:#fff;z-i
 document.addEventListener('DOMContentLoaded',function(){
 var DEFAULT_DB={
   employees:[
-    {id:"k53245if",name:"Аслан Водождоков (Управляющий)",position:"Управляющий",payType:"salary",salary:120000,rate:0,archived:false},
-    {id:"gbp7jrcy",name:"Дина",position:"Тепличница",payType:"hourly",rate:350,salary:0,archived:false},
-    {id:"2tr1bc69",name:"Сборщик №1",position:"Сборщик",payType:"piece",rate:45,salary:0,archived:false},
-    {id:"btxcwz3m",name:"Людмила",position:"Тепличница",payType:"hourly",rate:350,salary:0,archived:false},
-    {id:"v96fkwas",name:"Анзор",position:"садовод",payType:"hourly",rate:400,salary:0,archived:false},
-    {id:"6584zyd3",name:"Каюм",position:"садовод",payType:"hourly",rate:400,salary:0,archived:false},
-    {id:"51d3kw3u",name:"Тамерлан",position:"разнорабочий",payType:"hourly",rate:400,salary:0,archived:false},
-    {id:"1ismiw4s",name:"Артем",position:"разнорабочий",payType:"hourly",rate:400,salary:0,archived:false},
-    {id:"j4239qk9",name:"Амир",position:"грузчик",payType:"hourly",rate:300,salary:0,archived:false},
-    {id:"cachc9dg",name:"Светлана Аксюзова",position:"Тепличница",payType:"hourly",rate:500,salary:0,archived:false},
-    {id:"hbcuaqnq",name:"Юлия",position:"Бухгалтер",payType:"salary",salary:10000,rate:0,archived:false},
-    {id:"ht9ieqrw",name:"Зухра",position:"Бухгалтер",payType:"salary",salary:15000,rate:0,archived:false},
-    {id:"j6cpcdcp",name:"Астемир",position:"грузчик",payType:"hourly",rate:300,salary:0,archived:false}
+    {id:"k53245if",name:"Аслан Водождоков (Управляющий)",obj:"Теплица (Бизнес-инкубатор)",position:"Управляющий",payType:"salary",salary:120000,rate:0,archived:false},
+    {id:"gbp7jrcy",name:"Дина",obj:"Теплица (Бизнес-инкубатор)",position:"Тепличница",payType:"hourly",rate:350,salary:0,archived:false},
+    {id:"2tr1bc69",name:"Сборщик №1",obj:"Теплица (Бизнес-инкубатор)",position:"Сборщик",payType:"piece",rate:45,salary:0,archived:false},
+    {id:"btxcwz3m",name:"Людмила",obj:"Теплица (Бизнес-инкубатор)",position:"Тепличница",payType:"hourly",rate:350,salary:0,archived:false},
+    {id:"v96fkwas",name:"Анзор",obj:"Теплица (Бизнес-инкубатор)",position:"садовод",payType:"hourly",rate:400,salary:0,archived:false},
+    {id:"6584zyd3",name:"Каюм",obj:"Теплица (Бизнес-инкубатор)",position:"садовод",payType:"hourly",rate:400,salary:0,archived:false},
+    {id:"51d3kw3u",name:"Тамерлан",obj:"Теплица (Бизнес-инкубатор)",position:"разнорабочий",payType:"hourly",rate:400,salary:0,archived:false},
+    {id:"1ismiw4s",name:"Артем",obj:"Теплица (Бизнес-инкубатор)",position:"разнорабочий",payType:"hourly",rate:400,salary:0,archived:false},
+    {id:"j4239qk9",name:"Амир",obj:"Теплица (Бизнес-инкубатор)",position:"грузчик",payType:"hourly",rate:300,salary:0,archived:false},
+    {id:"cachc9dg",name:"Светлана Аксюзова",obj:"Теплица (Бизнес-инкубатор)",position:"Тепличница",payType:"hourly",rate:500,salary:0,archived:false},
+    {id:"hbcuaqnq",name:"Юлия",obj:"Офис (Бухгалтерия)",position:"Бухгалтер",payType:"salary",salary:10000,rate:0,archived:false},
+    {id:"ht9ieqrw",name:"Зухра",obj:"Офис (Бухгалтерия)",position:"Бухгалтер",payType:"salary",salary:15000,rate:0,archived:false},
+    {id:"j6cpcdcp",name:"Астемир",obj:"Теплица (Бизнес-инкубатор)",position:"грузчик",payType:"hourly",rate:300,salary:0,archived:false},
+    {id:"emp_1796049459029",name:"Разовый работник",obj:"Теплица (Бизнес-инкубатор)",position:"Тепличница",payType:"hourly",salary:0,rate:350,archived:false}
   ],
   ts:{
     "2026-10":{"v96fkwas":{"19":{h:0,kg:0,st:""},"20":{h:7,kg:0,st:""},"22":{h:3.5,kg:0,st:""},"23":{h:12,kg:0,st:""},"26":{h:8,kg:0,st:""},"27":{h:8,kg:0,st:""},"28":{h:6,kg:0,st:""},"29":{h:5,kg:0,st:""},"30":{h:9,kg:0,st:""}},"1ismiw4s":{"20":{h:10,kg:0,st:""},"22":{h:3.5,kg:0,st:""},"23":{h:9,kg:0,st:""},"26":{h:8,kg:0,st:""},"27":{h:8,kg:0,st:""},"28":{h:6,kg:0,st:""},"29":{h:5,kg:0,st:""},"30":{h:9,kg:0,st:""}},"cachc9dg":{"26":{h:6,kg:0,st:""},"27":{h:6,kg:0,st:""}}},
-    "2026-11":{"1ismiw4s":{"9":{h:9,kg:0,st:""},"10":{h:9,kg:0,st:""},"11":{h:3,kg:0,st:""},"27":{h:7,kg:0,st:""}},"v96fkwas":{"9":{h:9,kg:0,st:""},"10":{h:9,kg:0,st:""},"11":{h:3,kg:0,st:""},"12":{h:7,kg:0,st:""},"13":{h:8,kg:0,st:""},"14":{h:8,kg:0,st:""},"16":{h:8,kg:0,st:""},"17":{h:7,kg:0,st:""},"18":{h:7,kg:0,st:""},"19":{h:3.5,kg:0,st:""},"22":{h:9,kg:0,st:""},"23":{h:7,kg:0,st:""},"25":{h:4,kg:0,st:""},"27":{h:7,kg:0,st:""}},"j4239qk9":{"14":{h:5,kg:0,st:""},"22":{h:5,kg:0,st:""}},"6584zyd3":{"16":{h:8,kg:0,st:""},"17":{h:7,kg:0,st:""},"18":{h:7,kg:0,st:""},"19":{h:3.5,kg:0,st:""},"22":{h:9,kg:0,st:""},"23":{h:7,kg:0,st:""},"25":{h:4,kg:0,st:""},"27":{h:8.5,kg:0,st:""}},"51d3kw3u":{"22":{h:9,kg:0,st:""},"23":{h:7,kg:0,st:""},"25":{h:4,kg:0,st:""},"27":{h:8.5,kg:0,st:""}},"j6cpcdcp":{"22":{h:5,kg:0,st:""}},"cachc9dg":{"27":{h:6,kg:0,st:""}}}
+    "2026-11":{
+      "1ismiw4s":{"9":{h:9,kg:0,st:""},"10":{h:9,kg:0,st:""},"11":{h:3,kg:0,st:""},"27":{h:7,kg:0,st:""}},
+      "v96fkwas":{"9":{h:9,kg:0,st:""},"10":{h:9,kg:0,st:""},"11":{h:3,kg:0,st:""},"12":{h:7,kg:0,st:""},"13":{h:8,kg:0,st:""},"14":{h:8,kg:0,st:""},"16":{h:8,kg:0,st:""},"17":{h:7,kg:0,st:""},"18":{h:7,kg:0,st:""},"19":{h:3.5,kg:0,st:""},"22":{h:9,kg:0,st:""},"23":{h:7,kg:0,st:""},"25":{h:4,kg:0,st:""},"27":{h:7,kg:0,st:""}},
+      "j4239qk9":{"14":{h:5,kg:0,st:""},"22":{h:5,kg:0,st:""}},
+      "6584zyd3":{"16":{h:8,kg:0,st:""},"17":{h:7,kg:0,st:""},"18":{h:7,kg:0,st:""},"19":{h:3.5,kg:0,st:""},"22":{h:9,kg:0,st:""},"23":{h:7,kg:0,st:""},"25":{h:4,kg:0,st:""},"27":{h:8.5,kg:0,st:""}},
+      "51d3kw3u":{"22":{h:9,kg:0,st:""},"23":{h:7,kg:0,st:""},"25":{h:4,kg:0,st:""},"27":{h:8.5,kg:0,st:""}},
+      "j6cpcdcp":{"22":{h:5,kg:0,st:""}},
+      "cachc9dg":{"27":{h:6,kg:0,st:""}},
+      "emp_1796049459029":{"12":{h:7,kg:0,st:""},"16":{h:7,kg:0,st:""},"17":{h:6,kg:0,st:""},"18":{h:7,kg:0,st:""}},
+      "btxcwz3m":{"12":{h:7,kg:0,st:""},"13":{h:7,kg:0,st:""},"16":{h:7,kg:0,st:""},"17":{h:7,kg:0,st:""},"18":{h:7,kg:0,st:""},"19":{h:7,kg:0,st:""},"20":{h:8,kg:0,st:""},"24":{h:6,kg:0,st:""},"25":{h:7,kg:0,st:""}},
+      "gbp7jrcy":{"24":{h:8,kg:0,st:""},"25":{h:9,kg:0,st:""},"26":{h:7,kg:0,st:""}}
+    }
   },
+/* --- КОНЕЦ ЧАСТИ 4 --- */
   brigades:[],
   pay:{"2026-10":{"cachc9dg":{bonus:0,adv:600}},"2026-11":{"51d3kw3u":{bonus:0,adv:1200},"6584zyd3":{bonus:1000,adv:0}}},
   payouts:[
@@ -181,32 +196,29 @@ var DEFAULT_DB={
     {id:1795985334997,date:"2026-11-15",empId:"v96fkwas",amount:10100,note:"Пятничный расчёт"},{id:1795985360376,date:"2026-11-15",empId:"j4239qk9",amount:1500,note:"Пятничный расчёт"},
     {id:1795985399093,date:"2026-11-20",empId:"v96fkwas",amount:10200,note:"Пятничный расчёт"},{id:1795985408244,date:"2026-11-20",empId:"6584zyd3",amount:10200,note:"Пятничный расчёт"},
     {id:1795985444726,date:"2026-11-29",empId:"1ismiw4s",amount:2800,note:"Пятничный расчёт"},{id:1795985459460,date:"2026-11-29",empId:"v96fkwas",amount:10800,note:"Пятничный расчёт"},
-    {id:1795985492094,date:"2026-11-29",empId:"cachc9dg",amount:3000,note:"Пятничный расчёт"},{id:1795985509875,date:"2026-11-29",empId:"j4239qk9",amount:1500,note:"Пятничный расчёт"},
+    {id:1795985492094,date:"2026-11-29",empId:"cachc9dg",amount:2000,note:"Пятничный расчёт"},{id:1795985509875,date:"2026-11-29",empId:"j4239qk9",amount:1500,note:"Пятничный расчёт"},
     {id:1795985518486,date:"2026-11-29",empId:"j6cpcdcp",amount:1500,note:"Пятничный расчёт"},{id:1795985545264,date:"2026-11-29",empId:"6584zyd3",amount:11400,note:"Пятничный расчёт"},
     {id:1795985613476,date:"2026-11-15",empId:"hbcuaqnq",amount:10000,note:"Пятничный расчёт"},{id:1795985626570,date:"2026-11-12",empId:"ht9ieqrw",amount:15000,note:"Пятничный расчёт"},
-    {id:1795986583677,date:"2026-10-15",empId:"ht9ieqrw",amount:15000,note:"Пятничный расчёт"},{id:1795986597940,date:"2026-10-10",empId:"hbcuaqnq",amount:10000,note:"Пятничный расчёт"}
+    {id:1795986583677,date:"2026-10-15",empId:"ht9ieqrw",amount:15000,note:"Пятничный расчёт"},{id:1795986597940,date:"2026-10-10",empId:"hbcuaqnq",amount:10000,note:"Пятничный расчёт"},
+    {id:1796049581524,date:"2026-11-12",empId:"emp_1796049459029",amount:2450,note:"расчёт"},{id:1796049597580,date:"2026-11-12",empId:"btxcwz3m",amount:2450,note:"расчёт"},
+    {id:1796049764829,date:"2026-11-18",empId:"btxcwz3m",amount:9800,note:"расчёт"},{id:1796049775863,date:"2026-11-18",empId:"emp_1796049459029",amount:7000,note:"расчёт"},
+    {id:1796049901212,date:"2026-11-22",empId:"btxcwz3m",amount:5250,note:"расчёт"},{id:1796050016432,date:"2026-11-28",empId:"btxcwz3m",amount:4550,note:"расчёт"},
+    {id:1796050026232,date:"2026-11-28",empId:"gbp7jrcy",amount:8400,note:"расчёт"}
   ],
   settings:{gasUrl:"https://google.com"}
 };
-/* --- КОНЕЦ ЧАСТИ 4 --- */
+/* --- КОНЕЦ ЧАСТИ 5 --- */
 var DB=JSON.parse(JSON.stringify(DEFAULT_DB));
-try{var s=localStorage.getItem('HADEMAR_TABEL_V42')||localStorage.getItem('HADEMAR_TABEL_V41');if(s){var p=JSON.parse(s);if(p&&p.employees){DB=p;if(!DB.payouts)DB.payouts=[];}}}catch(e){}
-function saveLocal(){try{localStorage.setItem('HADEMAR_TABEL_V42',JSON.stringify(DB));}catch(e){}}
+try{var s=localStorage.getItem('HADEMAR_TABEL_V5')||localStorage.getItem('HADEMAR_TABEL_V42');if(s){var p=JSON.parse(s);if(p&&p.employees){DB=p;if(!DB.payouts)DB.payouts=[];DB.employees.forEach(function(e){if(!e.obj)e.obj='Теплица (Бизнес-инкубатор)';});}}}catch(e){}
+function saveLocal(){try{localStorage.setItem('HADEMAR_TABEL_V5',JSON.stringify(DB));}catch(e){}}
 var activeEdit={empId:null,day:null},todayStr=new Date().toISOString().slice(0,10);
 document.getElementById('payDate').value=todayStr;document.getElementById('brDate').value=todayStr;document.getElementById('bulkDate').value=todayStr;
 
 function getAuditRange(){
   var md=document.getElementById('audMode').value||'month';
-  if(md==='month'){
-    var ym=document.getElementById('audMonth').value||'2026-11';
-    return{from:ym+'-01',to:ym+'-31',label:'месяц '+ym};
-  }else if(md==='year'){
-    var y=document.getElementById('audYear').value||'2026';
-    return{from:y+'-01-01',to:y+'-12-31',label:y+' год'};
-  }else if(md==='range'){
-    var f=document.getElementById('audFrom').value||'2026-10-01',t=document.getElementById('audTo').value||'2026-11-30';
-    return{from:f,to:t,label:f+' — '+t};
-  }
+  if(md==='month'){var ym=document.getElementById('audMonth').value||'2026-11';return{from:ym+'-01',to:ym+'-31',label:'месяц '+ym};}
+  if(md==='year'){var y=document.getElementById('audYear').value||'2026';return{from:y+'-01-01',to:y+'-12-31',label:y+' год'};}
+  if(md==='range'){var f=document.getElementById('audFrom').value||'2026-10-01',t=document.getElementById('audTo').value||'2026-11-30';return{from:f,to:t,label:f+' — '+t};}
   return{from:'2000-01-01',to:'2099-12-31',label:'всё время'};
 }
 
@@ -241,26 +253,21 @@ function calcEmpRange(emp,dFrom,dTo){
   else basePay=kg*(emp.rate||0);
   for(var pm in DB.pay)if(pm>=ymF&&pm<=ymT&&DB.pay[pm][emp.id]){bonus+=(DB.pay[pm][emp.id].bonus||0);adv+=(DB.pay[pm][emp.id].adv||0);}
   var payoutsSum=0,lastD='—',payList=[];
-  DB.payouts.forEach(function(it){
-    if(it.empId===emp.id&&it.date>=dFrom&&it.date<=dTo){
-      payoutsSum+=(Number(it.amount)||0);
-      if(lastD==='—'||it.date>lastD)lastD=it.date;
-      payList.push(it);
-    }
-  });
+  DB.payouts.forEach(function(it){if(it.empId===emp.id&&it.date>=dFrom&&it.date<=dTo){payoutsSum+=(Number(it.amount)||0);if(lastD==='—'||it.date>lastD)lastD=it.date;payList.push(it);}});
   return{days:days,hours:hours,kg:kg,basePay:basePay,bonus:bonus,adv:adv,earned:basePay+bonus,paidTotal:payoutsSum+adv,lastD:lastD,det:det,payList:payList};
 }
 
 function renderAll(){saveLocal();renderTimesheet();renderPayments();renderBrigades();renderEmployees();renderFOT();}
 function renderTimesheet(){
-  var ym=document.getElementById('monthPicker').value||'2026-11',parts=ym.split('-'),year=parseInt(parts[0],10),month=parseInt(parts[1],10),daysInMonth=new Date(year,month,0).getDate();
-  var h='<thead><tr><th class="emp-col">Сотрудник</th>';
+  var ym=document.getElementById('monthPicker').value||'2026-11',objF=document.getElementById('tsObjFilter').value||'ALL';
+  var parts=ym.split('-'),year=parseInt(parts[0],10),month=parseInt(parts[1],10),daysInMonth=new Date(year,month,0).getDate();
+  var h='<thead><tr><th class="emp-col">Сотрудник (Объект)</th>';
   for(var d=1;d<=daysInMonth;d++){var dow=new Date(year,month-1,d).getDay();h+='<th'+((dow===0||dow===6)?' class="wknd"':'')+'>'+d+'</th>';}
   h+='<th>Дн.</th><th>Часы/Кг</th><th>Начислено</th></tr></thead><tbody>';
   for(var i=0;i<DB.employees.length;i++){
-    var emp=DB.employees[i];if(emp.archived)continue;
+    var emp=DB.employees[i];if(emp.archived||(objF!=='ALL'&&(emp.obj||'Теплица (Бизнес-инкубатор)')!==objF))continue;
     var mData=(DB.ts[ym]&&DB.ts[ym][emp.id])?DB.ts[ym][emp.id]:{};
-    h+='<tr><td class="emp-col"><b>'+emp.name+'</b><br><small style="color:#576574">'+emp.position+'</small></td>';
+    h+='<tr><td class="emp-col"><b>'+emp.name+'</b><br><span class="obj-badge">'+(emp.obj||'Теплица (Бизнес-инкубатор)')+'</span> <small style="color:#576574">'+emp.position+'</small></td>';
     for(var d=1;d<=daysInMonth;d++){
       var dow=new Date(year,month-1,d).getDay(),cell=mData[d]||{h:0,kg:0,st:''};
       var txt=cell.h>0?cell.h+(cell.kg>0?'<br><small>'+cell.kg+'кг</small>':''):(cell.kg>0?cell.kg+'кг':(cell.st||''));
@@ -278,7 +285,7 @@ function renderTimesheet(){
     document.getElementById('cellModal').style.display='flex';
   };});
 }
-/* --- КОНЕЦ ЧАСТИ 5 --- */
+/* --- КОНЕЦ ЧАСТИ 6 --- */
 function renderBulkForm(){
   var dt=document.getElementById('bulkDate').value||todayStr,ym=dt.slice(0,7),day=String(parseInt(dt.slice(8,10),10)),g=parseFloat(document.getElementById('bulkGrams').value)||250,h='';
   DB.employees.forEach(function(emp){
@@ -286,9 +293,9 @@ function renderBulkForm(){
     if(emp.archived||!isP)return;
     var c=(DB.ts[ym]&&DB.ts[ym][emp.id]&&DB.ts[ym][emp.id][day])?DB.ts[ym][emp.id][day]:{kg:0};
     var kor=c.kg>0?Math.round((c.kg*1000)/g):'';
-    h+='<tr><td style="text-align:left"><input type="text" class="b-name" data-id="'+emp.id+'" value="'+emp.name+'" style="margin:0;font-weight:700"></td><td><b>'+emp.rate+' ₽</b></td><td><input type="number" class="b-kor" data-id="'+emp.id+'" value="'+kor+'" placeholder="0" style="width:70px;margin:0"></td><td><input type="number" step="0.05" class="b-kg" data-id="'+emp.id+'" value="'+(c.kg||0)+'" style="width:75px;margin:0"></td><td><b class="b-sum" data-id="'+emp.id+'">0 ₽</b></td></tr>';
+    h+='<tr><td style="text-align:left"><input type="text" class="b-name" data-id="'+emp.id+'" value="'+emp.name+'" style="margin:0;font-weight:700"></td><td><span class="obj-badge">'+(emp.obj||'Теплица')+'</span></td><td><b>'+emp.rate+' ₽</b></td><td><input type="number" class="b-kor" data-id="'+emp.id+'" value="'+kor+'" placeholder="0" style="width:68px;margin:0"></td><td><input type="number" step="0.05" class="b-kg" data-id="'+emp.id+'" value="'+(c.kg||0)+'" style="width:72px;margin:0"></td><td><b class="b-sum" data-id="'+emp.id+'">0 ₽</b></td></tr>';
   });
-  document.getElementById('bulkRows').innerHTML=h||'<tr><td colspan="5">Добавьте сборщика выше</td></tr>';recalcBulk();
+  document.getElementById('bulkRows').innerHTML=h||'<tr><td colspan="6">Добавьте сборщика выше</td></tr>';recalcBulk();
   document.querySelectorAll('.b-kor').forEach(function(el){el.oninput=function(){var id=this.dataset.id,gr=parseFloat(document.getElementById('bulkGrams').value)||250;document.querySelector('.b-kg[data-id="'+id+'"]').value=(((parseFloat(this.value)||0)*gr)/1000).toFixed(2);recalcBulk();};});
   document.querySelectorAll('.b-kg').forEach(function(el){el.oninput=recalcBulk;});
 }
@@ -298,44 +305,59 @@ function recalcBulk(){
   document.getElementById('bulkTotalInfo').textContent='Итого: '+tk.toFixed(2)+' кг | '+Math.round(tr).toLocaleString()+' ₽';
 }
 function renderPayments(){
-  var sel=document.getElementById('payEmpSelect'),cur=sel.value;sel.innerHTML='';
-  DB.employees.forEach(function(e){if(!e.archived){var o=document.createElement('option');o.value=e.id;o.textContent=e.name;sel.appendChild(o);}});
-  if(cur)sel.value=cur;
-  var rng=getAuditRange(),tDebt=0,tPaid=0,bH='';
+  ['payEmpSelect','adjEmpSelect'].forEach(function(sid){
+    var sel=document.getElementById(sid),cur=sel.value;sel.innerHTML='';
+    DB.employees.forEach(function(e){if(!e.archived){var o=document.createElement('option');o.value=e.id;o.textContent=e.name+' ('+(e.obj||'Теплица')+')';sel.appendChild(o);}});
+    if(cur)sel.value=cur;
+  });
+  var rng=getAuditRange(),objF=document.getElementById('audObjFilter').value||'ALL',tDebtRng=0,tPaidRng=0,tAllDebt=0,bH='';
   DB.employees.forEach(function(emp){
-    if(emp.archived)return;
-    var st=calcEmpRange(emp,rng.from,rng.to);
-    tPaid+=st.paidTotal;var diff=Math.round(st.earned-st.paidTotal);
-    var tag=diff>0?'<span class="tag t-debt">Долг: '+diff.toLocaleString()+' ₽</span>':(diff<0?'<span class="tag t-over">Переплата: '+Math.abs(diff).toLocaleString()+' ₽</span>':'<span class="tag t-ok">Закрыт (0 ₽)</span>');
-    var btns='<button type="button" class="btn-sec audit-btn" data-id="'+emp.id+'">🔍 Сверка</button> ';
-    if(diff>0){tDebt+=diff;btns+='<button type="button" class="btn-sec pay-debt-btn" data-id="'+emp.id+'" data-sum="'+diff+'">💸 Закрыть</button>';}
-    bH+='<tr><td style="text-align:left"><b>'+emp.name+'</b><br><small>'+emp.position+'</small></td><td>'+Math.round(st.earned).toLocaleString()+' ₽</td><td>'+Math.round(st.paidTotal).toLocaleString()+' ₽</td><td><b>'+st.lastD+'</b></td><td>'+tag+'</td><td>'+btns+'</td></tr>';
+    if(emp.archived||(objF!=='ALL'&&(emp.obj||'Теплица (Бизнес-инкубатор)')!==objF))return;
+    var st=calcEmpRange(emp,rng.from,rng.to),stAll=calcEmpRange(emp,'2000-01-01','2099-12-31');
+    tPaidRng+=st.paidTotal;
+    var diffRng=Math.round(st.earned-st.paidTotal),diffAll=Math.round(stAll.earned-stAll.paidTotal);
+    if(diffRng>0)tDebtRng+=diffRng;
+    if(diffAll>0)tAllDebt+=diffAll;
+    var tagRng=diffRng>0?'<span class="tag t-debt">+'+diffRng.toLocaleString()+' ₽</span>':(diffRng<0?'<span class="tag t-over">'+diffRng.toLocaleString()+' ₽</span>':'<span class="tag t-ok">0 ₽</span>');
+    var tagAll=diffAll>0?'<span class="tag t-debt">Долг: '+diffAll.toLocaleString()+' ₽</span>':(diffAll<0?'<span class="tag t-over">Переплата: '+Math.abs(diffAll).toLocaleString()+' ₽</span>':'<span class="tag t-ok">Закрыт (0 ₽)</span>');
+    var btns='<button type="button" class="btn-sec audit-btn" data-id="'+emp.id+'">🔍 Сверка</button> <button type="button" class="btn-sec slip-btn" data-id="'+emp.id+'">💬 Листок</button> ';
+    if(diffAll>0)btns+='<button type="button" class="btn-sec pay-debt-btn" data-id="'+emp.id+'" data-sum="'+diffAll+'">💸 Закрыть</button>';
+    bH+='<tr><td style="text-align:left"><b>'+emp.name+'</b><br><span class="obj-badge">'+(emp.obj||'Теплица (Бизнес-инкубатор)')+'</span></td><td>'+Math.round(st.earned).toLocaleString()+' ₽</td><td>'+Math.round(st.paidTotal).toLocaleString()+' ₽</td><td>'+tagRng+'</td><td>'+tagAll+'</td><td>'+btns+'</td></tr>';
   });
   document.getElementById('balanceRows').innerHTML=bH;
-  document.getElementById('payKPI').innerHTML='<div class="kpi"><b style="color:#c62828">'+tDebt.toLocaleString()+' ₽</b><span>Долг за '+rng.label+'</span></div><div class="kpi"><b>'+Math.round(tPaid).toLocaleString()+' ₽</b><span>Выплачено за '+rng.label+'</span></div>';
+  document.getElementById('payKPI').innerHTML='<div class="kpi"><b style="color:#c62828">'+tAllDebt.toLocaleString()+' ₽</b><span>Общий накопительный долг</span></div><div class="kpi"><b>'+Math.round(tPaidRng).toLocaleString()+' ₽</b><span>Выплачено за '+rng.label+'</span></div>';
   document.querySelectorAll('.audit-btn').forEach(function(b){b.onclick=function(){openAudit(this.dataset.id);};});
+  document.querySelectorAll('.slip-btn').forEach(function(b){b.onclick=function(){copySlip(this.dataset.id);};});
   document.querySelectorAll('.pay-debt-btn').forEach(function(b){b.onclick=function(){document.getElementById('payEmpSelect').value=this.dataset.id;document.getElementById('payAmount').value=this.dataset.sum;document.getElementById('payNote').value='Пятничный расчёт';};});
   var hH='',srt=DB.payouts.filter(function(it){return it.date>=rng.from&&it.date<=rng.to;}).sort(function(a,b){return b.date.localeCompare(a.date);});
-  srt.forEach(function(it){var eo=DB.employees.find(function(x){return x.id===it.empId;});hH+='<tr><td><b>'+it.date+'</b></td><td style="text-align:left">'+(eo?eo.name:'')+'</td><td><b>'+Number(it.amount).toLocaleString()+' ₽</b></td><td style="text-align:left">'+(it.note||'—')+'</td><td><button type="button" class="btn-sec edit-pay" data-id="'+it.id+'">✏️</button> <button type="button" class="btn-del del-pay" data-id="'+it.id+'">✕</button></td></tr>';});
+  srt.forEach(function(it){var eo=DB.employees.find(function(x){return x.id===it.empId;});if(objF!=='ALL'&&eo&&(eo.obj||'Теплица (Бизнес-инкубатор)')!==objF)return;hH+='<tr><td><b>'+it.date+'</b></td><td style="text-align:left">'+(eo?eo.name:'')+'</td><td><b>'+Number(it.amount).toLocaleString()+' ₽</b></td><td style="text-align:left">'+(it.note||'—')+'</td><td><button type="button" class="btn-sec edit-pay" data-id="'+it.id+'">✏️</button> <button type="button" class="btn-del del-pay" data-id="'+it.id+'">✕</button></td></tr>';});
   document.getElementById('payHistoryRows').innerHTML=hH||'<tr><td colspan="5">Нет выплат за выбранный период</td></tr>';
   document.querySelectorAll('.edit-pay').forEach(function(b){b.onclick=function(){openEditPay(this.dataset.id);};});
   document.querySelectorAll('.del-pay').forEach(function(b){b.onclick=function(){var id=this.dataset.id;DB.payouts=DB.payouts.filter(function(x){return String(x.id)!==String(id);});renderAll();};});
 }
+function copySlip(empId){
+  var emp=DB.employees.find(function(x){return x.id===empId;});if(!emp)return;
+  var rng=getAuditRange(),st=calcEmpRange(emp,rng.from,rng.to),stAll=calcEmpRange(emp,'2000-01-01','2099-12-31'),rem=Math.round(stAll.earned-stAll.paidTotal);
+  var workInfo=emp.payType==='salary'?'Оклад':(emp.payType==='piece'?st.kg.toFixed(1)+' кг ('+st.days+' дн.)':st.hours+' ч ('+st.days+' дн.)');
+  var txt='📄 Расчётный листок ('+rng.label+')\nСотрудник: '+emp.name+'\nОбъект: '+(emp.obj||'Теплица (Бизнес-инкубатор)')+'\nОтработано: '+workInfo+'\nНачислено по тарифу: '+Math.round(st.basePay).toLocaleString()+' ₽'+(st.bonus>0?'\nПремия: +'+st.bonus+' ₽':'')+(st.adv>0?'\nУдержание/аванс: -'+st.adv+' ₽':'')+'\nВыплачено на руки за период: '+Math.round(st.paidTotal-st.adv).toLocaleString()+' ₽\nОбщий остаток к выплате на сегодня: '+(rem>0?rem.toLocaleString()+' ₽':'0 ₽ (расчёт закрыт)');
+  if(navigator.clipboard)navigator.clipboard.writeText(txt);
+  alert('Расчётный листок скопирован! Отправьте сотруднику:\n\n'+txt);
+}
+/* --- КОНЕЦ ЧАСТИ 7 --- */
 function openAudit(empId){
   var emp=DB.employees.find(function(x){return x.id===empId;});if(!emp)return;
   var rng=getAuditRange(),st=calcEmpRange(emp,rng.from,rng.to);
   document.getElementById('audTitle').textContent='🔍 Сверка ('+rng.label+'): '+emp.name;
-  var h='<h4>1. Начисления за '+rng.label+':</h4><table style="margin-bottom:8px"><thead><tr><th>Отработано</th><th>По тарифу</th><th>Премии</th><th>Авансы</th></tr></thead><tbody>';
+  var h='<h4>1. Начисления за '+rng.label+':</h4><table style="margin-bottom:8px"><thead><tr><th>Отработано</th><th>По тарифу</th><th>Премии</th><th>Удерж./Аванс</th></tr></thead><tbody>';
   h+='<tr><td style="text-align:left">'+(emp.payType==='salary'?'Оклад':(st.det.join(', ')||'0'))+'</td><td><b>'+Math.round(st.basePay)+' ₽</b></td><td>'+st.bonus+' ₽</td><td>'+st.adv+' ₽</td></tr></tbody></table>';
   h+='<h4>2. Выплаты за '+rng.label+' (исправить ✏️):</h4><table><thead><tr><th>Дата</th><th>Сумма</th><th>Примечание</th><th></th></tr></thead><tbody>';
   st.payList.forEach(function(it){h+='<tr><td>'+it.date+'</td><td><b>'+Number(it.amount)+' ₽</b></td><td>'+(it.note||'—')+'</td><td><button type="button" class="btn-sec aud-ed" data-id="'+it.id+'">✏️</button></td></tr>';});
   if(!st.payList.length)h+='<tr><td colspan="4">Нет выплат за период</td></tr>';
   var diff=Math.round(st.earned-st.paidTotal);
-  h+='</tbody></table><div style="margin-top:8px;padding:8px;background:#f8fafc;font-weight:700">Начислено: '+Math.round(st.earned)+' ₽ | Выдано (с авансами): '+Math.round(st.paidTotal)+' ₽<br>Сальдо за период: '+(diff>0?'Долг '+diff+' ₽':(diff<0?'Переплата '+Math.abs(diff)+' ₽':'Закрыт (0 ₽)'))+'</div>';
+  h+='</tbody></table><div style="margin-top:8px;padding:8px;background:#f8fafc;font-weight:700">Начислено: '+Math.round(st.earned)+' ₽ | Выдано (с авансами): '+Math.round(st.paidTotal)+' ₽<br>Сальдо периода: '+(diff>0?'Долг '+diff+' ₽':(diff<0?'Переплата '+Math.abs(diff)+' ₽':'Закрыт (0 ₽)'))+'</div>';
   document.getElementById('audBody').innerHTML=h;document.getElementById('auditModal').style.display='flex';
   document.querySelectorAll('.aud-ed').forEach(function(b){b.onclick=function(){document.getElementById('auditModal').style.display='none';openEditPay(this.dataset.id);};});
 }
-/* --- КОНЕЦ ЧАСТИ 6 --- */
 function openEditPay(id){
   var it=DB.payouts.find(function(x){return String(x.id)===String(id);});if(!it)return;
   var sel=document.getElementById('epEmp');sel.innerHTML='';DB.employees.forEach(function(e){var o=document.createElement('option');o.value=e.id;o.textContent=e.name;sel.appendChild(o);});
@@ -343,20 +365,30 @@ function openEditPay(id){
   document.getElementById('editPayModal').style.display='flex';
 }
 function renderBrigades(){
-  var h='';DB.brigades.forEach(function(b,i){h+='<tr><td><b>'+b.date+'</b></td><td><b>'+b.name+'</b> ('+b.people+')</td><td>'+Math.round(b.workPay)+' ₽</td><td>'+Math.round(b.leadPay)+' ₽</td><td>'+Math.round(b.carPay)+' ₽</td><td><b>'+Math.round(b.total)+' ₽</b></td><td><span class="tag '+(b.paid?'t-ok':'t-debt')+' toggle-br" data-i="'+i+'" style="cursor:pointer">'+(b.paid?'Оплачено':'Долг')+' ↻</span></td><td><button type="button" class="btn-del del-br" data-i="'+i+'">✕</button></td></tr>';});
-  document.getElementById('brRows').innerHTML=h||'<tr><td colspan="8">Нет выездов</td></tr>';
+  var h='';DB.brigades.forEach(function(b,i){h+='<tr><td><b>'+b.date+'</b></td><td><span class="obj-badge">'+(b.obj||'Теплица (Бизнес-инкубатор)')+'</span></td><td><b>'+b.name+'</b> ('+b.people+')</td><td>'+Math.round(b.workPay)+' ₽</td><td>'+Math.round(b.leadPay)+' ₽</td><td>'+Math.round(b.carPay)+' ₽</td><td><b>'+Math.round(b.total)+' ₽</b></td><td><span class="tag '+(b.paid?'t-ok':'t-debt')+' toggle-br" data-i="'+i+'" style="cursor:pointer">'+(b.paid?'Оплачено':'Долг')+' ↻</span></td><td><button type="button" class="btn-del del-br" data-i="'+i+'">✕</button></td></tr>';});
+  document.getElementById('brRows').innerHTML=h||'<tr><td colspan="9">Нет выездов</td></tr>';
   document.querySelectorAll('.toggle-br').forEach(function(b){b.onclick=function(){DB.brigades[this.dataset.i].paid=!DB.brigades[this.dataset.i].paid;renderAll();};});
   document.querySelectorAll('.del-br').forEach(function(b){b.onclick=function(){DB.brigades.splice(this.dataset.i,1);renderAll();};});
 }
 function renderEmployees(){
-  var h='';DB.employees.forEach(function(e,i){if(e.archived)return;var tn=e.payType==='salary'?'Оклад':(e.payType==='piece'?'Сдельная ₽/кг':'Почасовая ₽/ч'),v=e.payType==='salary'?e.salary:e.rate;h+='<tr><td style="text-align:left"><b>'+e.name+'</b></td><td>'+e.position+'</td><td>'+tn+'</td><td><input type="number" class="emp-rate-edit" data-i="'+i+'" value="'+v+'" style="width:90px;margin:0"> ₽</td><td><button type="button" class="btn-del arch-emp" data-i="'+i+'">Архив</button></td></tr>';});
+  var h='',objs=['Теплица (Бизнес-инкубатор)','Хутор Колос','Офис (Бухгалтерия)'];
+  DB.employees.forEach(function(e,i){
+    if(e.archived)return;
+    var tn=e.payType==='salary'?'Оклад':(e.payType==='piece'?'Сдельная ₽/кг':'Почасовая ₽/ч'),v=e.payType==='salary'?e.salary:e.rate;
+    var oSel='<select class="emp-obj-edit" data-i="'+i+'" style="margin:0;padding:4px;font-size:11px">';
+    objs.forEach(function(ob){oSel+='<option value="'+ob+'"'+((e.obj||'Теплица (Бизнес-инкубатор)')===ob?' selected':'')+'>'+ob+'</option>';});
+    oSel+='</select>';
+    h+='<tr><td style="text-align:left"><b>'+e.name+'</b></td><td>'+oSel+'</td><td>'+e.position+'</td><td>'+tn+'</td><td><input type="number" class="emp-rate-edit" data-i="'+i+'" value="'+v+'" style="width:85px;margin:0"> ₽</td><td><button type="button" class="btn-del arch-emp" data-i="'+i+'">Архив</button></td></tr>';
+  });
   document.getElementById('empRows').innerHTML=h;
+  document.querySelectorAll('.emp-obj-edit').forEach(function(el){el.onchange=function(){DB.employees[this.dataset.i].obj=this.value;document.getElementById('fotEmpChecks').innerHTML='';renderAll();};});
   document.querySelectorAll('.emp-rate-edit').forEach(function(el){el.onchange=function(){var i=this.dataset.i,v=parseFloat(this.value)||0;if(DB.employees[i].payType==='salary')DB.employees[i].salary=v;else DB.employees[i].rate=v;renderAll();};});
-  document.querySelectorAll('.arch-emp').forEach(function(b){b.onclick=function(){DB.employees[this.dataset.i].archived=true;renderAll();};});
+  document.querySelectorAll('.arch-emp').forEach(function(b){b.onclick=function(){DB.employees[this.dataset.i].archived=true;document.getElementById('fotEmpChecks').innerHTML='';renderAll();};});
 }
+/* --- КОНЕЦ ЧАСТИ 8 --- */
 function buildFotCheckboxes(){
   var box=document.getElementById('fotEmpChecks');if(box.children.length>0)return;
-  var h='';DB.employees.forEach(function(e){if(!e.archived)h+='<label class="chk-item"><input type="checkbox" class="fot-chk" value="'+e.id+'" checked> '+e.name+'</label>';});
+  var h='';DB.employees.forEach(function(e){if(!e.archived)h+='<label class="chk-item"><input type="checkbox" class="fot-chk" value="'+e.id+'" checked> '+e.name+' <small style="color:#576574">('+(e.obj||'Теплица').slice(0,7)+')</small></label>';});
   box.innerHTML=h;
   document.querySelectorAll('.fot-chk').forEach(function(c){c.onchange=renderFOT;});
 }
@@ -371,12 +403,17 @@ function renderFOT(){
     var st=calcEmpRange(emp,dFrom,dTo),net=st.earned-st.adv;
     tAcc+=net;tPaid+=st.paidTotal;
     var hk=emp.payType==='salary'?'Оклад':(emp.payType==='piece'?st.kg.toFixed(1)+' кг':st.hours+' ч');
-    h+='<tr><td style="text-align:left"><b>'+emp.name+'</b></td><td>'+emp.position+'</td><td>'+st.days+'</td><td>'+hk+'</td><td>'+Math.round(st.basePay).toLocaleString()+' ₽</td><td>'+st.bonus+'</td><td>'+st.adv+'</td><td><b>'+Math.round(net).toLocaleString()+' ₽</b></td><td><b style="color:#1b5e20">'+Math.round(st.paidTotal).toLocaleString()+' ₽</b></td><td style="min-width:85px"></td></tr>';
+    h+='<tr><td style="text-align:left"><b>'+emp.name+'</b></td><td><span class="obj-badge">'+(emp.obj||'Теплица (Бизнес-инкубатор)')+'</span></td><td>'+st.days+'</td><td>'+hk+'</td><td>'+Math.round(st.basePay).toLocaleString()+' ₽</td><td>'+st.bonus+'</td><td>'+st.adv+'</td><td><b>'+Math.round(net).toLocaleString()+' ₽</b></td><td><b style="color:#1b5e20">'+Math.round(st.paidTotal).toLocaleString()+' ₽</b></td><td style="min-width:80px"></td></tr>';
   });
   document.getElementById('fotRows').innerHTML=h||'<tr><td colspan="10">Выберите хотя бы одного сотрудника галочкой</td></tr>';
-  document.getElementById('fotKPI').innerHTML='<div class="kpi"><b>'+Math.round(tAcc).toLocaleString()+' ₽</b><span>Начислено выбранным</span></div><div class="kpi"><b>'+Math.round(tPaid).toLocaleString()+' ₽</b><span>Выплачено выбранным</span></div>';
+  var brTot=0,brDebt=0;
+  DB.brigades.forEach(function(b){if(b.date>=dFrom&&b.date<=dTo){brTot+=b.total;if(!b.paid)brDebt+=b.total;}});
+  document.getElementById('fotBrigadeSummary').innerHTML=brTot>0?'<b>🚐 Наёмные бригады за период:</b> начислено '+Math.round(brTot).toLocaleString()+' ₽ (в т.ч. не оплачено: <span style="color:#c62828">'+Math.round(brDebt).toLocaleString()+' ₽</span>)':'';
+  document.getElementById('fotKPI').innerHTML='<div class="kpi"><b>'+Math.round(tAcc).toLocaleString()+' ₽</b><span>Начислено штату</span></div><div class="kpi"><b>'+Math.round(tPaid).toLocaleString()+' ₽</b><span>Выплачено штату</span></div><div class="kpi"><b>'+Math.round(brTot).toLocaleString()+' ₽</b><span>Наёмные бригады</span></div><div class="kpi"><b>'+Math.round(tAcc+brTot).toLocaleString()+' ₽</b><span>Итого ФОТ за период</span></div>';
 }
-/* --- КОНЕЦ ЧАСТИ 7 --- */
+/* --- КОНЕЦ ЧАСТИ 9 --- */
+document.getElementById('tsObjFilter').onchange=renderTimesheet;
+document.getElementById('audObjFilter').onchange=renderPayments;
 document.getElementById('audMode').onchange=function(){
   var m=this.value;
   document.getElementById('audBoxMonth').style.display=m==='month'?'block':'none';
@@ -386,6 +423,20 @@ document.getElementById('audMode').onchange=function(){
   renderPayments();
 };
 ['audMonth','audYear','audFrom','audTo'].forEach(function(id){document.getElementById(id).onchange=renderPayments;});
+document.getElementById('btnAddAdj').onclick=function(){
+  var ym=document.getElementById('adjYm').value,empId=document.getElementById('adjEmpSelect').value,tp=document.getElementById('adjType').value,amt=parseFloat(document.getElementById('adjAmount').value)||0;
+  if(!ym||!empId||amt<=0){alert('Укажите месяц, сотрудника и сумму!');return;}
+  if(!DB.pay[ym])DB.pay[ym]={};if(!DB.pay[ym][empId])DB.pay[ym][empId]={bonus:0,adv:0};
+  DB.pay[ym][empId][tp]+=amt;document.getElementById('adjAmount').value='';renderAll();alert('Применено!');
+};
+document.getElementById('fotObjQuick').onchange=function(){
+  var ob=this.value;
+  document.querySelectorAll('.fot-chk').forEach(function(c){
+    var e=DB.employees.find(function(x){return x.id===c.value;});
+    c.checked=(ob==='ALL'||(e&&(e.obj||'Теплица (Бизнес-инкубатор)')===ob));
+  });
+  renderFOT();
+};
 document.getElementById('btnFotSelAll').onclick=function(){document.querySelectorAll('.fot-chk').forEach(function(c){c.checked=true;});renderFOT();};
 document.getElementById('btnFotSelNone').onclick=function(){document.querySelectorAll('.fot-chk').forEach(function(c){c.checked=false;});renderFOT();};
 document.getElementById('btnPrintFot').onclick=function(){window.print();};
@@ -395,7 +446,7 @@ document.getElementById('btnCloseBulk').onclick=function(){document.getElementBy
 document.getElementById('bulkDate').onchange=renderBulkForm;
 document.getElementById('bulkCorrexPreset').onchange=function(){if(this.value!=='custom')document.getElementById('bulkGrams').value=this.value;renderBulkForm();};
 document.getElementById('bulkGrams').oninput=renderBulkForm;
-document.getElementById('btnQuickAddPicker').onclick=function(){var nm=document.getElementById('newPickerName').value.trim(),rt=parseFloat(document.getElementById('newPickerRate').value)||45;if(!nm)return;DB.employees.push({id:'pick_'+Date.now(),name:nm,position:'Сборщик',payType:'piece',rate:rt,salary:0,archived:false});document.getElementById('newPickerName').value='';document.getElementById('fotEmpChecks').innerHTML='';renderAll();renderBulkForm();};
+document.getElementById('btnQuickAddPicker').onclick=function(){var nm=document.getElementById('newPickerName').value.trim(),rt=parseFloat(document.getElementById('newPickerRate').value)||45,ob=document.getElementById('bulkObj').value;if(!nm)return;DB.employees.push({id:'pick_'+Date.now(),name:nm,obj:ob,position:'Сборщик',payType:'piece',rate:rt,salary:0,archived:false});document.getElementById('newPickerName').value='';document.getElementById('fotEmpChecks').innerHTML='';renderAll();renderBulkForm();};
 document.getElementById('btnSaveBulk').onclick=function(){
   var dt=document.getElementById('bulkDate').value||todayStr,ym=dt.slice(0,7),day=String(parseInt(dt.slice(8,10),10));if(!DB.ts[ym])DB.ts[ym]={};
   document.querySelectorAll('.b-name').forEach(function(el){var eo=DB.employees.find(function(x){return x.id===el.dataset.id;});if(eo&&el.value.trim())eo.name=el.value.trim();});
@@ -412,9 +463,9 @@ document.getElementById('btnCloseModal').onclick=function(){document.getElementB
 document.getElementById('btnSaveCell').onclick=function(){var ym=document.getElementById('monthPicker').value||'2026-11';if(!DB.ts[ym])DB.ts[ym]={};if(!DB.ts[ym][activeEdit.empId])DB.ts[ym][activeEdit.empId]={};DB.ts[ym][activeEdit.empId][activeEdit.day]={h:parseFloat(document.getElementById('mHours').value)||0,kg:parseFloat(document.getElementById('mKg').value)||0,st:document.getElementById('mStatus').value.trim()};document.getElementById('cellModal').style.display='none';renderAll();};
 document.getElementById('monthPicker').onchange=renderAll;
 document.getElementById('btnAddPayment').onclick=function(){var dt=document.getElementById('payDate').value,empId=document.getElementById('payEmpSelect').value,amt=parseFloat(document.getElementById('payAmount').value)||0,note=document.getElementById('payNote').value.trim();if(!dt||!empId||amt<=0)return;DB.payouts.push({id:Date.now(),date:dt,empId:empId,amount:amt,note:note});document.getElementById('payAmount').value='';renderAll();};
-document.getElementById('btnAddBrigade').onclick=function(){var dt=document.getElementById('brDate').value,nm=document.getElementById('brName').value.trim()||'Бригада',ppl=parseInt(document.getElementById('brPeople').value,10)||1,tp=document.getElementById('brType').value,qty=parseFloat(document.getElementById('brQty').value)||0,rt=parseFloat(document.getElementById('brRate').value)||0,lt=document.getElementById('brLeadType').value,lv=parseFloat(document.getElementById('brLeadVal').value)||0,car=parseFloat(document.getElementById('brCar').value)||0,pd=document.getElementById('brPaid').value==='true',wp=tp==='hourly'?(ppl*qty*rt):(qty*rt),lp=lt==='fix'?lv:(lt==='per_person'?ppl*lv:wp*(lv/100));DB.brigades.unshift({date:dt,name:nm,people:ppl,workPay:wp,leadPay:lp,carPay:car,total:wp+lp+car,paid:pd});renderAll();};
-document.getElementById('btnAddEmp').onclick=function(){var nm=document.getElementById('empName').value.trim(),ps=document.getElementById('empPos').value.trim()||'Рабочий',pt=document.getElementById('empPayType').value,v=parseFloat(document.getElementById('empRateVal').value)||0;if(!nm)return;DB.employees.push({id:'emp_'+Date.now(),name:nm,position:ps,payType:pt,salary:pt==='salary'?v:0,rate:pt!=='salary'?v:0,archived:false});document.getElementById('empName').value='';document.getElementById('fotEmpChecks').innerHTML='';renderAll();};
-document.getElementById('btnExportCSV').onclick=function(){var df=document.getElementById('fotFrom').value,dt=document.getElementById('fotTo').value,csv='\uFEFFВедомость '+df+' — '+dt+'\nСотрудник;Должность;Дней;Часы/Кг;Тариф;Премии;Авансы;Начислено;Выплачено\n';document.querySelectorAll('#fotRows tr').forEach(function(r){var l=[];r.querySelectorAll('td').forEach(function(c){l.push(c.innerText.replace(/\s+/g,' ').trim());});csv+=l.join(';')+'\n';});var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='vedomost_'+df+'_'+dt+'.csv';a.click();};
+document.getElementById('btnAddBrigade').onclick=function(){var dt=document.getElementById('brDate').value,ob=document.getElementById('brObj').value,nm=document.getElementById('brName').value.trim()||'Бригада',ppl=parseInt(document.getElementById('brPeople').value,10)||1,tp=document.getElementById('brType').value,qty=parseFloat(document.getElementById('brQty').value)||0,rt=parseFloat(document.getElementById('brRate').value)||0,lt=document.getElementById('brLeadType').value,lv=parseFloat(document.getElementById('brLeadVal').value)||0,car=parseFloat(document.getElementById('brCar').value)||0,pd=document.getElementById('brPaid').value==='true',wp=tp==='hourly'?(ppl*qty*rt):(qty*rt),lp=lt==='fix'?lv:(lt==='per_person'?ppl*lv:wp*(lv/100));DB.brigades.unshift({date:dt,obj:ob,name:nm,people:ppl,workPay:wp,leadPay:lp,carPay:car,total:wp+lp+car,paid:pd});renderAll();};
+document.getElementById('btnAddEmp').onclick=function(){var nm=document.getElementById('empName').value.trim(),ob=document.getElementById('empObj').value,ps=document.getElementById('empPos').value.trim()||'Рабочий',pt=document.getElementById('empPayType').value,v=parseFloat(document.getElementById('empRateVal').value)||0;if(!nm)return;DB.employees.push({id:'emp_'+Date.now(),name:nm,obj:ob,position:ps,payType:pt,salary:pt==='salary'?v:0,rate:pt!=='salary'?v:0,archived:false});document.getElementById('empName').value='';document.getElementById('fotEmpChecks').innerHTML='';renderAll();};
+document.getElementById('btnExportCSV').onclick=function(){var df=document.getElementById('fotFrom').value,dt=document.getElementById('fotTo').value,csv='\uFEFFВедомость '+df+' — '+dt+'\nСотрудник;Объект;Дней;Часы/Кг;Тариф;Премии;Удерж;Начислено;Выплачено\n';document.querySelectorAll('#fotRows tr').forEach(function(r){var l=[];r.querySelectorAll('td').forEach(function(c){l.push(c.innerText.replace(/\s+/g,' ').trim());});csv+=l.join(';')+'\n';});var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='vedomost_'+df+'_'+dt+'.csv';a.click();};
 document.getElementById('btnCloudSet').onclick=function(){var u=prompt('URL Google Apps Script (/exec):',DB.settings.gasUrl||'');if(u!==null){DB.settings.gasUrl=u.trim();saveLocal();}};
 document.getElementById('btnCloudSave').onclick=function(){if(!DB.settings.gasUrl)return;var st=document.getElementById('syncStatus');st.textContent='🟡 Отправка...';fetch(DB.settings.gasUrl,{method:'POST',body:JSON.stringify({action:'save',payload:DB})}).then(function(){st.textContent='🟢 В облаке '+new Date().toTimeString().slice(0,5);}).catch(function(){st.textContent='🔴 Ошибка';});};
 document.getElementById('btnCloudLoad').onclick=function(){if(!DB.settings.gasUrl)return;var st=document.getElementById('syncStatus');st.textContent='🟡 Загрузка...';fetch(DB.settings.gasUrl+'?action=load').then(function(r){return r.json();}).then(function(res){var d=res.data?res.data:res;if(d&&d.employees){DB=d;if(!DB.payouts)DB.payouts=[];document.getElementById('fotEmpChecks').innerHTML='';renderAll();st.textContent='🟢 Загружено '+new Date().toTimeString().slice(0,5);}}).catch(function(){st.textContent='🔴 Ошибка';});};
