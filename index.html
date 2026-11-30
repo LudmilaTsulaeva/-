@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Табель и ФОТ — Теплица Хадэмар v2.0</title>
+<title>Табель и ФОТ — Теплица Хадэмар v3.0</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⏱️</text></svg>">
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -37,7 +37,7 @@
 
   .box { background: #fff; border-radius: 10px; padding: 14px; margin-bottom: 12px; border: 1px solid #dce1e7; }
   .box h2 { margin: 0 0 10px; font-size: 16px; color: #1b5e20; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; }
   label.fld { display: block; font-size: 12px; font-weight: 700; color: #576574; margin-bottom: 4px; }
   input, select { width: 100%; padding: 8px 10px; border: 1px solid #cbd2d9; border-radius: 6px; font-size: 13px; margin-bottom: 8px; background: #fff; }
   .btn-main { background: #1b5e20; color: #fff; border: none; padding: 9px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; }
@@ -48,7 +48,7 @@
   table { width: 100%; border-collapse: collapse; font-size: 12px; }
   th, td { padding: 7px 6px; border: 1px solid #e2e8f0; text-align: center; }
   th { background: #f8fafc; color: #475569; font-weight: 700; }
-  td.emp-col, th.emp-col { text-align: left; position: sticky; left: 0; background: #fff; z-index: 5; min-width: 175px; }
+  td.emp-col, th.emp-col { text-align: left; position: sticky; left: 0; background: #fff; z-index: 5; min-width: 170px; }
   th.emp-col { background: #f8fafc; z-index: 6; }
   .wknd { background: #f1f5f9 !important; }
   .day-cell { cursor: pointer; min-width: 34px; font-weight: 700; }
@@ -60,25 +60,27 @@
   .t-ok { background: #e8f5e9; color: #1b5e20; }
   .t-over { background: #e3f2fd; color: #0d47a1; }
 
-  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 8px; margin-bottom: 12px; }
   .kpi { background: #f8fafc; border: 1px solid #dce1e7; border-radius: 8px; padding: 10px; text-align: center; }
   .kpi b { display: block; font-size: 18px; color: #1b5e20; }
   .kpi span { font-size: 11px; color: #576574; font-weight: 600; }
 
   .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 50; align-items: center; justify-content: center; padding: 12px; }
-  .modal-card { background: #fff; border-radius: 10px; padding: 16px; width: 100%; max-width: 380px; }
+  .modal-card { background: #fff; border-radius: 10px; padding: 16px; width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto; }
   .q-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .bulk-box { display: none; background: #f1f8e9; border: 2px solid #2e7d32; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
 </style>
 </head>
 <body>
 
 <div class="header">
   <div>
-    <h1>⏱️ Табель и ФОТ — Теплица Хадэмар v2.0</h1>
-    <small>Учёт смен, сдельщины, наёмных бригад и пятничных выплат</small>
+    <h1>⏱️ Табель и ФОТ — Теплица Хадэмар v3.0</h1>
+    <small>Смены, массовый сбор ягоды, наёмные бригады и пятничные выплаты</small>
   </div>
   <div class="cloud-bar">
-    <span id="syncStatus" class="status-pill">🟢 База загружена</span>
+    <span id="syncStatus" class="status-pill">🟢 База готова</span>
+    <button type="button" class="c-btn" id="btnCopyReport">📋 Отчёт за день</button>
     <button type="button" class="c-btn" id="btnCloudLoad">☁️ Из облака</button>
     <button type="button" class="c-btn" id="btnCloudSave">⬆️ В облако</button>
     <button type="button" class="c-btn" id="btnCloudSet">⚙️</button>
@@ -95,7 +97,7 @@
 <input type="radio" name="tabs" id="tab5" class="tab-radio">
 
 <div class="nav">
-  <label for="tab1">📅 Табель (Сотрудники)</label>
+  <label for="tab1">📅 Табель и Сборы</label>
   <label for="tab2">💸 Выплаты (Пятницы) и Долги</label>
   <label for="tab3">🚐 Наёмные бригады</label>
   <label for="tab4">👥 Сотрудники и Ставки</label>
@@ -103,41 +105,47 @@
 </div>
 
 <div class="wrap">
-
-  <!-- 1. ТАБЕЛЬ ПО ДНЯМ -->
   <div id="p1" class="panel">
     <div class="box">
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
         <h2 style="margin:0;">Табель рабочего времени</h2>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <label style="font-size:12px; font-weight:700;">Месяц:</label>
-          <input type="month" id="monthPicker" value="2026-11" style="margin:0; width:155px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <button type="button" class="btn-main" id="btnOpenBulk">🍓 Быстрый сбор за день</button>
+          <input type="month" id="monthPicker" value="2026-11" style="margin:0; width:145px;">
         </div>
       </div>
-      <p style="font-size:12px; color:#576574; margin:0 0 10px;">Нажмите на ячейку дня, чтобы поставить часы, статус (В / Б / О) или собранные кг ягоды.</p>
-      <div class="scroll">
-        <table id="tsTable"></table>
+
+      <div id="bulkPanel" class="bulk-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="color:#1b5e20; font-size:15px;">🍓 Массовый ввод сбора ягоды и часов за день</strong>
+          <button type="button" class="btn-del" id="btnCloseBulk">✕ Закрыть</button>
+        </div>
+        <div class="grid">
+          <div><label class="fld">Дата сбора:</label><input type="date" id="bulkDate"></div>
+          <div style="display:flex; align-items:center; padding-top:12px;">
+            <strong id="bulkTotalInfo" style="color:#1b5e20; font-size:14px;">Итого за день: 0.0 кг | 0 ч</strong>
+          </div>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th style="text-align:left;">Сотрудник (Ставка)</th><th>Часы, ч</th><th>Сдано весом, кг</th><th>Или коррексы 250г, шт</th><th>Начислено за день, ₽</th></tr></thead>
+            <tbody id="bulkRows"></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn-main" id="btnSaveBulk" style="margin-top:8px;">💾 Записать сбор и часы в табель</button>
       </div>
+
+      <div class="scroll"><table id="tsTable"></table></div>
     </div>
   </div>
 
-  <!-- 2. ВЫПЛАТЫ ПО ПЯТНИЦАМ, ЗАДЕРЖКИ, ДОЛГИ И ПЕРЕПЛАТЫ -->
   <div id="p2" class="panel">
     <div class="box">
-      <h2>Баланс расчётов по сотрудникам (Начислено vs Выплачено)</h2>
+      <h2>Баланс расчётов (Пятницы, задержки, долги и переплаты)</h2>
       <div class="kpi-row" id="payKPI"></div>
       <div class="scroll">
         <table>
-          <thead>
-            <tr>
-              <th style="text-align:left;">Сотрудник</th>
-              <th>Всего начислено (все мес.), ₽</th>
-              <th>Всего выплачено + авансы, ₽</th>
-              <th>Последняя выплата</th>
-              <th>Статус (Долг / Переплата)</th>
-              <th>Быстрый расчёт</th>
-            </tr>
-          </thead>
+          <thead><tr><th style="text-align:left;">Сотрудник</th><th>Начислено (все мес.), ₽</th><th>Выплачено + авансы, ₽</th><th>Последний расчёт</th><th>Статус</th><th>Действие</th></tr></thead>
           <tbody id="balanceRows"></tbody>
         </table>
       </div>
@@ -146,46 +154,24 @@
     <div class="box">
       <h2>💸 Записать пятничную / частичную выплату</h2>
       <div class="grid">
-        <div>
-          <label class="fld">Дата выплаты (пятница / факт):</label>
-          <input type="date" id="payDate">
-        </div>
-        <div>
-          <label class="fld">Сотрудник:</label>
-          <select id="payEmpSelect"></select>
-        </div>
-        <div>
-          <label class="fld">Выплачено на руки, ₽:</label>
-          <input type="number" id="payAmount" placeholder="Например: 15000">
-        </div>
-        <div>
-          <label class="fld">Примечание (пятница, частичная, аванс):</label>
-          <input type="text" id="payNote" value="Пятничный расчёт">
-        </div>
+        <div><label class="fld">Дата выплаты:</label><input type="date" id="payDate"></div>
+        <div><label class="fld">Сотрудник:</label><select id="payEmpSelect"></select></div>
+        <div><label class="fld">Сумма на руки, ₽:</label><input type="number" id="payAmount" placeholder="15000"></div>
+        <div><label class="fld">Примечание:</label><input type="text" id="payNote" value="Пятничный расчёт"></div>
       </div>
       <button type="button" class="btn-main" id="btnAddPayment">💾 Провести выплату</button>
     </div>
 
     <div class="box">
-      <h2>История всех выплат (когда и сколько выдано)</h2>
+      <h2>История всех выплат</h2>
       <div class="scroll">
         <table>
-          <thead>
-            <tr>
-              <th>Дата выплаты</th>
-              <th style="text-align:left;">Сотрудник</th>
-              <th>Сумма, ₽</th>
-              <th style="text-align:left;">Примечание</th>
-              <th></th>
-            </tr>
-          </thead>
+          <thead><tr><th>Дата</th><th style="text-align:left;">Сотрудник</th><th>Сумма, ₽</th><th style="text-align:left;">Примечание</th><th></th></tr></thead>
           <tbody id="payHistoryRows"></tbody>
         </table>
       </div>
     </div>
   </div>
-
-  <!-- 3. НАЁМНЫЕ БРИГАДЫ -->
   <div id="p3" class="panel">
     <div class="box">
       <h2>🚐 Новый выезд наёмной бригады</h2>
@@ -200,8 +186,8 @@
             <option value="piece">Сдельно (кг / шт × цена)</option>
           </select>
         </div>
-        <div><label class="fld">Часов на чел. (или кол-во кг):</label><input type="number" id="brQty" value="8" step="0.5"></div>        
-<div><label class="fld">Ставка рабочим (₽/час или ₽/кг):</label><input type="number" id="brRate" value="350"></div>
+        <div><label class="fld">Часов на чел. (или кг):</label><input type="number" id="brQty" value="8" step="0.5"></div>
+        <div><label class="fld">Ставка рабочим (₽):</label><input type="number" id="brRate" value="350"></div>
         <div>
           <label class="fld">Бригадирские — тип:</label>
           <select id="brLeadType">
@@ -227,25 +213,13 @@
       <h2>История выездов наёмных бригад</h2>
       <div class="scroll">
         <table>
-          <thead>
-            <tr>
-              <th>Дата</th>
-              <th>Бригадир (чел.)</th>
-              <th>Рабочим, ₽</th>
-              <th>Бригадирские, ₽</th>
-              <th>Машина, ₽</th>
-              <th>Итого, ₽</th>
-              <th>Статус</th>
-              <th></th>
-            </tr>
-          </thead>
+          <thead><tr><th>Дата</th><th>Бригадир (чел.)</th><th>Рабочим, ₽</th><th>Бригадирские, ₽</th><th>Машина, ₽</th><th>Итого, ₽</th><th>Статус</th><th></th></tr></thead>
           <tbody id="brRows"></tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- 4. СОТРУДНИКИ И СТАВКИ -->
   <div id="p4" class="panel">
     <div class="box">
       <h2>➕ Добавить штатного сотрудника</h2>
@@ -255,13 +229,7 @@
           <label class="fld">Должность:</label>
           <input type="text" id="empPos" list="posList" placeholder="Тепличница, Сборщик...">
           <datalist id="posList">
-            <option value="Управляющий">
-            <option value="Бухгалтер">
-            <option value="Тепличница">
-            <option value="Сборщик">
-            <option value="Садовод">
-            <option value="Разнорабочий">
-            <option value="Грузчик">
+            <option value="Управляющий"><option value="Бухгалтер"><option value="Тепличница"><option value="Сборщик"><option value="Садовод"><option value="Разнорабочий"><option value="Грузчик">
           </datalist>
         </div>
         <div>
@@ -272,7 +240,7 @@
             <option value="salary">Оклад (₽/мес)</option>
           </select>
         </div>
-        <div><label class="fld">Ставка (₽/час, ₽/кг или Оклад ₽):</label><input type="number" id="empRateVal" value="350"></div>
+        <div><label class="fld">Ставка / Оклад (₽):</label><input type="number" id="empRateVal" value="350"></div>
       </div>
       <button type="button" class="btn-main" id="btnAddEmp">➕ Добавить в штат</button>
     </div>
@@ -288,35 +256,21 @@
     </div>
   </div>
 
-  <!-- 5. СВОДНАЯ ВЕДОМОСТЬ (ФОТ) -->
   <div id="p5" class="panel">
     <div class="box">
-      <h2>💰 Сводная ведомость за выбранный месяц (<span id="fotMonthLabel"></span>)</h2>
+      <h2>💰 Сводная ведомость за месяц (<span id="fotMonthLabel"></span>)</h2>
       <div class="kpi-row" id="fotKPI"></div>
       <div class="scroll">
         <table>
-          <thead>
-            <tr>
-              <th style="text-align:left;">Сотрудник</th>
-              <th>Должность</th>
-              <th>Дней</th>
-              <th>Часов / Кг</th>
-              <th>По тарифу, ₽</th>
-              <th>Премия (+), ₽</th>
-              <th>Аванс/Вычет (-), ₽</th>
-              <th>Итого за месяц, ₽</th>
-            </tr>
-          </thead>
+          <thead><tr><th style="text-align:left;">Сотрудник</th><th>Должность</th><th>Дней</th><th>Часов / Кг</th><th>По тарифу, ₽</th><th>Премия (+), ₽</th><th>Аванс (-), ₽</th><th>Итого за месяц, ₽</th></tr></thead>
           <tbody id="fotRows"></tbody>
         </table>
       </div>
-      <button type="button" class="btn-main" id="btnExportCSV" style="margin-top:12px;">📥 Выгрузить весь табель, ведомость и выплаты в CSV (Excel)</button>
+      <button type="button" class="btn-main" id="btnExportCSV" style="margin-top:12px;">📥 Выгрузить табель, ведомость и выплаты в CSV (Excel)</button>
     </div>
   </div>
-
 </div>
 
-<!-- МОДАЛЬНОЕ ОКНО ВВОДА ЧАСОВ / КГ -->
 <div id="cellModal" class="modal-bg">
   <div class="modal-card">
     <h3 id="mTitle" style="margin:0 0 10px; font-size:15px; color:#1b5e20;"></h3>
@@ -328,12 +282,9 @@
       <button type="button" class="btn-sec q-val" data-h="0" data-st="Б">Б (Бол)</button>
       <button type="button" class="btn-sec q-val" data-h="0" data-st="">Очистить</button>
     </div>
-    <label class="fld">Часы (1.0 без переработок):</label>
-    <input type="number" id="mHours" step="0.5" value="8">
-    <label class="fld">Собрано ягоды, кг (для сдельщиков):</label>
-    <input type="number" id="mKg" step="0.5" value="0">
-    <label class="fld">Буквенный статус (В, Б, О — если нет часов):</label>
-    <input type="text" id="mStatus" placeholder="Например: В">
+    <label class="fld">Часы:</label><input type="number" id="mHours" step="0.5" value="8">
+    <label class="fld">Собрано ягоды, кг:</label><input type="number" id="mKg" step="0.5" value="0">
+    <label class="fld">Статус (В, Б, О):</label><input type="text" id="mStatus" placeholder="В">
     <div style="display:flex; gap:8px; margin-top:8px;">
       <button type="button" class="btn-main" id="btnSaveCell" style="flex:1;">Сохранить</button>
       <button type="button" class="btn-sec" id="btnCloseModal">Отмена</button>
@@ -345,21 +296,26 @@
 document.addEventListener('DOMContentLoaded', function() {
   var DEFAULT_DB = {
     employees: [
-      { id: "k53245if", name: "Аслан Водождоков (Управляющий)", position: "Управляющий", payType: "salary", salary: 120000, rate: 0, rateKg: 0, prorate: false, archived: false },
-      { id: "gbp7jrcy", name: "Дина", position: "Тепличница", payType: "hourly", rate: 350, rateKg: 0, salary: 0, prorate: false, archived: false },
-      { id: "2tr1bc69", name: "Сборщик №1", position: "Сборщик", payType: "piece", rate: 45, rateKg: 0, salary: 0, prorate: false, archived: false },
-      { id: "btxcwz3m", name: "Людмила", position: "Тепличница", payType: "hourly", rate: 350, rateKg: 0, salary: 0, prorate: false, archived: false },
-      { id: "v96fkwas", name: "Анзор", position: "садовод", payType: "hourly", rate: 400, rateKg: 0, salary: 0, prorate: false, archived: false },
-      { id: "6584zyd3", name: "Каюм", position: "садовод", payType: "hourly", rate: 400, rateKg: 0, salary: 0, prorate: false, archived: false },
-      { id: "51d3kw3u", name: "Тамерлан", position: "разнорабочий", payType: "hourly", rate: 400, rateKg: 0, salary: 0, prorate: false, archived: false },
-      { id: "1ismiw4s", name: "Артем", position: "разнорабочий", payType: "hourly", rate: 400, rateKg: 0, salary: 0, prorate: false, archived: false },
-      { id: "j4239qk9", name: "Амир", position: "грузчик", payType: "hourly", rate: 300, rateKg: 0, salary: 0, prorate: false, archived: false },
-      { id: "cachc9dg", name: "Светлана Аксюзова", position: "Тепличница", payType: "hourly", rate: 500, rateKg: 0, salary: 0, prorate: false, archived: false },
-      { id: "hbcuaqnq", name: "Юлия", position: "Бухгалтер", payType: "salary", rate: 0, rateKg: 0, salary: 10000, prorate: false, archived: false },
-      { id: "ht9ieqrw", name: "Зухра", position: "Бухгалтер", payType: "salary", rate: 0, rateKg: 0, salary: 15000, prorate: false, archived: false },
-      { id: "j6cpcdcp", name: "Астемир", position: "грузчик", payType: "hourly", rate: 300, rateKg: 0, salary: 0, prorate: false, archived: false }
+      { id: "k53245if", name: "Аслан Водождоков (Управляющий)", position: "Управляющий", payType: "salary", salary: 120000, rate: 0, archived: false },
+      { id: "gbp7jrcy", name: "Дина", position: "Тепличница", payType: "hourly", rate: 350, salary: 0, archived: false },
+      { id: "2tr1bc69", name: "Сборщик №1", position: "Сборщик", payType: "piece", rate: 45, salary: 0, archived: false },
+      { id: "btxcwz3m", name: "Людмила", position: "Тепличница", payType: "hourly", rate: 350, salary: 0, archived: false },
+      { id: "v96fkwas", name: "Анзор", position: "садовод", payType: "hourly", rate: 400, salary: 0, archived: false },
+      { id: "6584zyd3", name: "Каюм", position: "садовод", payType: "hourly", rate: 400, salary: 0, archived: false },
+      { id: "51d3kw3u", name: "Тамерлан", position: "разнорабочий", payType: "hourly", rate: 400, salary: 0, archived: false },
+      { id: "1ismiw4s", name: "Артем", position: "разнорабочий", payType: "hourly", rate: 400, salary: 0, archived: false },
+      { id: "j4239qk9", name: "Амир", position: "грузчик", payType: "hourly", rate: 300, salary: 0, archived: false },
+      { id: "cachc9dg", name: "Светлана Аксюзова", position: "Тепличница", payType: "hourly", rate: 500, salary: 0, archived: false },
+      { id: "hbcuaqnq", name: "Юлия", position: "Бухгалтер", payType: "salary", salary: 10000, rate: 0, archived: false },
+      { id: "ht9ieqrw", name: "Зухра", position: "Бухгалтер", payType: "salary", salary: 15000, rate: 0, archived: false },
+      { id: "j6cpcdcp", name: "Астемир", position: "грузчик", payType: "hourly", rate: 300, salary: 0, archived: false }
     ],
     ts: {
+      "2026-10": {
+        "v96fkwas": { "19": { h: 0, kg: 0, st: "" }, "20": { h: 7, kg: 0, st: "" }, "22": { h: 3.5, kg: 0, st: "" }, "23": { h: 12, kg: 0, st: "" }, "26": { h: 8, kg: 0, st: "" }, "27": { h: 8, kg: 0, st: "" }, "28": { h: 6, kg: 0, st: "" }, "29": { h: 5, kg: 0, st: "" }, "30": { h: 9, kg: 0, st: "" } },
+        "1ismiw4s": { "20": { h: 10, kg: 0, st: "" }, "22": { h: 3.5, kg: 0, st: "" }, "23": { h: 9, kg: 0, st: "" }, "26": { h: 8, kg: 0, st: "" }, "27": { h: 8, kg: 0, st: "" }, "28": { h: 6, kg: 0, st: "" }, "29": { h: 5, kg: 0, st: "" }, "30": { h: 9, kg: 0, st: "" } },
+        "cachc9dg": { "26": { h: 6, kg: 0, st: "" }, "27": { h: 6, kg: 0, st: "" } }
+      },
       "2026-11": {
         "1ismiw4s": { "9": { h: 9, kg: 0, st: "" }, "10": { h: 9, kg: 0, st: "" }, "11": { h: 3, kg: 0, st: "" }, "27": { h: 7, kg: 0, st: "" } },
         "v96fkwas": { "9": { h: 9, kg: 0, st: "" }, "10": { h: 9, kg: 0, st: "" }, "11": { h: 3, kg: 0, st: "" }, "12": { h: 7, kg: 0, st: "" }, "13": { h: 8, kg: 0, st: "" }, "14": { h: 8, kg: 0, st: "" }, "16": { h: 8, kg: 0, st: "" }, "17": { h: 7, kg: 0, st: "" }, "18": { h: 7, kg: 0, st: "" }, "19": { h: 3.5, kg: 0, st: "" }, "22": { h: 9, kg: 0, st: "" }, "23": { h: 7, kg: 0, st: "" }, "25": { h: 4, kg: 0, st: "" }, "27": { h: 7, kg: 0, st: "" } },
@@ -372,113 +328,102 @@ document.addEventListener('DOMContentLoaded', function() {
     },
     brigades: [],
     pay: {
-      "2026-11": {
-        "51d3kw3u": { bonus: 0, adv: 1200 },
-        "6584zyd3": { bonus: 1000, adv: 0 }
-      }
+      "2026-10": { "cachc9dg": { bonus: 0, adv: 600 } },
+      "2026-11": { "51d3kw3u": { bonus: 0, adv: 1200 }, "6584zyd3": { bonus: 1000, adv: 0 } }
     },
-    payouts: [],
-    settings: {
-      gasUrl: "https://google.com"
-    }
+    payouts: [
+      { id: 1795985149095, date: "2026-10-23", empId: "v96fkwas", amount: 9000, note: "Пятничный расчёт" },
+      { id: 1795985162152, date: "2026-10-23", empId: "1ismiw4s", amount: 9000, note: "Пятничный расчёт" },
+      { id: 1795985162152, date: "2026-10-23", empId: "1ismiw4s", amount: 9000, note: "Пятничный расчёт" },
+      { id: 1795985189676, date: "2026-10-30", empId: "1ismiw4s", amount: 14400, note: "Пятничный расчёт" },
+      { id: 1795985206366, date: "2026-10-30", empId: "v96fkwas", amount: 14400, note: "Пятничный расчёт" },
+      { id: 1795985217256, date: "2026-10-30", empId: "cachc9dg", amount: 4400, note: "Пятничный расчёт" },
+      { id: 1795985273767, date: "2026-11-13", empId: "v96fkwas", amount: 7500, note: "Пятничный расчёт" },
+      { id: 1795985282105, date: "2026-11-13", empId: "1ismiw4s", amount: 7500, note: "Пятничный расчёт" },
+      { id: 1795985320821, date: "2026-11-15", empId: "1ismiw4s", amount: 900, note: "Пятничный расчёт" },
+      { id: 1795985334997, date: "2026-11-15", empId: "v96fkwas", amount: 10100, note: "Пятничный расчёт" },
+      { id: 1795985360376, date: "2026-11-15", empId: "j4239qk9", amount: 1500, note: "Пятничный расчёт" },
+      { id: 1795985399093, date: "2026-11-20", empId: "v96fkwas", amount: 10200, note: "Пятничный расчёт" },
+      { id: 1795985408244, date: "2026-11-20", empId: "6584zyd3", amount: 10200, note: "Пятничный расчёт" },
+      { id: 1795985444726, date: "2026-11-29", empId: "1ismiw4s", amount: 2800, note: "Пятничный расчёт" },
+      { id: 1795985459460, date: "2026-11-29", empId: "v96fkwas", amount: 10800, note: "Пятничный расчёт" },
+      { id: 1795985492094, date: "2026-11-29", empId: "cachc9dg", amount: 3000, note: "Пятничный расчёт" },
+      { id: 1795985509875, date: "2026-11-29", empId: "j4239qk9", amount: 1500, note: "Пятничный расчёт" },
+      { id: 1795985518486, date: "2026-11-29", empId: "j6cpcdcp", amount: 1500, note: "Пятничный расчёт" },
+      { id: 1795985545264, date: "2026-11-29", empId: "6584zyd3", amount: 11400, note: "Пятничный расчёт" },
+      { id: 1795985613476, date: "2026-11-15", empId: "hbcuaqnq", amount: 10000, note: "Пятничный расчёт" },
+      { id: 1795985626570, date: "2026-11-12", empId: "ht9ieqrw", amount: 15000, note: "Пятничный расчёт" },
+      { id: 1795986583677, date: "2026-10-15", empId: "ht9ieqrw", amount: 15000, note: "Пятничный расчёт" },
+      { id: 1795986597940, date: "2026-10-10", empId: "hbcuaqnq", amount: 10000, note: "Пятничный расчёт" }
+    ],
+    settings: { gasUrl: "https://google.com" }
   };
 
   var DB = JSON.parse(JSON.stringify(DEFAULT_DB));
   try {
-    var saved = localStorage.getItem('HADEMAR_TABEL_V2');
+    var saved = localStorage.getItem('HADEMAR_TABEL_V3');
     if (saved) {
       var parsed = JSON.parse(saved);
-      if (parsed && parsed.employees) {
-        DB = parsed;
-        if (!DB.payouts) DB.payouts = [];
-        if (!DB.settings) DB.settings = { gasUrl: DEFAULT_DB.settings.gasUrl };
-      }
+      if (parsed && parsed.employees) { DB = parsed; if (!DB.payouts) DB.payouts = []; }
     }
   } catch (e) {}
 
-  function saveLocal() {
-    try { localStorage.setItem('HADEMAR_TABEL_V2', JSON.stringify(DB)); } catch (e) {}
-  }
-
+  function saveLocal() { try { localStorage.setItem('HADEMAR_TABEL_V3', JSON.stringify(DB)); } catch (e) {} }
   var activeEdit = { empId: null, day: null };
   var todayStr = new Date().toISOString().slice(0, 10);
   document.getElementById('payDate').value = todayStr;
   document.getElementById('brDate').value = todayStr;
+  document.getElementById('bulkDate').value = todayStr;
+
   function calcEmpMonth(emp, ym) {
     var mData = (DB.ts[ym] && DB.ts[ym][emp.id]) ? DB.ts[ym][emp.id] : {};
     var days = 0, hours = 0, kg = 0;
     for (var d in mData) {
-      var cell = mData[d];
-      if ((cell.h || 0) > 0 || (cell.kg || 0) > 0) days++;
-      hours += (cell.h || 0);
-      kg += (cell.kg || 0);
+      var c = mData[d];
+      if ((c.h || 0) > 0 || (c.kg || 0) > 0) days++;
+      hours += (c.h || 0); kg += (c.kg || 0);
     }
-    var basePay = 0;
-    if (emp.payType === 'salary') basePay = emp.salary || 0;
-    else if (emp.payType === 'hourly') basePay = hours * (emp.rate || 0);
-    else if (emp.payType === 'piece') basePay = kg * (emp.rate || emp.rateKg || 0);
-
+    var basePay = emp.payType === 'salary' ? (emp.salary || 0) : (emp.payType === 'hourly' ? hours * (emp.rate || 0) : kg * (emp.rate || emp.rateKg || 0));
     var pObj = (DB.pay[ym] && DB.pay[ym][emp.id]) ? DB.pay[ym][emp.id] : { bonus: 0, adv: 0 };
-    var totalMonth = basePay + (pObj.bonus || 0) - (pObj.adv || 0);
-    return { days: days, hours: hours, kg: kg, basePay: basePay, bonus: pObj.bonus || 0, adv: pObj.adv || 0, totalMonth: totalMonth };
+    return { days: days, hours: hours, kg: kg, basePay: basePay, bonus: pObj.bonus || 0, adv: pObj.adv || 0, totalMonth: basePay + (pObj.bonus || 0) - (pObj.adv || 0) };
   }
 
-  function renderAll() {
-    saveLocal();
-    renderTimesheet();
-    renderPayments();
-    renderBrigades();
-    renderEmployees();
-    renderFOT();
-  }
+  function renderAll() { saveLocal(); renderTimesheet(); renderPayments(); renderBrigades(); renderEmployees(); renderFOT(); }
 
   function renderTimesheet() {
     var ym = document.getElementById('monthPicker').value || '2026-11';
-    var parts = ym.split('-');
-    var year = parseInt(parts[0], 10);
-    var month = parseInt(parts[1], 10);
+    var parts = ym.split('-'), year = parseInt(parts[0], 10), month = parseInt(parts[1], 10);
     var daysInMonth = new Date(year, month, 0).getDate();
-
     var thead = '<thead><tr><th class="emp-col">Сотрудник (Должность)</th>';
     for (var d = 1; d <= daysInMonth; d++) {
       var dow = new Date(year, month - 1, d).getDay();
-      var wk = (dow === 0 || dow === 6) ? ' class="wknd"' : '';
-      thead += '<th' + wk + '>' + d + '</th>';
+      thead += '<th' + ((dow === 0 || dow === 6) ? ' class="wknd"' : '') + '>' + d + '</th>';
     }
-    thead += '<th>Дн.</th><th>Часы / Кг</th><th>Начислено, ₽</th></tr></thead>';
+    thead += '<th>Дн.</th><th>Часы / Кг</th><th>Начислено, ₽</th></tr></thead><tbody>';
 
-    var tbody = '<tbody>';
+    var tbody = '';
     for (var i = 0; i < DB.employees.length; i++) {
       var emp = DB.employees[i];
       if (emp.archived) continue;
       var mData = (DB.ts[ym] && DB.ts[ym][emp.id]) ? DB.ts[ym][emp.id] : {};
       tbody += '<tr><td class="emp-col"><b>' + emp.name + '</b><br><small style="color:#576574;">' + emp.position + '</small></td>';
-
       for (var d = 1; d <= daysInMonth; d++) {
         var dow = new Date(year, month - 1, d).getDay();
-        var isWk = (dow === 0 || dow === 6);
         var cell = mData[d] || { h: 0, kg: 0, st: '' };
-        var txt = '';
-        if (cell.h > 0) txt = cell.h + (cell.kg > 0 ? '<br><small>' + cell.kg + 'кг</small>' : '');
-        else if (cell.kg > 0) txt = cell.kg + 'кг';
-        else if (cell.st) txt = cell.st;
-
-        var cls = 'day-cell' + (isWk ? ' wknd' : '') + ((cell.h > 0 || cell.kg > 0) ? ' has-h' : '');
+        var txt = cell.h > 0 ? cell.h + (cell.kg > 0 ? '<br><small>' + cell.kg + 'кг</small>' : '') : (cell.kg > 0 ? cell.kg + 'кг' : (cell.st || ''));
+        var cls = 'day-cell' + ((dow === 0 || dow === 6) ? ' wknd' : '') + ((cell.h > 0 || cell.kg > 0) ? ' has-h' : '');
         tbody += '<td class="' + cls + '" data-emp="' + emp.id + '" data-day="' + d + '">' + txt + '</td>';
       }
-
       var st = calcEmpMonth(emp, ym);
       var hkStr = emp.payType === 'piece' ? (st.kg + ' кг') : (st.hours + ' ч' + (st.kg > 0 ? ' / ' + st.kg + ' кг' : ''));
       tbody += '<td><b>' + st.days + '</b></td><td>' + hkStr + '</td><td><b>' + Math.round(st.totalMonth).toLocaleString() + ' ₽</b></td></tr>';
     }
-    tbody += '</tbody>';
-    document.getElementById('tsTable').innerHTML = thead + tbody;
+    document.getElementById('tsTable').innerHTML = thead + tbody + '</tbody>';
 
     var cells = document.querySelectorAll('.day-cell');
     for (var c = 0; c < cells.length; c++) {
       cells[c].addEventListener('click', function() {
-        var empId = this.getAttribute('data-emp');
-        var day = this.getAttribute('data-day');
+        var empId = this.getAttribute('data-emp'), day = this.getAttribute('data-day');
         activeEdit = { empId: empId, day: day };
         var emp = DB.employees.find(function(x) { return x.id === empId; });
         var mData = (DB.ts[ym] && DB.ts[ym][empId] && DB.ts[ym][empId][day]) ? DB.ts[ym][empId][day] : { h: 0, kg: 0, st: '' };
@@ -491,81 +436,76 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
+  function renderBulkForm() {
+    var dt = document.getElementById('bulkDate').value || todayStr;
+    var ym = dt.slice(0, 7), day = String(parseInt(dt.slice(8, 10), 10));
+    var html = '';
+    for (var i = 0; i < DB.employees.length; i++) {
+      var emp = DB.employees[i];
+      if (emp.archived || emp.payType === 'salary') continue;
+      var c = (DB.ts[ym] && DB.ts[ym][emp.id] && DB.ts[ym][emp.id][day]) ? DB.ts[ym][emp.id][day] : { h: 0, kg: 0 };
+      var rateTxt = emp.payType === 'piece' ? (emp.rate + ' ₽/кг') : (emp.rate + ' ₽/ч');
+      html += '<tr><td style="text-align:left;"><b>' + emp.name + '</b> <small>(' + rateTxt + ')</small></td><td><input type="number" step="0.5" class="b-h" data-id="' + emp.id + '" value="' + (c.h || 0) + '" style="width:65px;margin:0;"></td><td><input type="number" step="0.5" class="b-kg" data-id="' + emp.id + '" value="' + (c.kg || 0) + '" style="width:75px;margin:0;"></td><td><input type="number" class="b-kor" data-id="' + emp.id + '" placeholder="0" style="width:65px;margin:0;"></td><td><b class="b-sum" data-id="' + emp.id + '">0 ₽</b></td></tr>';
+    }
+    document.getElementById('bulkRows').innerHTML = html;
+    recalcBulk();
+
+    var kors = document.querySelectorAll('.b-kor');
+    for (var k = 0; k < kors.length; k++) kors[k].addEventListener('input', function() { var id = this.getAttribute('data-id'); document.querySelector('.b-kg[data-id="' + id + '"]').value = ((parseFloat(this.value) || 0) * 0.25).toFixed(2); recalcBulk(); });
+    var ins = document.querySelectorAll('.b-h, .b-kg');
+    for (var n = 0; n < ins.length; n++) ins[n].addEventListener('input', recalcBulk);
+  }
+
+  function recalcBulk() {
+    var totKg = 0, totH = 0;
+    for (var i = 0; i < DB.employees.length; i++) {
+      var emp = DB.employees[i], hEl = document.querySelector('.b-h[data-id="' + emp.id + '"]');
+      if (!hEl) continue;
+      var h = parseFloat(hEl.value) || 0, kg = parseFloat(document.querySelector('.b-kg[data-id="' + emp.id + '"]').value) || 0;
+      totH += h; totKg += kg;
+      document.querySelector('.b-sum[data-id="' + emp.id + '"]').textContent = Math.round(emp.payType === 'piece' ? (kg * emp.rate) : (h * emp.rate)) + ' ₽';
+    }
+    document.getElementById('bulkTotalInfo').textContent = 'Итого за день: ' + totKg.toFixed(1) + ' кг | ' + totH + ' ч';
+  }
+
   function renderPayments() {
-    var sel = document.getElementById('payEmpSelect');
-    var curSel = sel.value;
+    var sel = document.getElementById('payEmpSelect'), curSel = sel.value;
     sel.innerHTML = '';
     for (var i = 0; i < DB.employees.length; i++) {
       if (DB.employees[i].archived) continue;
-      var o = document.createElement('option');
-      o.value = DB.employees[i].id;
-      o.textContent = DB.employees[i].name + ' (' + DB.employees[i].position + ')';
+      var o = document.createElement('option'); o.value = DB.employees[i].id; o.textContent = DB.employees[i].name + ' (' + DB.employees[i].position + ')';
       sel.appendChild(o);
     }
     if (curSel) sel.value = curSel;
 
-    var allMonths = {};
-    var curYm = document.getElementById('monthPicker').value || '2026-11';
+    var allMonths = {}, curYm = document.getElementById('monthPicker').value || '2026-11';
     allMonths[curYm] = true;
     for (var m in DB.ts) allMonths[m] = true;
     for (var m2 in DB.pay) allMonths[m2] = true;
 
-    var totalDebtAll = 0;
-    var totalPaidAll = 0;
-    var bHtml = '';
-
+    var totalDebtAll = 0, totalPaidAll = 0, bHtml = '';
     for (var i = 0; i < DB.employees.length; i++) {
       var emp = DB.employees[i];
       if (emp.archived) continue;
-
-      var earnedAll = 0;
-      var advAll = 0;
-      for (var ym in allMonths) {
-        var st = calcEmpMonth(emp, ym);
-        earnedAll += (st.basePay + st.bonus);
-        advAll += st.adv;
-      }
-
-      var paidPayouts = 0;
-      var lastPayDate = '—';
+      var earnedAll = 0, advAll = 0;
+      for (var ym in allMonths) { var st = calcEmpMonth(emp, ym); earnedAll += (st.basePay + st.bonus); advAll += st.adv; }
+      var paidPayouts = 0, lastPayDate = '—';
       for (var p = 0; p < DB.payouts.length; p++) {
         if (DB.payouts[p].empId === emp.id) {
           paidPayouts += (DB.payouts[p].amount || 0);
           if (lastPayDate === '—' || DB.payouts[p].date > lastPayDate) lastPayDate = DB.payouts[p].date;
         }
       }
-
-      var totalPaid = paidPayouts + advAll;
-      totalPaidAll += totalPaid;
+      var totalPaid = paidPayouts + advAll; totalPaidAll += totalPaid;
       var diff = Math.round(earnedAll - totalPaid);
+      var statusTag = diff > 0 ? '<span class="tag t-debt">Долг: ' + diff.toLocaleString() + ' ₽</span>' : (diff < 0 ? '<span class="tag t-over">Переплата: ' + Math.abs(diff).toLocaleString() + ' ₽</span>' : '<span class="tag t-ok">Закрыт (0 ₽)</span>');
+      var quickBtn = diff > 0 ? '<button type="button" class="btn-sec pay-debt-btn" data-id="' + emp.id + '" data-sum="' + diff + '">💸 Закрыть ' + diff.toLocaleString() + ' ₽</button>' : '—';
+      if (diff > 0) totalDebtAll += diff;
 
-      var statusTag = '';
-      var quickBtn = '';
-      if (diff > 0) {
-        totalDebtAll += diff;
-        statusTag = '<span class="tag t-debt">Долг: ' + diff.toLocaleString() + ' ₽</span>';
-        quickBtn = '<button type="button" class="btn-sec pay-debt-btn" data-id="' + emp.id + '" data-sum="' + diff + '">💸 Закрыть ' + diff.toLocaleString() + ' ₽</button>';
-      } else if (diff < 0) {
-        statusTag = '<span class="tag t-over">Переплата: ' + Math.abs(diff).toLocaleString() + ' ₽</span>';
-        quickBtn = '—';
-      } else {
-        statusTag = '<span class="tag t-ok">Расчёт закрыт (0 ₽)</span>';
-        quickBtn = '—';
-      }
-
-      bHtml += '<tr>' +
-        '<td style="text-align:left;"><b>' + emp.name + '</b><br><small style="color:#576574;">' + emp.position + '</small></td>' +
-        '<td>' + Math.round(earnedAll).toLocaleString() + ' ₽</td>' +
-        '<td>' + Math.round(totalPaid).toLocaleString() + ' ₽' + (advAll > 0 ? '<br><small>(в т.ч. аванс ' + advAll + ' ₽)</small>' : '') + '</td>' +
-        '<td><b>' + lastPayDate + '</b></td>' +
-        '<td>' + statusTag + '</td>' +
-        '<td>' + quickBtn + '</td>' +
-      '</tr>';
+      bHtml += '<tr><td style="text-align:left;"><b>' + emp.name + '</b><br><small style="color:#576574;">' + emp.position + '</small></td><td>' + Math.round(earnedAll).toLocaleString() + ' ₽</td><td>' + Math.round(totalPaid).toLocaleString() + ' ₽</td><td><b>' + lastPayDate + '</b></td><td>' + statusTag + '</td><td>' + quickBtn + '</td></tr>';
     }
     document.getElementById('balanceRows').innerHTML = bHtml;
-    document.getElementById('payKPI').innerHTML =
-      '<div class="kpi"><b style="color:#c62828;">' + totalDebtAll.toLocaleString() + ' ₽</b><span>Общий долг по зарплате</span></div>' +
-      '<div class="kpi"><b>' + Math.round(totalPaidAll).toLocaleString() + ' ₽</b><span>Всего выплачено сотрудникам</span></div>';
+    document.getElementById('payKPI').innerHTML = '<div class="kpi"><b style="color:#c62828;">' + totalDebtAll.toLocaleString() + ' ₽</b><span>Общий долг по зарплате</span></div><div class="kpi"><b>' + Math.round(totalPaidAll).toLocaleString() + ' ₽</b><span>Всего выплачено</span></div>';
 
     var qBtns = document.querySelectorAll('.pay-debt-btn');
     for (var q = 0; q < qBtns.length; q++) {
@@ -573,315 +513,155 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('payEmpSelect').value = this.getAttribute('data-id');
         document.getElementById('payAmount').value = this.getAttribute('data-sum');
         document.getElementById('payNote').value = 'Пятничный расчёт (закрытие остатка)';
-        document.getElementById('payAmount').focus();
       });
     }
 
-    var hHtml = '';
-    var sorted = DB.payouts.slice().sort(function(a, b) { return b.date.localeCompare(a.date); });
+    var hHtml = '', sorted = DB.payouts.slice().sort(function(a, b) { return b.date.localeCompare(a.date); });
     for (var k = 0; k < sorted.length; k++) {
-      var item = sorted[k];
-      var empObj = DB.employees.find(function(x) { return x.id === item.empId; });
-      var eName = empObj ? empObj.name : 'Сотрудник';
-      hHtml += '<tr>' +
-        '<td><b>' + item.date + '</b></td>' +
-        '<td style="text-align:left;">' + eName + '</td>' +
-        '<td><b style="color:#1b5e20;">' + Number(item.amount).toLocaleString() + ' ₽</b></td>' +
-        '<td style="text-align:left;">' + (item.note || '—') + '</td>' +
-        '<td><button type="button" class="btn-del del-pay" data-id="' + item.id + '">✕</button></td>' +
-      '</tr>';
+      var item = sorted[k], empObj = DB.employees.find(function(x) { return x.id === item.empId; });
+      hHtml += '<tr><td><b>' + item.date + '</b></td><td style="text-align:left;">' + (empObj ? empObj.name : '') + '</td><td><b style="color:#1b5e20;">' + Number(item.amount).toLocaleString() + ' ₽</b></td><td style="text-align:left;">' + (item.note || '—') + '</td><td><button type="button" class="btn-del del-pay" data-id="' + item.id + '">✕</button></td></tr>';
     }
     document.getElementById('payHistoryRows').innerHTML = hHtml || '<tr><td colspan="5" style="color:#576574;">Выплат пока не записано</td></tr>';
-
     var delBtns = document.querySelectorAll('.del-pay');
-    for (var d = 0; d < delBtns.length; d++) {
-      delBtns[d].addEventListener('click', function() {
-        var id = this.getAttribute('data-id');
-        DB.payouts = DB.payouts.filter(function(x) { return String(x.id) !== String(id); });
-        renderAll();
-      });
-    }
+    for (var d = 0; d < delBtns.length; d++) delBtns[d].addEventListener('click', function() { var id = this.getAttribute('data-id'); DB.payouts = DB.payouts.filter(function(x) { return String(x.id) !== String(id); }); renderAll(); });
   }
 
   function renderBrigades() {
     var html = '';
     for (var i = 0; i < DB.brigades.length; i++) {
       var b = DB.brigades[i];
-      var stBtn = b.paid
-        ? '<span class="tag t-ok toggle-br" data-idx="' + i + '" style="cursor:pointer;">Оплачено ↻</span>'
-        : '<span class="tag t-debt toggle-br" data-idx="' + i + '" style="cursor:pointer;">Долг ↻</span>';
-      html += '<tr>' +
-        '<td><b>' + b.date + '</b></td>' +
-        '<td><b>' + b.name + '</b> (' + b.people + ' чел.)</td>' +
-        '<td>' + Math.round(b.workPay).toLocaleString() + ' ₽</td>' +
-        '<td>' + Math.round(b.leadPay).toLocaleString() + ' ₽</td>' +
-        '<td>' + Math.round(b.carPay).toLocaleString() + ' ₽</td>' +
-        '<td><b>' + Math.round(b.total).toLocaleString() + ' ₽</b></td>' +
-        '<td>' + stBtn + '</td>' +
-        '<td><button type="button" class="btn-del del-br" data-idx="' + i + '">✕</button></td>' +
-      '</tr>';
+      var stBtn = b.paid ? '<span class="tag t-ok toggle-br" data-idx="' + i + '" style="cursor:pointer;">Оплачено ↻</span>' : '<span class="tag t-debt toggle-br" data-idx="' + i + '" style="cursor:pointer;">Долг ↻</span>';
+      html += '<tr><td><b>' + b.date + '</b></td><td><b>' + b.name + '</b> (' + b.people + ' чел.)</td><td>' + Math.round(b.workPay).toLocaleString() + ' ₽</td><td>' + Math.round(b.leadPay).toLocaleString() + ' ₽</td><td>' + Math.round(b.carPay).toLocaleString() + ' ₽</td><td><b>' + Math.round(b.total).toLocaleString() + ' ₽</b></td><td>' + stBtn + '</td><td><button type="button" class="btn-del del-br" data-idx="' + i + '">✕</button></td></tr>';
     }
     document.getElementById('brRows').innerHTML = html || '<tr><td colspan="8" style="color:#576574;">Выездов бригад пока нет</td></tr>';
-
     var tBtns = document.querySelectorAll('.toggle-br');
-    for (var t = 0; t < tBtns.length; t++) {
-      tBtns[t].addEventListener('click', function() {
-        var idx = parseInt(this.getAttribute('data-idx'), 10);
-        DB.brigades[idx].paid = !DB.brigades[idx].paid;
-        renderAll();
-      });
-    }
+    for (var t = 0; t < tBtns.length; t++) tBtns[t].addEventListener('click', function() { var idx = parseInt(this.getAttribute('data-idx'), 10); DB.brigades[idx].paid = !DB.brigades[idx].paid; renderAll(); });
     var dBtns = document.querySelectorAll('.del-br');
-    for (var d = 0; d < dBtns.length; d++) {
-      dBtns[d].addEventListener('click', function() {
-        var idx = parseInt(this.getAttribute('data-idx'), 10);
-        DB.brigades.splice(idx, 1);
-        renderAll();
-      });
-    }
+    for (var d = 0; d < dBtns.length; d++) dBtns[d].addEventListener('click', function() { DB.brigades.splice(parseInt(this.getAttribute('data-idx'), 10), 1); renderAll(); });
   }
 
   function renderEmployees() {
     var html = '';
     for (var i = 0; i < DB.employees.length; i++) {
-      var e = DB.employees[i];
-      if (e.archived) continue;
+      var e = DB.employees[i]; if (e.archived) continue;
       var tName = e.payType === 'salary' ? 'Оклад (₽/мес)' : (e.payType === 'piece' ? 'Сдельная (₽/кг)' : 'Почасовая (₽/час)');
       var val = e.payType === 'salary' ? e.salary : e.rate;
-      html += '<tr>' +
-        '<td style="text-align:left;"><b>' + e.name + '</b></td>' +
-        '<td>' + e.position + '</td>' +
-        '<td>' + tName + '</td>' +
-        '<td><input type="number" class="emp-rate-edit" data-idx="' + i + '" value="' + val + '" style="width:95px; margin:0;"> ₽</td>' +
-        '<td><button type="button" class="btn-del arch-emp" data-idx="' + i + '">В архив</button></td>' +
-      '</tr>';
+      html += '<tr><td style="text-align:left;"><b>' + e.name + '</b></td><td>' + e.position + '</td><td>' + tName + '</td><td><input type="number" class="emp-rate-edit" data-idx="' + i + '" value="' + val + '" style="width:95px; margin:0;"> ₽</td><td><button type="button" class="btn-del arch-emp" data-idx="' + i + '">В архив</button></td></tr>';
     }
     document.getElementById('empRows').innerHTML = html;
-
     var rIns = document.querySelectorAll('.emp-rate-edit');
-    for (var r = 0; r < rIns.length; r++) {
-      rIns[r].addEventListener('change', function() {
-        var idx = parseInt(this.getAttribute('data-idx'), 10);
-        var v = parseFloat(this.value) || 0;
-        if (DB.employees[idx].payType === 'salary') DB.employees[idx].salary = v;
-        else DB.employees[idx].rate = v;
-        renderAll();
-      });
-    }
+    for (var r = 0; r < rIns.length; r++) rIns[r].addEventListener('change', function() { var idx = parseInt(this.getAttribute('data-idx'), 10); var v = parseFloat(this.value) || 0; if (DB.employees[idx].payType === 'salary') DB.employees[idx].salary = v; else DB.employees[idx].rate = v; renderAll(); });
     var aBtns = document.querySelectorAll('.arch-emp');
-    for (var a = 0; a < aBtns.length; a++) {
-      aBtns[a].addEventListener('click', function() {
-        var idx = parseInt(this.getAttribute('data-idx'), 10);
-        DB.employees[idx].archived = true;
-        renderAll();
-      });
-    }
+    for (var a = 0; a < aBtns.length; a++) aBtns[a].addEventListener('click', function() { DB.employees[parseInt(this.getAttribute('data-idx'), 10)].archived = true; renderAll(); });
   }
 
   function renderFOT() {
     var ym = document.getElementById('monthPicker').value || '2026-11';
     document.getElementById('fotMonthLabel').textContent = ym;
-    var staffSum = 0;
-    var html = '';
-
+    var staffSum = 0, html = '';
     for (var i = 0; i < DB.employees.length; i++) {
-      var emp = DB.employees[i];
-      if (emp.archived) continue;
-      var st = calcEmpMonth(emp, ym);
-      staffSum += st.totalMonth;
+      var emp = DB.employees[i]; if (emp.archived) continue;
+      var st = calcEmpMonth(emp, ym); staffSum += st.totalMonth;
       var hk = emp.payType === 'salary' ? 'Оклад' : (emp.payType === 'piece' ? st.kg + ' кг' : st.hours + ' ч');
-      html += '<tr>' +
-        '<td style="text-align:left;"><b>' + emp.name + '</b></td>' +
-        '<td>' + emp.position + '</td>' +
-        '<td>' + st.days + '</td>' +
-        '<td>' + hk + '</td>' +
-        '<td>' + Math.round(st.basePay).toLocaleString() + ' ₽</td>' +
-        '<td><input type="number" class="fot-in" data-emp="' + emp.id + '" data-f="bonus" value="' + st.bonus + '" style="width:75px; margin:0;"></td>' +
-        '<td><input type="number" class="fot-in" data-emp="' + emp.id + '" data-f="adv" value="' + st.adv + '" style="width:75px; margin:0;"></td>' +
-        '<td><b>' + Math.round(st.totalMonth).toLocaleString() + ' ₽</b></td>' +
-      '</tr>';
+      html += '<tr><td style="text-align:left;"><b>' + emp.name + '</b></td><td>' + emp.position + '</td><td>' + st.days + '</td><td>' + hk + '</td><td>' + Math.round(st.basePay).toLocaleString() + ' ₽</td><td><input type="number" class="fot-in" data-emp="' + emp.id + '" data-f="bonus" value="' + st.bonus + '" style="width:75px; margin:0;"></td><td><input type="number" class="fot-in" data-emp="' + emp.id + '" data-f="adv" value="' + st.adv + '" style="width:75px; margin:0;"></td><td><b>' + Math.round(st.totalMonth).toLocaleString() + ' ₽</b></td></tr>';
     }
     document.getElementById('fotRows').innerHTML = html;
-
     var brMonthSum = 0;
-    for (var b = 0; b < DB.brigades.length; b++) {
-      if (DB.brigades[b].date.indexOf(ym) === 0) brMonthSum += DB.brigades[b].total;
-    }
-
-    document.getElementById('fotKPI').innerHTML =
-      '<div class="kpi"><b>' + Math.round(staffSum).toLocaleString() + ' ₽</b><span>ФОТ штата за ' + ym + '</span></div>' +
-      '<div class="kpi"><b>' + Math.round(brMonthSum).toLocaleString() + ' ₽</b><span>Наёмные бригады за ' + ym + '</span></div>' +
-      '<div class="kpi"><b>' + Math.round(staffSum + brMonthSum).toLocaleString() + ' ₽</b><span>Общий ФОТ за месяц</span></div>';
-
+    for (var b = 0; b < DB.brigades.length; b++) if (DB.brigades[b].date.indexOf(ym) === 0) brMonthSum += DB.brigades[b].total;
+    document.getElementById('fotKPI').innerHTML = '<div class="kpi"><b>' + Math.round(staffSum).toLocaleString() + ' ₽</b><span>ФОТ штата за ' + ym + '</span></div><div class="kpi"><b>' + Math.round(brMonthSum).toLocaleString() + ' ₽</b><span>Наёмные бригады за ' + ym + '</span></div><div class="kpi"><b>' + Math.round(staffSum + brMonthSum).toLocaleString() + ' ₽</b><span>Общий ФОТ</span></div>';
     var fIns = document.querySelectorAll('.fot-in');
-    for (var f = 0; f < fIns.length; f++) {
-      fIns[f].addEventListener('change', function() {
-        var empId = this.getAttribute('data-emp');
-        var fld = this.getAttribute('data-f');
-        if (!DB.pay[ym]) DB.pay[ym] = {};
-        if (!DB.pay[ym][empId]) DB.pay[ym][empId] = { bonus: 0, adv: 0 };
-        DB.pay[ym][empId][fld] = parseFloat(this.value) || 0;
-        renderAll();
-      });
-    }
+    for (var f = 0; f < fIns.length; f++) fIns[f].addEventListener('change', function() { var empId = this.getAttribute('data-emp'), fld = this.getAttribute('data-f'); if (!DB.pay[ym]) DB.pay[ym] = {}; if (!DB.pay[ym][empId]) DB.pay[ym][empId] = { bonus: 0, adv: 0 }; DB.pay[ym][empId][fld] = parseFloat(this.value) || 0; renderAll(); });
   }
+
+  document.getElementById('btnOpenBulk').addEventListener('click', function() { document.getElementById('bulkPanel').style.display = 'block'; renderBulkForm(); });
+  document.getElementById('btnCloseBulk').addEventListener('click', function() { document.getElementById('bulkPanel').style.display = 'none'; });
+  document.getElementById('bulkDate').addEventListener('change', renderBulkForm);
+  document.getElementById('btnSaveBulk').addEventListener('click', function() {
+    var dt = document.getElementById('bulkDate').value || todayStr;
+    var ym = dt.slice(0, 7), day = String(parseInt(dt.slice(8, 10), 10));
+    if (!DB.ts[ym]) DB.ts[ym] = {};
+    for (var i = 0; i < DB.employees.length; i++) {
+      var emp = DB.employees[i], hEl = document.querySelector('.b-h[data-id="' + emp.id + '"]');
+      if (!hEl) continue;
+      if (!DB.ts[ym][emp.id]) DB.ts[ym][emp.id] = {};
+      DB.ts[ym][emp.id][day] = { h: parseFloat(hEl.value) || 0, kg: parseFloat(document.querySelector('.b-kg[data-id="' + emp.id + '"]').value) || 0, st: '' };
+    }
+    document.getElementById('bulkPanel').style.display = 'none';
+    document.getElementById('monthPicker').value = ym;
+    renderAll();
+  });
+
+  document.getElementById('btnCopyReport').addEventListener('click', function() {
+    var dt = document.getElementById('bulkDate').value || todayStr;
+    var ym = dt.slice(0, 7), day = String(parseInt(dt.slice(8, 10), 10));
+    var ppl = 0, hrs = 0, kgs = 0, dayFot = 0;
+    for (var i = 0; i < DB.employees.length; i++) {
+      var emp = DB.employees[i];
+      var c = (DB.ts[ym] && DB.ts[ym][emp.id] && DB.ts[ym][emp.id][day]) ? DB.ts[ym][emp.id][day] : null;
+      if (c && ((c.h || 0) > 0 || (c.kg || 0) > 0)) {
+        ppl++; hrs += (c.h || 0); kgs += (c.kg || 0);
+        dayFot += emp.payType === 'piece' ? ((c.kg || 0) * emp.rate) : ((c.h || 0) * emp.rate);
+      }
+    }
+    var txt = '⏱️ Отчёт по смене Хадэмар (' + dt + '):\n• На смене: ' + ppl + ' чел. (' + hrs + ' ч)\n• Собрано ягоды: ' + kgs.toFixed(1) + ' кг\n• Начислено сдельщикам и почасовикам за день: ' + Math.round(dayFot).toLocaleString() + ' ₽';
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    alert('Сводка скопирована! Вставьте её в чат руководству:\n\n' + txt);
+  });
 
   var qBtns = document.querySelectorAll('.q-val');
-  for (var q = 0; q < qBtns.length; q++) {
-    qBtns[q].addEventListener('click', function() {
-      document.getElementById('mHours').value = this.getAttribute('data-h');
-      document.getElementById('mStatus').value = this.getAttribute('data-st');
-    });
-  }
+  for (var q = 0; q < qBtns.length; q++) qBtns[q].addEventListener('click', function() { document.getElementById('mHours').value = this.getAttribute('data-h'); document.getElementById('mStatus').value = this.getAttribute('data-st'); });
   document.getElementById('btnCloseModal').addEventListener('click', function() { document.getElementById('cellModal').style.display = 'none'; });
   document.getElementById('btnSaveCell').addEventListener('click', function() {
     var ym = document.getElementById('monthPicker').value || '2026-11';
-    if (!DB.ts[ym]) DB.ts[ym] = {};
-    if (!DB.ts[ym][activeEdit.empId]) DB.ts[ym][activeEdit.empId] = {};
-    DB.ts[ym][activeEdit.empId][activeEdit.day] = {
-      h: parseFloat(document.getElementById('mHours').value) || 0,
-      kg: parseFloat(document.getElementById('mKg').value) || 0,
-      st: document.getElementById('mStatus').value.trim()
-    };
-    document.getElementById('cellModal').style.display = 'none';
-    renderAll();
+    if (!DB.ts[ym]) DB.ts[ym] = {}; if (!DB.ts[ym][activeEdit.empId]) DB.ts[ym][activeEdit.empId] = {};
+    DB.ts[ym][activeEdit.empId][activeEdit.day] = { h: parseFloat(document.getElementById('mHours').value) || 0, kg: parseFloat(document.getElementById('mKg').value) || 0, st: document.getElementById('mStatus').value.trim() };
+    document.getElementById('cellModal').style.display = 'none'; renderAll();
   });
 
   document.getElementById('monthPicker').addEventListener('change', renderAll);
-
   document.getElementById('btnAddPayment').addEventListener('click', function() {
-    var dt = document.getElementById('payDate').value;
-    var empId = document.getElementById('payEmpSelect').value;
-    var amt = parseFloat(document.getElementById('payAmount').value) || 0;
-    var note = document.getElementById('payNote').value.trim();
-    if (!dt || !empId || amt <= 0) { alert('Укажите дату, сотрудника и сумму больше 0!'); return; }
-    DB.payouts.push({ id: Date.now(), date: dt, empId: empId, amount: amt, note: note });
-    document.getElementById('payAmount').value = '';
-    renderAll();
+    var dt = document.getElementById('payDate').value, empId = document.getElementById('payEmpSelect').value, amt = parseFloat(document.getElementById('payAmount').value) || 0, note = document.getElementById('payNote').value.trim();
+    if (!dt || !empId || amt <= 0) { alert('Укажите дату, сотрудника и сумму!'); return; }
+    DB.payouts.push({ id: Date.now(), date: dt, empId: empId, amount: amt, note: note }); document.getElementById('payAmount').value = ''; renderAll();
   });
 
   document.getElementById('btnAddBrigade').addEventListener('click', function() {
-    var dt = document.getElementById('brDate').value;
-    var name = document.getElementById('brName').value.trim() || 'Бригада';
-    var people = parseInt(document.getElementById('brPeople').value, 10) || 1;
-    var type = document.getElementById('brType').value;
-    var qty = parseFloat(document.getElementById('brQty').value) || 0;
-    var rate = parseFloat(document.getElementById('brRate').value) || 0;
-    var lType = document.getElementById('brLeadType').value;
-    var lVal = parseFloat(document.getElementById('brLeadVal').value) || 0;
-    var car = parseFloat(document.getElementById('brCar').value) || 0;
-    var paid = document.getElementById('brPaid').value === 'true';
-
-    var workPay = type === 'hourly' ? (people * qty * rate) : (qty * rate);
-    var leadPay = lType === 'fix' ? lVal : (lType === 'per_person' ? people * lVal : workPay * (lVal / 100));
-    DB.brigades.unshift({ date: dt, name: name, people: people, workPay: workPay, leadPay: leadPay, carPay: car, total: workPay + leadPay + car, paid: paid });
-    renderAll();
+    var dt = document.getElementById('brDate').value, name = document.getElementById('brName').value.trim() || 'Бригада', people = parseInt(document.getElementById('brPeople').value, 10) || 1, type = document.getElementById('brType').value, qty = parseFloat(document.getElementById('brQty').value) || 0, rate = parseFloat(document.getElementById('brRate').value) || 0, lType = document.getElementById('brLeadType').value, lVal = parseFloat(document.getElementById('brLeadVal').value) || 0, car = parseFloat(document.getElementById('brCar').value) || 0, paid = document.getElementById('brPaid').value === 'true';
+    var workPay = type === 'hourly' ? (people * qty * rate) : (qty * rate), leadPay = lType === 'fix' ? lVal : (lType === 'per_person' ? people * lVal : workPay * (lVal / 100));
+    DB.brigades.unshift({ date: dt, name: name, people: people, workPay: workPay, leadPay: leadPay, carPay: car, total: workPay + leadPay + car, paid: paid }); renderAll();
   });
 
   document.getElementById('btnAddEmp').addEventListener('click', function() {
-    var name = document.getElementById('empName').value.trim();
-    var pos = document.getElementById('empPos').value.trim() || 'Рабочий';
-    var pType = document.getElementById('empPayType').value;
-    var val = parseFloat(document.getElementById('empRateVal').value) || 0;
-    if (!name) { alert('Введите ФИО сотрудника'); return; }
-    DB.employees.push({
-      id: 'emp_' + Date.now(),
-      name: name, position: pos, payType: pType,
-      salary: pType === 'salary' ? val : 0,
-      rate: pType !== 'salary' ? val : 0,
-      rateKg: 0, prorate: false, archived: false
-    });
-    document.getElementById('empName').value = '';
-    renderAll();
+    var name = document.getElementById('empName').value.trim(), pos = document.getElementById('empPos').value.trim() || 'Рабочий', pType = document.getElementById('empPayType').value, val = parseFloat(document.getElementById('empRateVal').value) || 0;
+    if (!name) return;
+    DB.employees.push({ id: 'emp_' + Date.now(), name: name, position: pos, payType: pType, salary: pType === 'salary' ? val : 0, rate: pType !== 'salary' ? val : 0, archived: false });
+    document.getElementById('empName').value = ''; renderAll();
   });
 
   document.getElementById('btnExportCSV').addEventListener('click', function() {
-    var ym = document.getElementById('monthPicker').value || '2026-11';
-    var csv = '\uFEFFСотрудник;Должность;Дней;Часов;Кг;Начислено за ' + ym + ';Премия;Аванс;Итого за месяц\n';
-    for (var i = 0; i < DB.employees.length; i++) {
-      var e = DB.employees[i];
-      if (e.archived) continue;
-      var st = calcEmpMonth(e, ym);
-      csv += e.name + ';' + e.position + ';' + st.days + ';' + st.hours + ';' + st.kg + ';' + st.basePay + ';' + st.bonus + ';' + st.adv + ';' + st.totalMonth + '\n';
-    }
-    csv += '\nЖУРНАЛ ВЫПЛАТ (ПЯТНИЦЫ)\nДата;Сотрудник;Сумма руб;Примечание\n';
-    for (var p = 0; p < DB.payouts.length; p++) {
-      var empObj = DB.employees.find(function(x) { return x.id === DB.payouts[p].empId; });
-      csv += DB.payouts[p].date + ';' + (empObj ? empObj.name : '') + ';' + DB.payouts[p].amount + ';' + DB.payouts[p].note + '\n';
-    }
-    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'tabel_vyplaty_' + ym + '.csv';
-    a.click();
+    var ym = document.getElementById('monthPicker').value || '2026-11', csv = '\uFEFFСотрудник;Должность;Дней;Часов;Кг;Начислено за ' + ym + ';Премия;Аванс;Итого\n';
+    for (var i = 0; i < DB.employees.length; i++) { var e = DB.employees[i]; if (e.archived) continue; var st = calcEmpMonth(e, ym); csv += e.name + ';' + e.position + ';' + st.days + ';' + st.hours + ';' + st.kg + ';' + st.basePay + ';' + st.bonus + ';' + st.adv + ';' + st.totalMonth + '\n'; }
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tabel_' + ym + '.csv'; a.click();
   });
 
-  document.getElementById('btnCloudSet').addEventListener('click', function() {
-    var url = prompt('Введите URL веб-приложения Google Apps Script (/exec):', DB.settings.gasUrl || '');
-    if (url !== null) {
-      DB.settings.gasUrl = url.trim();
-      saveLocal();
-      alert('Ссылка сохранена!');
-    }
-  });
-
+  document.getElementById('btnCloudSet').addEventListener('click', function() { var url = prompt('URL Google Apps Script (/exec):', DB.settings.gasUrl || ''); if (url !== null) { DB.settings.gasUrl = url.trim(); saveLocal(); } });
   document.getElementById('btnCloudSave').addEventListener('click', function() {
-    if (!DB.settings.gasUrl) { alert('Сначала укажите ссылку в ⚙️'); return; }
-    var st = document.getElementById('syncStatus');
-    st.textContent = '🟡 Отправка...';
-    fetch(DB.settings.gasUrl, {
-      method: 'POST',
-      body: JSON.stringify({ action: 'save', payload: DB })
-    }).then(function() {
-      st.textContent = '🟢 В облаке ' + new Date().toTimeString().slice(0, 5);
-    }).catch(function() {
-      st.textContent = '🔴 Ошибка сети';
-    });
+    if (!DB.settings.gasUrl) return; var st = document.getElementById('syncStatus'); st.textContent = '🟡 Отправка...';
+    fetch(DB.settings.gasUrl, { method: 'POST', body: JSON.stringify({ action: 'save', payload: DB }) }).then(function() { st.textContent = '🟢 В облаке ' + new Date().toTimeString().slice(0, 5); }).catch(function() { st.textContent = '🔴 Ошибка'; });
   });
-
   document.getElementById('btnCloudLoad').addEventListener('click', function() {
-    if (!DB.settings.gasUrl) { alert('Сначала укажите ссылку в ⚙️'); return; }
-    var st = document.getElementById('syncStatus');
-    st.textContent = '🟡 Загрузка...';
-    fetch(DB.settings.gasUrl + '?action=load')
-      .then(function(r) { return r.json(); })
-      .then(function(res) {
-        var data = res.data ? res.data : res;
-        if (data && data.employees) {
-          DB = data;
-          if (!DB.payouts) DB.payouts = [];
-          renderAll();
-          st.textContent = '🟢 Загружено ' + new Date().toTimeString().slice(0, 5);
-        }
-      }).catch(function() {
-        st.textContent = '🔴 Ошибка загрузки';
-      });
+    if (!DB.settings.gasUrl) return; var st = document.getElementById('syncStatus'); st.textContent = '🟡 Загрузка...';
+    fetch(DB.settings.gasUrl + '?action=load').then(function(r) { return r.json(); }).then(function(res) {
+      var data = res.data ? res.data : res;
+      if (data && data.employees) { DB = data; if (!DB.payouts) DB.payouts = []; renderAll(); st.textContent = '🟢 Загружено ' + new Date().toTimeString().slice(0, 5); }
+    }).catch(function() { st.textContent = '🔴 Ошибка'; });
   });
 
-  document.getElementById('btnJsonSave').addEventListener('click', function() {
-    var blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'tabel_backup_' + todayStr + '.json';
-    a.click();
-  });
-
+  document.getElementById('btnJsonSave').addEventListener('click', function() { var blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tabel_backup_' + todayStr + '.json'; a.click(); });
   document.getElementById('btnJsonLoad').addEventListener('click', function() { document.getElementById('jsonFileIn').click(); });
   document.getElementById('jsonFileIn').addEventListener('change', function(e) {
-    var f = e.target.files[0];
-    if (!f) return;
-    var reader = new FileReader();
-    reader.onload = function(ev) {
-      try {
-        var obj = JSON.parse(ev.target.result);
-        if (obj && obj.employees) {
-          DB = obj;
-          if (!DB.payouts) DB.payouts = [];
-          renderAll();
-          alert('База успешно загружена!');
-        }
-      } catch (err) { alert('Ошибка чтения файла'); }
-    };
+    var f = e.target.files[0]; if (!f) return; var reader = new FileReader();
+    reader.onload = function(ev) { try { var obj = JSON.parse(ev.target.result); if (obj && obj.employees) { DB = obj; if (!DB.payouts) DB.payouts = []; renderAll(); alert('База загружена!'); } } catch (err) {} };
     reader.readAsText(f);
   });
 
@@ -890,7 +670,3 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 </body>
 </html>
-
-
-
-
